@@ -1,29 +1,5 @@
 {
   "commands": {
-    "ephemeral": {
-      "current": "Your ephemeral responses are currently **{{status}}**.",
-      "disabled": "✅ Ephemeral responses are disabled. Supported commands will respond publicly.",
-      "enabled": "✅ Ephemeral responses are enabled for supported commands.",
-      "status_disabled": "disabled",
-      "status_enabled": "enabled"
-    },
-    "forget": {
-      "no_data": "We don't have any data stored for you.",
-      "confirm": "Yes, delete my data",
-      "cancel": "Cancel",
-      "title": "Delete Your Data",
-      "description": "This will permanently delete all your data including:\n- Level and experience data\n- Guild-specific leveling data\n\nThis action **cannot be undone**. Are you sure?",
-      "success_title": "Data Deleted",
-      "success": "All your personal data has been successfully deleted.",
-      "cancelled": "Data deletion cancelled.",
-      "timeout": "Confirmation timed out. No data was deleted.",
-      "guild_only": "This command can only be used in a server.",
-      "no_permission": "You need the **Manage Server** permission to use this command.",
-      "guild_confirm": "Yes, delete guild data and leave",
-      "guild_title": "Delete Guild Data",
-      "guild_description": "This will permanently delete all data for this server and the bot will leave.\n\nThis includes:\n- Language settings\n- DJ mode settings\n- Notification settings\n- Anti-bot settings\n- Chat conversations\n- Captcha settings\n\nThis action **cannot be undone**. Are you sure?",
-      "guild_success": "All guild data has been deleted. The bot will now leave the server."
-    },
     "about": {
       "commands": "คำสั่ง",
       "connection": "เชื่อมต่อ",
@@ -98,13 +74,6 @@
       "prevent_message": "This message is protected.",
       "spam_messages_name": "Prevent spam messages",
       "spam_messages_success": "✅ Your AutoMod rule has been created. Message spam will be suppressed."
-    },
-    "autoplay": {
-      "no_queue": "❎ Ummm...but the song hasn't started yet?",
-      "not_a_dj": "❎ คุณไม่มีบทบาทของผู้ควบคุมเพลง ฉันจึงไม่สามารถทำให้ได้ตามคำขอคะ",
-      "not_queue_owner": "🚫 Only the owner of the queue can change it.",
-      "off": "📻 Autoplay mode turned off",
-      "on": "📻 Autoplay mode turned on"
     },
     "ban": {
       "banned_for_time": "{{userName}} has been banned for **{{days}}** days",
@@ -241,6 +210,13 @@
     "enlarge": {
       "emoji_not_found": "❎ It doesn't look like that emoji, or it might not be."
     },
+    "ephemeral": {
+      "current": "Your ephemeral responses are currently **{{status}}**.",
+      "disabled": "✅ Ephemeral responses are disabled. Supported commands will respond publicly.",
+      "enabled": "✅ Ephemeral responses are enabled for supported commands.",
+      "status_disabled": "disabled",
+      "status_enabled": "enabled"
+    },
     "eval": {
       "result": "🔭 ผลการทำงาน"
     },
@@ -269,6 +245,23 @@
       "sound_filtering": "❓ How would you like to modify your music?",
       "unknown_filter": "❎ Umm..I don't know the sound format `{{unknownFilters}}`, you can check it using **available** or **ava**.",
       "unknown_input_option": "❓ You can specify the following parameters: add, remove, set, available, list, clear"
+    },
+    "forget": {
+      "no_data": "We don't have any data stored for you.",
+      "confirm": "Yes, delete my data",
+      "cancel": "Cancel",
+      "title": "Delete Your Data",
+      "description": "This will permanently delete all your data including:\n- Level and experience data\n- Guild-specific leveling data\n\nThis action **cannot be undone**. Are you sure?",
+      "success_title": "Data Deleted",
+      "success": "All your personal data has been successfully deleted.",
+      "cancelled": "Data deletion cancelled.",
+      "timeout": "Confirmation timed out. No data was deleted.",
+      "guild_only": "This command can only be used in a server.",
+      "no_permission": "You need the **Manage Server** permission to use this command.",
+      "guild_confirm": "Yes, delete guild data and leave",
+      "guild_title": "Delete Guild Data",
+      "guild_description": "This will permanently delete all data for this server and the bot will leave.\n\nThis includes:\n- Language settings\n- DJ mode settings\n- Notification settings\n- Anti-bot settings\n- Chat conversations\n- Captcha settings\n\nThis action **cannot be undone**. Are you sure?",
+      "guild_success": "All guild data has been deleted. The bot will now leave the server."
     },
     "games": {
       "accept": "ยอมรับ",
@@ -488,6 +481,16 @@
       "found_file": "Found {{fileCount}} list of files:\n```{{fileNames}}```",
       "only_owner_and_developers": "🚫 ขอโทษน้า แต่เอกสารพวกนี้ต้องได้รับอนุญาตจากเจ้าของหรือผู้ดูแลระบบก่อนย่อยทิ้งนะคะ"
     },
+    "loop": {
+      "autoplay": "เล่นอัตโนมัติ",
+      "looped": "🔁 ตั้งโหมด{{mode}}แล้วคะ",
+      "no_queue": "❎ ตอนนี้ไม่มีเพลงที่ฉันกำลังเล่นอยู่นะคะ",
+      "not_a_dj": "❎ คุณไม่มีบทบาทของผู้ควบคุมเพลง ฉันจึงไม่สามารถทำให้ได้ตามคำขอคะ",
+      "not_owner": "🚫 เฉพาะเจ้าของคิวเท่านั้นที่จะเปลี่ยนแปลงได้คะ",
+      "off": "ปิดการทำซ้ำ",
+      "queue": "ทำซ้ำคิว",
+      "track": "ทำซ้ำเพลง"
+    },
     "lyrics": {
       "can_not_find_lyrics": "Could not find lyrics for {{songName}}.",
       "no_queue": "❎ There's no song I'm playing right now.",
@@ -591,6 +594,7 @@
       "can_not_play_in_non_nsfw": "🚫 ฉันไม่สามารถเล่นเนื้อหานี้ที่จำกัดอายุในช่องที่ไม่ใช่ NSFW ได้คะ",
       "currently_playing": "🚫 รอสักครู่นะ ในตอนนี้ฉันไม่สามารถเล่นให้ได้เพราะสมาชิกรายอื่นกำลังเล่นเพลงอยู่ ลองขอให้เขาเพิ่มเพลงก่อนก็ได้น้า...",
       "no_queue": "❎ Haven't played any songs yet",
+      "no_result": "❎ หาเพลงนี้ไม่เจอเลยคะ ลองใช้ชื่อเพลงหรือลิงก์อื่นดูนะคะ",
       "not_a_dj": "❎ คุณไม่มีบทบาทของผู้ควบคุมเพลง ฉันจึงไม่สามารถทำให้ได้ตามคำขอคะ",
       "not_in_channel": "❓ Enter any channel first. If not, listen to me..."
     },
@@ -662,15 +666,6 @@
       "not_owner": "🚫 Only the owner of the queue can change it.",
       "removed": "❌ Removed **{{songName}}** from the queue.",
       "too_much": "❎ There is no such queue. Please check again and again."
-    },
-    "repeat": {
-      "no_queue": "❎ There's no song I'm playing right now.",
-      "not_a_dj": "❎ คุณไม่มีบทบาทของผู้ควบคุมเพลง ฉันจึงไม่สามารถทำให้ได้ตามคำขอคะ",
-      "not_owner": "🚫 Only the owner of the queue can change it.",
-      "off": "Turn off duplication",
-      "repeated": "🔁 {{repeatMode}} now",
-      "repeat_queue": "Repeat Queue",
-      "repeat_song": "Repeat song"
     },
     "resume": {
       "no_queue": "❎ Haven't played any songs yet",
