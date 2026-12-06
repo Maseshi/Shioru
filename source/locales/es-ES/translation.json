@@ -495,7 +495,8 @@
     },
     "meme": {
       "can_not_fetch": "No se pudo recuperar el meme. Inténtalo de nuevo.",
-      "meme_not_found": "No se encontró ningún meme del tipo que coincida con {{memeType}}."
+      "meme_not_found": "No se encontró ningún meme del tipo que coincida con {{memeType}}.",
+      "not_your_button": "❎ ปุ่มนี้ใช้ได้เฉพาะคนที่เรียกคำสั่งเท่านั้นค่ะ"
     },
     "message": {
       "can_not_edit": "❎ ฉันไม่สามารถแก้ไขข้อความดังกล่าวได้ อาจจะเพราะมีสิทธิ์ไม่พอ",
