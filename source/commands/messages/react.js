@@ -17,15 +17,8 @@ module.exports = {
     .setDescription("Interact with the desired message")
     .setDescriptionLocalizations({ th: "โต้ตอบกับข้อความที่ต้องการ" })
     .setDefaultMemberPermissions(PermissionFlagsBits.ManageMessages)
-    .setContexts([
-      InteractionContextType.BotDM,
-      InteractionContextType.Guild,
-      InteractionContextType.PrivateChannel,
-    ])
-    .setIntegrationTypes([
-      ApplicationIntegrationType.GuildInstall,
-      ApplicationIntegrationType.UserInstall,
-    ])
+    .setContexts([InteractionContextType.BotDM, InteractionContextType.Guild])
+    .setIntegrationTypes([ApplicationIntegrationType.GuildInstall])
     .addStringOption((option) =>
       option
         .setName("id")

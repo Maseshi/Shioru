@@ -15,10 +15,7 @@ module.exports = {
     .setDescription("View the ranking on this server.")
     .setDescriptionLocalizations({ th: "ดูการจัดอันดับบนเซิร์ฟเวอร์นี้" })
     .setDefaultMemberPermissions()
-    .setContexts([
-      InteractionContextType.Guild,
-      InteractionContextType.PrivateChannel,
-    ])
+    .setContexts([InteractionContextType.Guild])
     .setIntegrationTypes([ApplicationIntegrationType.GuildInstall])
     .addSubcommand((subcommand) =>
       subcommand

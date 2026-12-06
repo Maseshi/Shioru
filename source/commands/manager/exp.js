@@ -15,11 +15,7 @@ module.exports = {
     .setDescription("Manage experience within the server.")
     .setDescriptionLocalizations({ th: "จัดการค่าประสบการณ์ภายในเซิร์ฟเวอร์" })
     .setDefaultMemberPermissions(PermissionFlagsBits.ManageGuild)
-    .setContexts([
-      InteractionContextType.BotDM,
-      InteractionContextType.Guild,
-      InteractionContextType.PrivateChannel,
-    ])
+    .setContexts([InteractionContextType.Guild])
     .setIntegrationTypes([ApplicationIntegrationType.GuildInstall])
     .addSubcommand((subcommand) =>
       subcommand

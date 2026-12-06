@@ -7,6 +7,7 @@ const {
   PermissionFlagsBits,
   Colors,
   resolveColor,
+  ComponentType,
   InteractionContextType,
   ApplicationIntegrationType,
 } = require("discord.js");
@@ -92,20 +93,21 @@ module.exports = {
         .setEmoji("🔁"),
     );
 
-    await interaction.editReply({
+    const message = await interaction.editReply({
       embeds: [memeEmbed],
       components: [buttonRow],
     });
 
-    const collector = interaction.channel.createMessageCollector({
-      filter: (reactor) => reactor.member.id !== interaction.member.id,
-      time: 60,
+    const collector = message.createMessageComponentCollector({
+      componentType: ComponentType.Button,
+      filter: (inter) =>
+        inter.user.id === interaction.user.id &&
+        inter.customId === "regenMemeButton",
+      time: 60_000,
       max: 3,
-      dispose: true,
     });
 
     collector.on("collect", async (response) => {
-      if (response.customId !== "regenMemeButton") return;
       await response.deferUpdate();
 
       const randomMemeEmbed = await randomEmbed(inputCategory);

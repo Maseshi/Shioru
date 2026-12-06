@@ -13,14 +13,8 @@ module.exports = {
     .setDescription("Songs related to the currently playing song")
     .setDescriptionLocalizations({ th: "เพลงที่เกี่ยวข้องกับเพลงที่เล่นอยู่" })
     .setDefaultMemberPermissions()
-    .setContexts([
-      InteractionContextType.Guild,
-      InteractionContextType.PrivateChannel,
-    ])
-    .setIntegrationTypes([
-      ApplicationIntegrationType.GuildInstall,
-      ApplicationIntegrationType.UserInstall,
-    ])
+    .setContexts([InteractionContextType.Guild])
+    .setIntegrationTypes([ApplicationIntegrationType.GuildInstall])
     .addSubcommand((option) =>
       option
         .setName("add")

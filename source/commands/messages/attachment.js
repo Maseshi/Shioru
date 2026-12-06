@@ -15,15 +15,8 @@ module.exports = {
     .setDescription("Upload the file and send it in the chat.")
     .setDescriptionLocalizations({ th: "อัปโหลดไฟล์แล้วส่งไปในแชท" })
     .setDefaultMemberPermissions(PermissionFlagsBits.AttachFiles)
-    .setContexts([
-      InteractionContextType.BotDM,
-      InteractionContextType.Guild,
-      InteractionContextType.PrivateChannel,
-    ])
-    .setIntegrationTypes([
-      ApplicationIntegrationType.GuildInstall,
-      ApplicationIntegrationType.UserInstall,
-    ])
+    .setContexts([InteractionContextType.BotDM, InteractionContextType.Guild])
+    .setIntegrationTypes([ApplicationIntegrationType.GuildInstall])
     .addAttachmentOption((option) =>
       option
         .setName("attachment")

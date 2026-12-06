@@ -19,10 +19,7 @@ module.exports = {
       th: "จัดการเซิร์ฟเวอร์ของคุณด้วยระบบอัตโนมัติ",
     })
     .setDefaultMemberPermissions(PermissionFlagsBits.ManageGuild)
-    .setContexts([
-      InteractionContextType.Guild,
-      InteractionContextType.PrivateChannel,
-    ])
+    .setContexts([InteractionContextType.Guild])
     .setIntegrationTypes([ApplicationIntegrationType.GuildInstall])
     .addSubcommand((subcommand) =>
       subcommand

@@ -13,14 +13,8 @@ module.exports = {
     .setDescription("Return to the previous song.")
     .setDescriptionLocalizations({ th: "กลับไปยังเพลงก่อนหน้านี้" })
     .setDefaultMemberPermissions()
-    .setContexts([
-      InteractionContextType.Guild,
-      InteractionContextType.PrivateChannel,
-    ])
-    .setIntegrationTypes([
-      ApplicationIntegrationType.GuildInstall,
-      ApplicationIntegrationType.UserInstall,
-    ]),
+    .setContexts([InteractionContextType.Guild])
+    .setIntegrationTypes([ApplicationIntegrationType.GuildInstall]),
   async execute(interaction) {
     const queue = interaction.client.player.getQueue(interaction);
 

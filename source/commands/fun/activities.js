@@ -16,14 +16,8 @@ module.exports = {
     .setDescription("Run activities through the audio channel")
     .setDescriptionLocalizations({ th: "เรียกใช้กิจกรรมผ่านช่องเสียง" })
     .setDefaultMemberPermissions(PermissionFlagsBits.UseEmbeddedActivities)
-    .setContexts([
-      InteractionContextType.Guild,
-      InteractionContextType.PrivateChannel,
-    ])
-    .setIntegrationTypes([
-      ApplicationIntegrationType.GuildInstall,
-      ApplicationIntegrationType.UserInstall,
-    ])
+    .setContexts([InteractionContextType.Guild])
+    .setIntegrationTypes([ApplicationIntegrationType.GuildInstall])
     .addStringOption((option) =>
       option
         .setName("name")

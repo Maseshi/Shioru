@@ -16,14 +16,8 @@ module.exports = {
       th: "ใส่ฟิลเตอร์ในเพลงของคุณให้มีพลังมากขึ้น",
     })
     .setDefaultMemberPermissions()
-    .setContexts([
-      InteractionContextType.Guild,
-      InteractionContextType.PrivateChannel,
-    ])
-    .setIntegrationTypes([
-      ApplicationIntegrationType.GuildInstall,
-      ApplicationIntegrationType.UserInstall,
-    ])
+    .setContexts([InteractionContextType.Guild])
+    .setIntegrationTypes([ApplicationIntegrationType.GuildInstall])
     .addSubcommand((subcommand) =>
       subcommand
         .setName("add")

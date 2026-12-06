@@ -14,10 +14,7 @@ module.exports = {
     .setDescription("See information about your level.")
     .setDescriptionLocalizations({ th: "ดูข้อมูลเกี่ยวกับเลเวลของคุณ" })
     .setDefaultMemberPermissions()
-    .setContexts([
-      InteractionContextType.Guild,
-      InteractionContextType.PrivateChannel,
-    ])
+    .setContexts([InteractionContextType.Guild])
     .setIntegrationTypes([ApplicationIntegrationType.GuildInstall])
     .addUserOption((option) =>
       option

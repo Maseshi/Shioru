@@ -21,14 +21,8 @@ module.exports = {
     .setDescription("You can play-pause the music or sing along to it.")
     .setDescriptionLocalizations({ th: "เล่น-หยุดเพลงก็ได้หรือร้องเพลงให้ฟัง" })
     .setDefaultMemberPermissions(PermissionFlagsBits.Connect)
-    .setContexts([
-      InteractionContextType.Guild,
-      InteractionContextType.PrivateChannel,
-    ])
-    .setIntegrationTypes([
-      ApplicationIntegrationType.GuildInstall,
-      ApplicationIntegrationType.UserInstall,
-    ])
+    .setContexts([InteractionContextType.Guild])
+    .setIntegrationTypes([ApplicationIntegrationType.GuildInstall])
     .addStringOption((option) =>
       option
         .setName("song")

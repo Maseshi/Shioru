@@ -36,7 +36,10 @@ module.exports = {
   async execute(interaction) {
     const inputName = interaction.options.getString("name") ?? "";
 
-    const queue = interaction.client.player.getQueue(interaction);
+    // Queues belong to guilds; DisTube throws without a guild ID.
+    const queue = interaction.guildId
+      ? interaction.client.player.getQueue(interaction)
+      : undefined;
 
     if (!queue && !inputName)
       return await interaction.reply(

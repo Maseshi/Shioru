@@ -16,11 +16,7 @@ module.exports = {
     .setDescription("Delete unwanted messages")
     .setDescriptionLocalizations({ th: "ลบข้อความที่ไม่ต้องการ" })
     .setDefaultMemberPermissions(PermissionFlagsBits.ManageMessages)
-    .setContexts([
-      InteractionContextType.BotDM,
-      InteractionContextType.Guild,
-      InteractionContextType.PrivateChannel,
-    ])
+    .setContexts([InteractionContextType.BotDM, InteractionContextType.Guild])
     .setIntegrationTypes([ApplicationIntegrationType.GuildInstall])
     .addStringOption((option) =>
       option

@@ -16,14 +16,8 @@ module.exports = {
     .setDescription("Warn the user to stop doing something.")
     .setDescriptionLocalizations({ th: "เตือนผู้ใช้ให้หยุดกระทำบางอย่าง" })
     .setDefaultMemberPermissions(PermissionFlagsBits.KickMembers)
-    .setContexts([
-      InteractionContextType.Guild,
-      InteractionContextType.PrivateChannel,
-    ])
-    .setIntegrationTypes([
-      ApplicationIntegrationType.GuildInstall,
-      ApplicationIntegrationType.UserInstall,
-    ])
+    .setContexts([InteractionContextType.Guild])
+    .setIntegrationTypes([ApplicationIntegrationType.GuildInstall])
     .addUserOption((option) =>
       option
         .setName("member")

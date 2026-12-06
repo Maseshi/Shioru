@@ -15,11 +15,7 @@ module.exports = {
     .setDescription("Manage this server's emojis.")
     .setDescriptionLocalizations({ th: "จัดการอีโมจิของเซิร์ฟเวอร์นี้" })
     .setDefaultMemberPermissions(PermissionFlagsBits.ManageGuildExpressions)
-    .setContexts([
-      InteractionContextType.BotDM,
-      InteractionContextType.Guild,
-      InteractionContextType.PrivateChannel,
-    ])
+    .setContexts([InteractionContextType.Guild])
     .setIntegrationTypes([ApplicationIntegrationType.GuildInstall])
     .addSubcommand((subcommand) =>
       subcommand

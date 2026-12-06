@@ -17,10 +17,7 @@ module.exports = {
     .setDescription("Prevent other bots from joining the server.")
     .setDescriptionLocalizations({ th: "ป้องกันบอทตัวอื่นเข้าร่วมเซิร์ฟเวอร์" })
     .setDefaultMemberPermissions(PermissionFlagsBits.ManageGuild)
-    .setContexts([
-      InteractionContextType.Guild,
-      InteractionContextType.PrivateChannel,
-    ])
+    .setContexts([InteractionContextType.Guild])
     .setIntegrationTypes([ApplicationIntegrationType.GuildInstall])
     .addSubcommand((subcommand) =>
       subcommand

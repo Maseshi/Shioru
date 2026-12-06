@@ -17,10 +17,7 @@ module.exports = {
     .setDescription("Setup the captcha verification system.")
     .setDescriptionLocalizations({ th: "ตั้งค่าระบบตรวจสอบ captcha" })
     .setDefaultMemberPermissions(PermissionFlagsBits.ModerateMembers)
-    .setContexts([
-      InteractionContextType.Guild,
-      InteractionContextType.PrivateChannel,
-    ])
+    .setContexts([InteractionContextType.Guild])
     .setIntegrationTypes([ApplicationIntegrationType.GuildInstall])
     .addSubcommand((subcommand) =>
       subcommand

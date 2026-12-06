@@ -13,14 +13,8 @@ module.exports = {
     .setDescription("Remove song from the queue")
     .setDescriptionLocalizations({ th: "ลบเพลงออกจากคิว" })
     .setDefaultMemberPermissions()
-    .setContexts([
-      InteractionContextType.Guild,
-      InteractionContextType.PrivateChannel,
-    ])
-    .setIntegrationTypes([
-      ApplicationIntegrationType.GuildInstall,
-      ApplicationIntegrationType.UserInstall,
-    ])
+    .setContexts([InteractionContextType.Guild])
+    .setIntegrationTypes([ApplicationIntegrationType.GuildInstall])
     .addIntegerOption((option) =>
       option
         .setName("number")

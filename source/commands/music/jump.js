@@ -13,14 +13,8 @@ module.exports = {
     .setDescription("Skip to the selected queue number")
     .setDescriptionLocalizations({ th: "ข้ามไปยังหมายเลขคิวที่เลือก" })
     .setDefaultMemberPermissions()
-    .setContexts([
-      InteractionContextType.Guild,
-      InteractionContextType.PrivateChannel,
-    ])
-    .setIntegrationTypes([
-      ApplicationIntegrationType.GuildInstall,
-      ApplicationIntegrationType.UserInstall,
-    ])
+    .setContexts([InteractionContextType.Guild])
+    .setIntegrationTypes([ApplicationIntegrationType.GuildInstall])
     .addIntegerOption((option) =>
       option
         .setName("number")

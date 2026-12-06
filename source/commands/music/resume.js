@@ -13,14 +13,8 @@ module.exports = {
     .setDescription("Continue playing music from the beginning.")
     .setDescriptionLocalizations({ th: "เล่นเพลงต่อจากจุดเริ่มต้น" })
     .setDefaultMemberPermissions()
-    .setContexts([
-      InteractionContextType.Guild,
-      InteractionContextType.PrivateChannel,
-    ])
-    .setIntegrationTypes([
-      ApplicationIntegrationType.GuildInstall,
-      ApplicationIntegrationType.UserInstall,
-    ]),
+    .setContexts([InteractionContextType.Guild])
+    .setIntegrationTypes([ApplicationIntegrationType.GuildInstall]),
   async execute(interaction) {
     const queue = interaction.client.player.getQueue(interaction);
 

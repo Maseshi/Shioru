@@ -18,10 +18,7 @@ module.exports = {
     .setDescription("Set the language to use in the guild.")
     .setDescriptionLocalizations({ th: "ตั้งค่าภาษาสำหรับบอท" })
     .setDefaultMemberPermissions(PermissionFlagsBits.ManageGuild)
-    .setContexts([
-      InteractionContextType.Guild,
-      InteractionContextType.PrivateChannel,
-    ])
+    .setContexts([InteractionContextType.Guild])
     .setIntegrationTypes([ApplicationIntegrationType.GuildInstall])
     .addSubcommand((subcommand) =>
       subcommand

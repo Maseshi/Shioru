@@ -21,10 +21,7 @@ module.exports = {
     .setDescription("Go AFK within your server.")
     .setDescriptionLocalizations({ th: "ไป AFK ภายในเซิร์ฟเวอร์ของคุณ" })
     .setDefaultMemberPermissions()
-    .setContexts([
-      InteractionContextType.Guild,
-      InteractionContextType.PrivateChannel,
-    ])
+    .setContexts([InteractionContextType.Guild])
     .setIntegrationTypes([ApplicationIntegrationType.GuildInstall])
     .addSubcommand((subcommand) =>
       subcommand
