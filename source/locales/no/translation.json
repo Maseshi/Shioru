@@ -1,29 +1,5 @@
 {
   "commands": {
-    "ephemeral": {
-      "current": "ขณะนี้การตอบแบบ Ephemeral ของคุณ **{{status}}**",
-      "disabled": "✅ ปิดการตอบแบบ Ephemeral แล้ว คำสั่งที่รองรับจะตอบแบบสาธารณะ",
-      "enabled": "✅ เปิดการตอบแบบ Ephemeral สำหรับคำสั่งที่รองรับแล้ว",
-      "status_disabled": "ปิดอยู่",
-      "status_enabled": "เปิดอยู่"
-    },
-    "forget": {
-      "no_data": "เราไม่มีข้อมูลใดๆ ที่จัดเก็บไว้สำหรับคุณ",
-      "confirm": "ใช่ ลบข้อมูลของฉัน",
-      "cancel": "ยกเลิก",
-      "title": "ลบข้อมูลของคุณ",
-      "description": "การดำเนินการนี้จะลบข้อมูลทั้งหมดของคุณอย่างถาวร รวมถึง:\n- ข้อมูลระดับและค่าประสบการณ์\n- ข้อมูลเลเวลแยกตามกิลด์\n\nการดำเนินการนี้ **ไม่สามารถยกเลิกได้** คุณแน่ใจหรือไม่?",
-      "success_title": "ลบข้อมูลแล้ว",
-      "success": "ข้อมูลส่วนตัวทั้งหมดของคุณถูกลบเรียบร้อยแล้ว",
-      "cancelled": "ยกเลิกการลบข้อมูลแล้ว",
-      "timeout": "หมดเวลายืนยัน ไม่มีข้อมูลใดถูกลบ",
-      "guild_only": "คำสั่งนี้ใช้ได้เฉพาะในเซิร์ฟเวอร์เท่านั้น",
-      "no_permission": "คุณต้องมีสิทธิ์ **จัดการเซิร์ฟเวอร์** เพื่อใช้คำสั่งนี้",
-      "guild_confirm": "ใช่ ลบข้อมูลกิลด์และออก",
-      "guild_title": "ลบข้อมูลกิลด์",
-      "guild_description": "การดำเนินการนี้จะลบข้อมูลทั้งหมดของเซิร์ฟเวอร์นี้อย่างถาวร และบอทจะออกจากเซิร์ฟเวอร์\n\nรวมถึง:\n- การตั้งค่าภาษา\n- การตั้งค่าโหมด DJ\n- การตั้งค่าการแจ้งเตือน\n- การตั้งค่าป้องกันบอท\n- บทสนทนาแชท\n- การตั้งค่าแคปต์ชา\n\nการดำเนินการนี้ **ไม่สามารถยกเลิกได้** คุณแน่ใจหรือไม่?",
-      "guild_success": "ข้อมูลกิลด์ทั้งหมดถูกลบแล้ว บอทจะออกจากเซิร์ฟเวอร์"
-    },
     "about": {
       "commands": "คำสั่ง",
       "connection": "เชื่อมต่อ",
@@ -98,13 +74,6 @@
       "prevent_message": "Denne meldingen er beskyttet.",
       "spam_messages_name": "blokkere meldingssøppel",
       "spam_messages_success": "✅ AutoMod-reglene dine er opprettet, meldingssøppel vil bli undertrykt."
-    },
-    "autoplay": {
-      "no_queue": "❎ Hmm...men sangen har ikke begynt å spille ennå?",
-      "not_a_dj": "❎ คุณไม่มีบทบาทของผู้ควบคุมเพลง ฉันจึงไม่สามารถทำให้ได้ตามคำขอคะ",
-      "not_queue_owner": "🚫 Bare eieren av køen kan endre den.",
-      "off": "📻 Autospill-modus er slått av",
-      "on": "📻 Autoavspillingsmodus slått på"
     },
     "ban": {
       "banned_for_time": "{{userName}} utestengt i **{{days}}** dager",
@@ -241,6 +210,13 @@
     "enlarge": {
       "emoji_not_found": "❎ Ser ut til at emojien mangler, eller det er kanskje ikke en emoji."
     },
+    "ephemeral": {
+      "current": "ขณะนี้การตอบแบบ Ephemeral ของคุณ **{{status}}**",
+      "disabled": "✅ ปิดการตอบแบบ Ephemeral แล้ว คำสั่งที่รองรับจะตอบแบบสาธารณะ",
+      "enabled": "✅ เปิดการตอบแบบ Ephemeral สำหรับคำสั่งที่รองรับแล้ว",
+      "status_disabled": "ปิดอยู่",
+      "status_enabled": "เปิดอยู่"
+    },
     "eval": {
       "result": "🔭 ผลการทำงาน"
     },
@@ -269,6 +245,23 @@
       "sound_filtering": "❓ Vil du endre lyden på musikken din?",
       "unknown_filter": "❎ Umm..jeg vet ikke formatet til lyden `{{unknownFilters}}, du kan sjekke det ved å bruke **tilgjengelig** eller **ava**?",
       "unknown_input_option": "❓ Du kan spesifisere følgende parametere: add, remove, set, available, list, clear."
+    },
+    "forget": {
+      "no_data": "เราไม่มีข้อมูลใดๆ ที่จัดเก็บไว้สำหรับคุณ",
+      "confirm": "ใช่ ลบข้อมูลของฉัน",
+      "cancel": "ยกเลิก",
+      "title": "ลบข้อมูลของคุณ",
+      "description": "การดำเนินการนี้จะลบข้อมูลทั้งหมดของคุณอย่างถาวร รวมถึง:\n- ข้อมูลระดับและค่าประสบการณ์\n- ข้อมูลเลเวลแยกตามกิลด์\n\nการดำเนินการนี้ **ไม่สามารถยกเลิกได้** คุณแน่ใจหรือไม่?",
+      "success_title": "ลบข้อมูลแล้ว",
+      "success": "ข้อมูลส่วนตัวทั้งหมดของคุณถูกลบเรียบร้อยแล้ว",
+      "cancelled": "ยกเลิกการลบข้อมูลแล้ว",
+      "timeout": "หมดเวลายืนยัน ไม่มีข้อมูลใดถูกลบ",
+      "guild_only": "คำสั่งนี้ใช้ได้เฉพาะในเซิร์ฟเวอร์เท่านั้น",
+      "no_permission": "คุณต้องมีสิทธิ์ **จัดการเซิร์ฟเวอร์** เพื่อใช้คำสั่งนี้",
+      "guild_confirm": "ใช่ ลบข้อมูลกิลด์และออก",
+      "guild_title": "ลบข้อมูลกิลด์",
+      "guild_description": "การดำเนินการนี้จะลบข้อมูลทั้งหมดของเซิร์ฟเวอร์นี้อย่างถาวร และบอทจะออกจากเซิร์ฟเวอร์\n\nรวมถึง:\n- การตั้งค่าภาษา\n- การตั้งค่าโหมด DJ\n- การตั้งค่าการแจ้งเตือน\n- การตั้งค่าป้องกันบอท\n- บทสนทนาแชท\n- การตั้งค่าแคปต์ชา\n\nการดำเนินการนี้ **ไม่สามารถยกเลิกได้** คุณแน่ใจหรือไม่?",
+      "guild_success": "ข้อมูลกิลด์ทั้งหมดถูกลบแล้ว บอทจะออกจากเซิร์ฟเวอร์"
     },
     "games": {
       "accept": "ยอมรับ",
@@ -488,6 +481,16 @@
       "found_file": "Fant {{fileCount}} oppføringer av filer:\n```{{fileNames}}```",
       "only_owner_and_developers": "🚫 ขอโทษน้า แต่เอกสารพวกนี้ต้องได้รับอนุญาตจากเจ้าของหรือผู้ดูแลระบบก่อนย่อยทิ้งนะคะ"
     },
+    "loop": {
+      "autoplay": "เล่นอัตโนมัติ",
+      "looped": "🔁 ตั้งโหมด{{mode}}แล้วคะ",
+      "no_queue": "❎ ตอนนี้ไม่มีเพลงที่ฉันกำลังเล่นอยู่นะคะ",
+      "not_a_dj": "❎ คุณไม่มีบทบาทของผู้ควบคุมเพลง ฉันจึงไม่สามารถทำให้ได้ตามคำขอคะ",
+      "not_owner": "🚫 เฉพาะเจ้าของคิวเท่านั้นที่จะเปลี่ยนแปลงได้คะ",
+      "off": "ปิดการทำซ้ำ",
+      "queue": "ทำซ้ำคิว",
+      "track": "ทำซ้ำเพลง"
+    },
     "lyrics": {
       "can_not_find_lyrics": "Ingen tekster funnet for {{songName}}.",
       "no_queue": "❎ Akkurat nå er det ingen sang jeg spiller for øyeblikket.",
@@ -591,6 +594,7 @@
       "can_not_play_in_non_nsfw": "🚫 ฉันไม่สามารถเล่นเนื้อหานี้ที่จำกัดอายุในช่องที่ไม่ใช่ NSFW ได้คะ",
       "currently_playing": "🚫 รอสักครู่นะ ในตอนนี้ฉันไม่สามารถเล่นให้ได้เพราะสมาชิกรายอื่นกำลังเล่นเพลงอยู่ ลองขอให้เขาเพิ่มเพลงก่อนก็ได้น้า...",
       "no_queue": "❎ Nå har jeg ikke spilt noen sanger ennå.",
+      "no_result": "❎ หาเพลงนี้ไม่เจอเลยคะ ลองใช้ชื่อเพลงหรือลิงก์อื่นดูนะคะ",
       "not_a_dj": "❎ คุณไม่มีบทบาทของผู้ควบคุมเพลง ฉันจึงไม่สามารถทำให้ได้ตามคำขอคะ",
       "not_in_channel": "❓ Skriv inn en kanal først. Ellers, ikke hør på meg..."
     },
@@ -662,15 +666,6 @@
       "not_owner": "🚫 Bare eieren av køen kan endre den.",
       "removed": "❌ Fjernet **{{songName}}** fra køen.",
       "too_much": "❎ Det er ingen slik kø. Vennligst sjekk igjen."
-    },
-    "repeat": {
-      "no_queue": "❎ Akkurat nå er det ingen sang jeg spiller for øyeblikket.",
-      "not_a_dj": "❎ คุณไม่มีบทบาทของผู้ควบคุมเพลง ฉันจึงไม่สามารถทำให้ได้ตามคำขอคะ",
-      "not_owner": "🚫 Bare eieren av køen kan endre den.",
-      "off": "gjenta av",
-      "repeated": "🔁 {{repeatMode}}nå",
-      "repeat_queue": "gjenta køen",
-      "repeat_song": "gjenta sangen"
     },
     "resume": {
       "no_queue": "❎ Nå har jeg ikke spilt noen sanger ennå.",
