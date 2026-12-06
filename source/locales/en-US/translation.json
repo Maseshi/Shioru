@@ -496,7 +496,7 @@
     "meme": {
       "can_not_fetch": "Failed to fetch the meme. Please try again",
       "meme_not_found": "Couldn't find a meme of type that matches {{memeType}}.",
-      "not_your_button": "❎ Only the person who used this command can use this button."
+      "not_your_button": "❎ ปุ่มนี้ใช้ได้เฉพาะคนที่เรียกคำสั่งเท่านั้นค่ะ"
     },
     "message": {
       "can_not_edit": "❎ ฉันไม่สามารถแก้ไขข้อความดังกล่าวได้ อาจจะเพราะมีสิทธิ์ไม่พอ",
