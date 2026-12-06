@@ -1,29 +1,5 @@
 {
   "commands": {
-    "ephemeral": {
-      "current": "ขณะนี้การตอบแบบ Ephemeral ของคุณ **{{status}}**",
-      "disabled": "✅ ปิดการตอบแบบ Ephemeral แล้ว คำสั่งที่รองรับจะตอบแบบสาธารณะ",
-      "enabled": "✅ เปิดการตอบแบบ Ephemeral สำหรับคำสั่งที่รองรับแล้ว",
-      "status_disabled": "ปิดอยู่",
-      "status_enabled": "เปิดอยู่"
-    },
-    "forget": {
-      "no_data": "เราไม่มีข้อมูลใดๆ ที่จัดเก็บไว้สำหรับคุณ",
-      "confirm": "ใช่ ลบข้อมูลของฉัน",
-      "cancel": "ยกเลิก",
-      "title": "ลบข้อมูลของคุณ",
-      "description": "การดำเนินการนี้จะลบข้อมูลทั้งหมดของคุณอย่างถาวร รวมถึง:\n- ข้อมูลระดับและค่าประสบการณ์\n- ข้อมูลเลเวลแยกตามกิลด์\n\nการดำเนินการนี้ **ไม่สามารถยกเลิกได้** คุณแน่ใจหรือไม่?",
-      "success_title": "ลบข้อมูลแล้ว",
-      "success": "ข้อมูลส่วนตัวทั้งหมดของคุณถูกลบเรียบร้อยแล้ว",
-      "cancelled": "ยกเลิกการลบข้อมูลแล้ว",
-      "timeout": "หมดเวลายืนยัน ไม่มีข้อมูลใดถูกลบ",
-      "guild_only": "คำสั่งนี้ใช้ได้เฉพาะในเซิร์ฟเวอร์เท่านั้น",
-      "no_permission": "คุณต้องมีสิทธิ์ **จัดการเซิร์ฟเวอร์** เพื่อใช้คำสั่งนี้",
-      "guild_confirm": "ใช่ ลบข้อมูลกิลด์และออก",
-      "guild_title": "ลบข้อมูลกิลด์",
-      "guild_description": "การดำเนินการนี้จะลบข้อมูลทั้งหมดของเซิร์ฟเวอร์นี้อย่างถาวร และบอทจะออกจากเซิร์ฟเวอร์\n\nรวมถึง:\n- การตั้งค่าภาษา\n- การตั้งค่าโหมด DJ\n- การตั้งค่าการแจ้งเตือน\n- การตั้งค่าป้องกันบอท\n- บทสนทนาแชท\n- การตั้งค่าแคปต์ชา\n\nการดำเนินการนี้ **ไม่สามารถยกเลิกได้** คุณแน่ใจหรือไม่?",
-      "guild_success": "ข้อมูลกิลด์ทั้งหมดถูกลบแล้ว บอทจะออกจากเซิร์ฟเวอร์"
-    },
     "about": {
       "commands": "คำสั่ง",
       "connection": "เชื่อมต่อ",
@@ -98,13 +74,6 @@
       "prevent_message": "Ta wiadomość jest chroniona.",
       "spam_messages_name": "blokować spam wiadomości",
       "spam_messages_success": "✅ Twoje reguły AutoModa zostały utworzone, spam w wiadomościach zostanie zablokowany."
-    },
-    "autoplay": {
-      "no_queue": "❎ Hmm...ale piosenka jeszcze się nie zaczęła?",
-      "not_a_dj": "❎ คุณไม่มีบทบาทของผู้ควบคุมเพลง ฉันจึงไม่สามารถทำให้ได้ตามคำขอคะ",
-      "not_queue_owner": "🚫 Tylko właściciel kolejki może to zmienić.",
-      "off": "📻 Tryb autoodtwarzania wyłączony",
-      "on": "📻 Tryb automatycznego odtwarzania włączony"
     },
     "ban": {
       "banned_for_time": "{{userName}} zbanowany na **{{days}}** dni",
@@ -241,6 +210,13 @@
     "enlarge": {
       "emoji_not_found": "❎ Wygląda na to, że brakuje emoji lub może to nie być emoji."
     },
+    "ephemeral": {
+      "current": "ขณะนี้การตอบแบบ Ephemeral ของคุณ **{{status}}**",
+      "disabled": "✅ ปิดการตอบแบบ Ephemeral แล้ว คำสั่งที่รองรับจะตอบแบบสาธารณะ",
+      "enabled": "✅ เปิดการตอบแบบ Ephemeral สำหรับคำสั่งที่รองรับแล้ว",
+      "status_disabled": "ปิดอยู่",
+      "status_enabled": "เปิดอยู่"
+    },
     "eval": {
       "result": "🔭 ผลการทำงาน"
     },
@@ -269,6 +245,23 @@
       "sound_filtering": "❓Chcesz zmienić brzmienie swojej muzyki?",
       "unknown_filter": "❎ Umm.. Nie znam formatu dźwięku `{{unknownFilters}}`, możesz to sprawdzić za pomocą **dostępne** czy **ava**?",
       "unknown_input_option": "❓ Możesz określić następujące parametry: dodaj, usuń, ustaw, dostępne, lista, wyczyść."
+    },
+    "forget": {
+      "no_data": "เราไม่มีข้อมูลใดๆ ที่จัดเก็บไว้สำหรับคุณ",
+      "confirm": "ใช่ ลบข้อมูลของฉัน",
+      "cancel": "ยกเลิก",
+      "title": "ลบข้อมูลของคุณ",
+      "description": "การดำเนินการนี้จะลบข้อมูลทั้งหมดของคุณอย่างถาวร รวมถึง:\n- ข้อมูลระดับและค่าประสบการณ์\n- ข้อมูลเลเวลแยกตามกิลด์\n\nการดำเนินการนี้ **ไม่สามารถยกเลิกได้** คุณแน่ใจหรือไม่?",
+      "success_title": "ลบข้อมูลแล้ว",
+      "success": "ข้อมูลส่วนตัวทั้งหมดของคุณถูกลบเรียบร้อยแล้ว",
+      "cancelled": "ยกเลิกการลบข้อมูลแล้ว",
+      "timeout": "หมดเวลายืนยัน ไม่มีข้อมูลใดถูกลบ",
+      "guild_only": "คำสั่งนี้ใช้ได้เฉพาะในเซิร์ฟเวอร์เท่านั้น",
+      "no_permission": "คุณต้องมีสิทธิ์ **จัดการเซิร์ฟเวอร์** เพื่อใช้คำสั่งนี้",
+      "guild_confirm": "ใช่ ลบข้อมูลกิลด์และออก",
+      "guild_title": "ลบข้อมูลกิลด์",
+      "guild_description": "การดำเนินการนี้จะลบข้อมูลทั้งหมดของเซิร์ฟเวอร์นี้อย่างถาวร และบอทจะออกจากเซิร์ฟเวอร์\n\nรวมถึง:\n- การตั้งค่าภาษา\n- การตั้งค่าโหมด DJ\n- การตั้งค่าการแจ้งเตือน\n- การตั้งค่าป้องกันบอท\n- บทสนทนาแชท\n- การตั้งค่าแคปต์ชา\n\nการดำเนินการนี้ **ไม่สามารถยกเลิกได้** คุณแน่ใจหรือไม่?",
+      "guild_success": "ข้อมูลกิลด์ทั้งหมดถูกลบแล้ว บอทจะออกจากเซิร์ฟเวอร์"
     },
     "games": {
       "accept": "ยอมรับ",
@@ -488,6 +481,16 @@
       "found_file": "Znaleziono {{fileCount}} wpisów plików:\n```{{fileNames}}```",
       "only_owner_and_developers": "🚫 ขอโทษน้า แต่เอกสารพวกนี้ต้องได้รับอนุญาตจากเจ้าของหรือผู้ดูแลระบบก่อนย่อยทิ้งนะคะ"
     },
+    "loop": {
+      "autoplay": "เล่นอัตโนมัติ",
+      "looped": "🔁 ตั้งโหมด{{mode}}แล้วคะ",
+      "no_queue": "❎ ตอนนี้ไม่มีเพลงที่ฉันกำลังเล่นอยู่นะคะ",
+      "not_a_dj": "❎ คุณไม่มีบทบาทของผู้ควบคุมเพลง ฉันจึงไม่สามารถทำให้ได้ตามคำขอคะ",
+      "not_owner": "🚫 เฉพาะเจ้าของคิวเท่านั้นที่จะเปลี่ยนแปลงได้คะ",
+      "off": "ปิดการทำซ้ำ",
+      "queue": "ทำซ้ำคิว",
+      "track": "ทำซ้ำเพลง"
+    },
     "lyrics": {
       "can_not_find_lyrics": "Nie znaleziono tekstu dla {{songName}}.",
       "no_queue": "❎ W tej chwili nie ma utworu, który aktualnie odtwarzam.",
@@ -591,6 +594,7 @@
       "can_not_play_in_non_nsfw": "🚫 ฉันไม่สามารถเล่นเนื้อหานี้ที่จำกัดอายุในช่องที่ไม่ใช่ NSFW ได้คะ",
       "currently_playing": "🚫 รอสักครู่นะ ในตอนนี้ฉันไม่สามารถเล่นให้ได้เพราะสมาชิกรายอื่นกำลังเล่นเพลงอยู่ ลองขอให้เขาเพิ่มเพลงก่อนก็ได้น้า...",
       "no_queue": "❎ Teraz nie grałem jeszcze żadnych piosenek.",
+      "no_result": "❎ หาเพลงนี้ไม่เจอเลยคะ ลองใช้ชื่อเพลงหรือลิงก์อื่นดูนะคะ",
       "not_a_dj": "❎ คุณไม่มีบทบาทของผู้ควบคุมเพลง ฉันจึงไม่สามารถทำให้ได้ตามคำขอคะ",
       "not_in_channel": "❓ Najpierw wprowadź dowolny kanał. Inaczej nie słuchaj mnie..."
     },
@@ -662,15 +666,6 @@
       "not_owner": "🚫 Tylko właściciel kolejki może to zmienić.",
       "removed": "❌ Usunięto **{{songName}}** z kolejki.",
       "too_much": "❎Nie ma takiej kolejki. Prosze Sprawdź ponownie."
-    },
-    "repeat": {
-      "no_queue": "❎ W tej chwili nie ma utworu, który aktualnie odtwarzam.",
-      "not_a_dj": "❎ คุณไม่มีบทบาทของผู้ควบคุมเพลง ฉันจึงไม่สามารถทำให้ได้ตามคำขอคะ",
-      "not_owner": "🚫 Tylko właściciel kolejki może to zmienić.",
-      "off": "powtórzyć",
-      "repeated": "🔁 {{repeatMode}}teraz",
-      "repeat_queue": "powtórka kolejki",
-      "repeat_song": "powtórz piosenkę"
     },
     "resume": {
       "no_queue": "❎ Teraz nie grałem jeszcze żadnych piosenek.",
