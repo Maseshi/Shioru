@@ -14,14 +14,8 @@ module.exports = {
     .setDescription("Join the audio channel.")
     .setDescriptionLocalizations({ th: "เข้าร่วมช่องสัญญาณเสียง" })
     .setDefaultMemberPermissions(PermissionFlagsBits.Connect)
-    .setContexts([
-      InteractionContextType.Guild,
-      InteractionContextType.PrivateChannel,
-    ])
-    .setIntegrationTypes([
-      ApplicationIntegrationType.GuildInstall,
-      ApplicationIntegrationType.UserInstall,
-    ])
+    .setContexts([InteractionContextType.Guild])
+    .setIntegrationTypes([ApplicationIntegrationType.GuildInstall])
     .addChannelOption((option) =>
       option
         .setName("channel")

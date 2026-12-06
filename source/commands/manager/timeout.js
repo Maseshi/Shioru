@@ -15,10 +15,7 @@ module.exports = {
     .setDescription("Set a time limit for members before they leave the guild.")
     .setDescriptionLocalizations({ th: "กำหนดเวลาให้สมาชิกก่อนออกจากกิลด์" })
     .setDefaultMemberPermissions(PermissionFlagsBits.ModerateMembers)
-    .setContexts([
-      InteractionContextType.Guild,
-      InteractionContextType.PrivateChannel,
-    ])
+    .setContexts([InteractionContextType.Guild])
     .setIntegrationTypes([ApplicationIntegrationType.GuildInstall])
     .addSubcommand((subcommand) =>
       subcommand

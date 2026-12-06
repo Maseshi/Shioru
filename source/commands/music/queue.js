@@ -20,14 +20,8 @@ module.exports = {
     .setDescription("Check songs in the queue")
     .setDescriptionLocalizations({ th: "ตรวจสอบเพลงในคิว" })
     .setDefaultMemberPermissions()
-    .setContexts([
-      InteractionContextType.Guild,
-      InteractionContextType.PrivateChannel,
-    ])
-    .setIntegrationTypes([
-      ApplicationIntegrationType.GuildInstall,
-      ApplicationIntegrationType.UserInstall,
-    ]),
+    .setContexts([InteractionContextType.Guild])
+    .setIntegrationTypes([ApplicationIntegrationType.GuildInstall]),
   async execute(interaction) {
     const queue = interaction.client.player.getQueue(interaction);
 

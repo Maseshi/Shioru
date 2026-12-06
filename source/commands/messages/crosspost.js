@@ -21,11 +21,7 @@ module.exports = {
       th: "เผยแพร่ข้อความในช่องประกาศไปยังทุกช่องที่ติดตาม",
     })
     .setDefaultMemberPermissions(PermissionFlagsBits.ManageMessages)
-    .setContexts([
-      InteractionContextType.BotDM,
-      InteractionContextType.Guild,
-      InteractionContextType.PrivateChannel,
-    ])
+    .setContexts([InteractionContextType.BotDM, InteractionContextType.Guild])
     .setIntegrationTypes([ApplicationIntegrationType.GuildInstall])
     .addStringOption((option) =>
       option

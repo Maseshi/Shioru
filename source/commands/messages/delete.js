@@ -16,11 +16,7 @@ module.exports = {
     .setDescription("Delete unwanted messages")
     .setDescriptionLocalizations({ th: "ลบข้อความที่ไม่ต้องการ" })
     .setDefaultMemberPermissions(PermissionFlagsBits.ManageMessages)
-    .setContexts([
-      InteractionContextType.BotDM,
-      InteractionContextType.Guild,
-      InteractionContextType.PrivateChannel,
-    ])
+    .setContexts([InteractionContextType.BotDM, InteractionContextType.Guild])
     .setIntegrationTypes([ApplicationIntegrationType.GuildInstall])
     .addStringOption((option) =>
       option
@@ -42,7 +38,7 @@ module.exports = {
           ),
           ephemeral: true,
         });
-      if (!message.deleteable)
+      if (!message.deletable)
         return await interaction.reply({
           content: interaction.client.i18n.t("commands.delete.can_not_delete"),
           ephemeral: true,
@@ -50,7 +46,7 @@ module.exports = {
 
       await message.delete();
     } catch (error) {
-      catchError(
+      return await catchError(
         interaction.client,
         interaction,
         module.exports.data.name,

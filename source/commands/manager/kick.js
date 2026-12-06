@@ -16,10 +16,7 @@ module.exports = {
     .setDescription("Kick members from the server.")
     .setDescriptionLocalizations({ th: "เตะสมาชิกจากออกเซิร์ฟเวอร์" })
     .setDefaultMemberPermissions(PermissionFlagsBits.KickMembers)
-    .setContexts([
-      InteractionContextType.Guild,
-      InteractionContextType.PrivateChannel,
-    ])
+    .setContexts([InteractionContextType.Guild])
     .setIntegrationTypes([ApplicationIntegrationType.GuildInstall])
     .addUserOption((option) =>
       option

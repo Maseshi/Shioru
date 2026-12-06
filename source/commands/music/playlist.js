@@ -21,14 +21,8 @@ module.exports = {
     .setDescription("Create or add a playlist of songs.")
     .setDescriptionLocalizations({ th: "สร้างหรือเพิ่มเพลย์ลิสต์ของเพลง" })
     .setDefaultMemberPermissions(PermissionFlagsBits.Connect)
-    .setContexts([
-      InteractionContextType.Guild,
-      InteractionContextType.PrivateChannel,
-    ])
-    .setIntegrationTypes([
-      ApplicationIntegrationType.GuildInstall,
-      ApplicationIntegrationType.UserInstall,
-    ])
+    .setContexts([InteractionContextType.Guild])
+    .setIntegrationTypes([ApplicationIntegrationType.GuildInstall])
     .addStringOption((option) =>
       option
         .setName("links")

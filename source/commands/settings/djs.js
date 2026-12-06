@@ -19,10 +19,7 @@ module.exports = {
     .setDescription("Set who has permission to control music")
     .setDescriptionLocalizations({ th: "ตั้งค่าผู้ที่มีสิทธิ์ในการควบคุมเพลง" })
     .setDefaultMemberPermissions(PermissionFlagsBits.ManageGuild)
-    .setContexts([
-      InteractionContextType.Guild,
-      InteractionContextType.PrivateChannel,
-    ])
+    .setContexts([InteractionContextType.Guild])
     .setIntegrationTypes([ApplicationIntegrationType.GuildInstall])
     .addSubcommand((subcommand) =>
       subcommand

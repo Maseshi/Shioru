@@ -19,10 +19,7 @@ module.exports = {
       th: "จัดการสมาชิกในกิลด์ที่ทำผิดด้วยการแบน",
     })
     .setDefaultMemberPermissions(PermissionFlagsBits.BanMembers)
-    .setContexts([
-      InteractionContextType.Guild,
-      InteractionContextType.PrivateChannel,
-    ])
+    .setContexts([InteractionContextType.Guild])
     .setIntegrationTypes([ApplicationIntegrationType.GuildInstall])
     .addSubcommandGroup((subcommandGroup) =>
       subcommandGroup

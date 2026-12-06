@@ -14,15 +14,8 @@ module.exports = {
     .setDescription("Create an embedded message")
     .setDescriptionLocalizations({ th: "สร้างข้อความแบบฝัง" })
     .setDefaultMemberPermissions(PermissionFlagsBits.ManageMessages)
-    .setContexts([
-      InteractionContextType.BotDM,
-      InteractionContextType.Guild,
-      InteractionContextType.PrivateChannel,
-    ])
-    .setIntegrationTypes([
-      ApplicationIntegrationType.GuildInstall,
-      ApplicationIntegrationType.UserInstall,
-    ])
+    .setContexts([InteractionContextType.BotDM, InteractionContextType.Guild])
+    .setIntegrationTypes([ApplicationIntegrationType.GuildInstall])
     .addSubcommand((subcommand) =>
       subcommand
         .setName("send")

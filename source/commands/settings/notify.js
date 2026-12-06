@@ -23,14 +23,8 @@ module.exports = {
     .setDescription("Set up the notifications you want.")
     .setDescriptionLocalizations({ th: "ตั้งค่าการแจ้งเตือนที่คุณต้องการ" })
     .setDefaultMemberPermissions(PermissionFlagsBits.ManageGuild)
-    .setContexts([
-      InteractionContextType.Guild,
-      InteractionContextType.PrivateChannel,
-    ])
-    .setIntegrationTypes([
-      ApplicationIntegrationType.GuildInstall,
-      ApplicationIntegrationType.UserInstall,
-    ])
+    .setContexts([InteractionContextType.Guild])
+    .setIntegrationTypes([ApplicationIntegrationType.GuildInstall])
     .addSubcommand((subcommand) =>
       subcommand
         .setName("list")

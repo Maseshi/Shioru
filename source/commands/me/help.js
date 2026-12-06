@@ -10,10 +10,20 @@ const {
   ActionRowBuilder,
   ComponentType,
   Colors,
+  Collection,
   InteractionContextType,
   ApplicationIntegrationType,
 } = require("discord.js");
 const { newLines } = require("../../utils/miscUtils");
+
+/**
+ * Whether a command can run in the context the interaction came from.
+ * Commands without declared contexts are treated as available everywhere.
+ */
+const isAvailableIn = (command, context) => {
+  const contexts = command?.data.contexts;
+  return context == null || !contexts?.length || contexts.includes(context);
+};
 
 module.exports = {
   ephemeral: true,
@@ -60,8 +70,12 @@ module.exports = {
     let choices = [];
 
     if (focusedOption.name === "command") {
+      const availableCommands = interaction.client.commands.filter((command) =>
+        isAvailableIn(command, interaction.context),
+      );
+
       if (inputCommand) {
-        choices = interaction.client.commands
+        choices = availableCommands
           .map((value) =>
             value.data.name.includes(inputCommand.toLowerCase())
               ? value.data.name
@@ -70,7 +84,7 @@ module.exports = {
           .filter(Boolean)
           .slice(0, 25);
       } else {
-        choices = interaction.client.commands
+        choices = availableCommands
           .sort(() => Math.random() - 0.5)
           .map((value) => value.data.name)
           .slice(0, 25);
@@ -103,8 +117,8 @@ module.exports = {
     );
   },
   async execute(interaction) {
-    const inputCommand = interaction.options.getString("command") ?? "";
-    const inputContext = interaction.options.getString("context") ?? "";
+    let inputCommand = interaction.options.getString("command") ?? "";
+    let inputContext = interaction.options.getString("context") ?? "";
 
     if (inputCommand && inputContext)
       return await interaction.reply(
@@ -113,7 +127,19 @@ module.exports = {
         }),
       );
 
-    const clientCommands = interaction.client.temp.commands;
+    // Only list commands that can run where /help was used.
+    const clientCommands = interaction.client.temp.commands
+      .mapValues((category) =>
+        Object.fromEntries(
+          Object.entries(category).filter(([name]) =>
+            isAvailableIn(
+              interaction.client.commands.get(name),
+              interaction.context,
+            ),
+          ),
+        ),
+      )
+      .filter((category) => Object.keys(category).length > 0);
     const commandCategory = {
       developer: {
         emoji: "💻",
@@ -165,7 +191,24 @@ module.exports = {
       },
     };
     const clientContexts = interaction.client.temp.contexts;
-    const guildCommands = await interaction.guild.commands.fetch();
+
+    // Unknown or unavailable inputs fall back to the home page.
+    if (!clientCommands.some((category) => category[inputCommand]))
+      inputCommand = "";
+    if (!clientContexts.some((context) => context.name === inputContext))
+      inputContext = "";
+
+    // Production registers commands globally; development registers them in the
+    // test guild. DMs and user-installed contexts have no guild to fetch from.
+    // Command IDs are only used for mentions, so a failed fetch falls back to 0.
+    const [globalCommands, guildCommands] = await Promise.all([
+      interaction.client.application.commands
+        .fetch()
+        .catch(() => new Collection()),
+      interaction.guild?.commands.fetch().catch(() => new Collection()) ??
+        new Collection(),
+    ]);
+    const applicationCommands = guildCommands.concat(globalCommands);
 
     const clientUsername = interaction.client.user.username;
     const clientAvatarURL = interaction.client.user.avatarURL();
@@ -234,7 +277,7 @@ module.exports = {
       const clientContext = clientContexts.find(
         (value) => value.name === selection,
       );
-      const guildCommand = guildCommands.find(
+      const guildCommand = applicationCommands.find(
         (command) =>
           command.type !== ApplicationCommandType.ChatInput &&
           command.name === selection,
@@ -245,10 +288,8 @@ module.exports = {
       const clientPermissions = clientContext.permissions
         ? new PermissionsBitField(clientContext.permissions).toArray()
         : interaction.client.i18n.t("commands.help.none");
-      const userPermissions = guildCommand.default_member_permissions
-        ? new PermissionsBitField(
-            guildCommand.default_member_permissions,
-          ).toArray()
+      const userPermissions = guildCommand?.defaultMemberPermissions
+        ? guildCommand.defaultMemberPermissions.toArray()
         : interaction.client.i18n.t("commands.help.none");
 
       embed.setDescription(
@@ -272,7 +313,7 @@ module.exports = {
       const clientCommand = clientCommands.find(
         (value) => value[selection] && value[selection].name === selection,
       )[selection];
-      const guildCommand = guildCommands.find(
+      const guildCommand = applicationCommands.find(
         (command) =>
           command.type === ApplicationCommandType.ChatInput &&
           command.name === selection,
@@ -289,12 +330,10 @@ module.exports = {
       const clientPermissions = clientCommand.permissions
         ? new PermissionsBitField(clientCommand.permissions).toArray()
         : interaction.client.i18n.t("commands.help.none");
-      const userPermissions = guildCommand.default_member_permissions
-        ? new PermissionsBitField(
-            guildCommand.default_member_permissions,
-          ).toArray()
+      const userPermissions = guildCommand?.defaultMemberPermissions
+        ? guildCommand.defaultMemberPermissions.toArray()
         : interaction.client.i18n.t("commands.help.none");
-      const options = guildCommand.options
+      const options = guildCommand?.options
         ? newLines(
             ...guildCommand.options
               .filter((option) =>
@@ -306,9 +345,8 @@ module.exports = {
               .map((option) => {
                 const optionName = option.name;
                 const optionDescription =
-                  (option.description_localizations
-                    ? option.description_localizations[interaction.locale]
-                    : option.description) ??
+                  option.descriptionLocalizations?.[interaction.locale] ??
+                  option.description ??
                   interaction.client.i18n.t("commands.help.none");
                 const optionOptions = option.options
                   ? option.options
@@ -321,11 +359,10 @@ module.exports = {
                       .map((nestedOption) => {
                         const subOptionName = nestedOption.name;
                         const subOptionDescription =
-                          (nestedOption.description_localizations
-                            ? nestedOption.description_localizations[
-                                interaction.locale
-                              ]
-                            : nestedOption.description) ??
+                          nestedOption.descriptionLocalizations?.[
+                            interaction.locale
+                          ] ??
+                          nestedOption.description ??
                           interaction.client.i18n.t("commands.help.none");
 
                         return ` - </${name} ${optionName} ${subOptionName}:${id}>: ${subOptionDescription}`;
@@ -513,7 +550,7 @@ module.exports = {
             const category = clientCommands.get(selection);
 
             for (const index in category) {
-              const guildCommand = guildCommands.find(
+              const guildCommand = applicationCommands.find(
                 (command) =>
                   command.type === ApplicationCommandType.ChatInput &&
                   command.name === category[index].name,

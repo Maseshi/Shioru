@@ -23,11 +23,7 @@ module.exports = {
       PermissionFlagsBits.ReadMessageHistory |
         PermissionFlagsBits.ManageMessages,
     )
-    .setContexts([
-      InteractionContextType.BotDM,
-      InteractionContextType.Guild,
-      InteractionContextType.PrivateChannel,
-    ])
+    .setContexts([InteractionContextType.Guild])
     .setIntegrationTypes([ApplicationIntegrationType.GuildInstall])
     .addSubcommand((subcommand) =>
       subcommand

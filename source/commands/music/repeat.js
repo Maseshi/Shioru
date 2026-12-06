@@ -13,14 +13,8 @@ module.exports = {
     .setDescription("Toggle repeating playback mode.")
     .setDescriptionLocalizations({ th: "สลับโหมดของการเล่นเพลงซ้ำ" })
     .setDefaultMemberPermissions()
-    .setContexts([
-      InteractionContextType.Guild,
-      InteractionContextType.PrivateChannel,
-    ])
-    .setIntegrationTypes([
-      ApplicationIntegrationType.GuildInstall,
-      ApplicationIntegrationType.UserInstall,
-    ])
+    .setContexts([InteractionContextType.Guild])
+    .setIntegrationTypes([ApplicationIntegrationType.GuildInstall])
     .addIntegerOption((option) =>
       option
         .setName("mode")

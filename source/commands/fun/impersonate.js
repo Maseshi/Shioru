@@ -15,14 +15,8 @@ module.exports = {
     .setDescription("Summons a fake user to reply.")
     .setDescriptionLocalizations({ th: "เสกผู้ใช้ปลอมขึ้นมาตอบกลับ" })
     .setDefaultMemberPermissions(PermissionFlagsBits.ManageWebhooks)
-    .setContexts([
-      InteractionContextType.Guild,
-      InteractionContextType.PrivateChannel,
-    ])
-    .setIntegrationTypes([
-      ApplicationIntegrationType.GuildInstall,
-      ApplicationIntegrationType.UserInstall,
-    ])
+    .setContexts([InteractionContextType.Guild])
+    .setIntegrationTypes([ApplicationIntegrationType.GuildInstall])
     .addUserOption((option) =>
       option
         .setName("user")

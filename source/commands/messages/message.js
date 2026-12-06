@@ -16,15 +16,8 @@ module.exports = {
     .setDescription("Let the bot print instead")
     .setDescriptionLocalizations({ th: "ปล่อยให้บอทพิมพ์แทน" })
     .setDefaultMemberPermissions(PermissionFlagsBits.ManageMessages)
-    .setContexts([
-      InteractionContextType.BotDM,
-      InteractionContextType.Guild,
-      InteractionContextType.PrivateChannel,
-    ])
-    .setIntegrationTypes([
-      ApplicationIntegrationType.GuildInstall,
-      ApplicationIntegrationType.UserInstall,
-    ])
+    .setContexts([InteractionContextType.BotDM, InteractionContextType.Guild])
+    .setIntegrationTypes([ApplicationIntegrationType.GuildInstall])
     .addSubcommand((subcommand) =>
       subcommand
         .setName("send")

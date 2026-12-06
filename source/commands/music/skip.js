@@ -13,14 +13,8 @@ module.exports = {
     .setDescription("Skip the currently playing song.")
     .setDescriptionLocalizations({ th: "ข้ามเพลงที่กำลังเล่นอยู่" })
     .setDefaultMemberPermissions()
-    .setContexts([
-      InteractionContextType.Guild,
-      InteractionContextType.PrivateChannel,
-    ])
-    .setIntegrationTypes([
-      ApplicationIntegrationType.GuildInstall,
-      ApplicationIntegrationType.UserInstall,
-    ]),
+    .setContexts([InteractionContextType.Guild])
+    .setIntegrationTypes([ApplicationIntegrationType.GuildInstall]),
   async execute(interaction) {
     const queue = interaction.client.player.getQueue(interaction);
 

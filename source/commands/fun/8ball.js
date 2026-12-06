@@ -60,8 +60,8 @@ module.exports = {
     ];
     const ball = Math.floor(Math.random() * choices.length);
 
-    const memberAvatar = interaction.member.user.displayAvatarURL();
-    const memberName = interaction.member.user.username;
+    const memberAvatar = interaction.user.displayAvatarURL();
+    const memberName = interaction.user.username;
     const eightBallEmbed = new EmbedBuilder()
       .setColor(Colors.Blue)
       .setTitle(interaction.client.i18n.t("commands.eight_ball.game"))

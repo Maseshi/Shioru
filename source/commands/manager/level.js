@@ -15,10 +15,7 @@ module.exports = {
     .setDescription("Manage levels within the server.")
     .setDescriptionLocalizations({ th: "จัดการเลเวลภายในเซิร์ฟเวอร์" })
     .setDefaultMemberPermissions(PermissionFlagsBits.ManageGuild)
-    .setContexts([
-      InteractionContextType.Guild,
-      InteractionContextType.PrivateChannel,
-    ])
+    .setContexts([InteractionContextType.Guild])
     .setIntegrationTypes([ApplicationIntegrationType.GuildInstall])
     .addSubcommand((subcommand) =>
       subcommand

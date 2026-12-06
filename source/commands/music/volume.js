@@ -13,14 +13,8 @@ module.exports = {
     .setDescription("Adjust the music volume")
     .setDescriptionLocalizations({ th: "ปรับระดับเสียงเพลง" })
     .setDefaultMemberPermissions()
-    .setContexts([
-      InteractionContextType.Guild,
-      InteractionContextType.PrivateChannel,
-    ])
-    .setIntegrationTypes([
-      ApplicationIntegrationType.GuildInstall,
-      ApplicationIntegrationType.UserInstall,
-    ])
+    .setContexts([InteractionContextType.Guild])
+    .setIntegrationTypes([ApplicationIntegrationType.GuildInstall])
     .addIntegerOption((option) =>
       option
         .setName("percent")

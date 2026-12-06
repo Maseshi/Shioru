@@ -13,14 +13,8 @@ module.exports = {
     .setDescription("Turn on / off automatic music playing")
     .setDescriptionLocalizations({ th: "เปิด/ปิดการเล่นเพลงอัตโนมัติ" })
     .setDefaultMemberPermissions()
-    .setContexts([
-      InteractionContextType.Guild,
-      InteractionContextType.PrivateChannel,
-    ])
-    .setIntegrationTypes([
-      ApplicationIntegrationType.GuildInstall,
-      ApplicationIntegrationType.UserInstall,
-    ]),
+    .setContexts([InteractionContextType.Guild])
+    .setIntegrationTypes([ApplicationIntegrationType.GuildInstall]),
   async execute(interaction) {
     const queue = interaction.client.player.getQueue(interaction);
 
