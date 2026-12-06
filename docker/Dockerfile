@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.7
 
-ARG NODE_VERSION=22-alpine
+ARG NODE_VERSION=lts-alpine
 
 FROM node:${NODE_VERSION} AS dependencies
 
