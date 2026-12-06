@@ -495,7 +495,8 @@
     },
     "meme": {
       "can_not_fetch": "Det gick inte att hämta meme. Var god försök igen.",
-      "meme_not_found": "Inget meme av typen som matchar {{memeType}}hittades."
+      "meme_not_found": "Inget meme av typen som matchar {{memeType}}hittades.",
+      "not_your_button": "❎ ปุ่มนี้ใช้ได้เฉพาะคนที่เรียกคำสั่งเท่านั้นค่ะ"
     },
     "message": {
       "can_not_edit": "❎ ฉันไม่สามารถแก้ไขข้อความดังกล่าวได้ อาจจะเพราะมีสิทธิ์ไม่พอ",
