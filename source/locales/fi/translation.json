@@ -1,29 +1,5 @@
 {
   "commands": {
-    "ephemeral": {
-      "current": "ขณะนี้การตอบแบบ Ephemeral ของคุณ **{{status}}**",
-      "disabled": "✅ ปิดการตอบแบบ Ephemeral แล้ว คำสั่งที่รองรับจะตอบแบบสาธารณะ",
-      "enabled": "✅ เปิดการตอบแบบ Ephemeral สำหรับคำสั่งที่รองรับแล้ว",
-      "status_disabled": "ปิดอยู่",
-      "status_enabled": "เปิดอยู่"
-    },
-    "forget": {
-      "no_data": "เราไม่มีข้อมูลใดๆ ที่จัดเก็บไว้สำหรับคุณ",
-      "confirm": "ใช่ ลบข้อมูลของฉัน",
-      "cancel": "ยกเลิก",
-      "title": "ลบข้อมูลของคุณ",
-      "description": "การดำเนินการนี้จะลบข้อมูลทั้งหมดของคุณอย่างถาวร รวมถึง:\n- ข้อมูลระดับและค่าประสบการณ์\n- ข้อมูลเลเวลแยกตามกิลด์\n\nการดำเนินการนี้ **ไม่สามารถยกเลิกได้** คุณแน่ใจหรือไม่?",
-      "success_title": "ลบข้อมูลแล้ว",
-      "success": "ข้อมูลส่วนตัวทั้งหมดของคุณถูกลบเรียบร้อยแล้ว",
-      "cancelled": "ยกเลิกการลบข้อมูลแล้ว",
-      "timeout": "หมดเวลายืนยัน ไม่มีข้อมูลใดถูกลบ",
-      "guild_only": "คำสั่งนี้ใช้ได้เฉพาะในเซิร์ฟเวอร์เท่านั้น",
-      "no_permission": "คุณต้องมีสิทธิ์ **จัดการเซิร์ฟเวอร์** เพื่อใช้คำสั่งนี้",
-      "guild_confirm": "ใช่ ลบข้อมูลกิลด์และออก",
-      "guild_title": "ลบข้อมูลกิลด์",
-      "guild_description": "การดำเนินการนี้จะลบข้อมูลทั้งหมดของเซิร์ฟเวอร์นี้อย่างถาวร และบอทจะออกจากเซิร์ฟเวอร์\n\nรวมถึง:\n- การตั้งค่าภาษา\n- การตั้งค่าโหมด DJ\n- การตั้งค่าการแจ้งเตือน\n- การตั้งค่าป้องกันบอท\n- บทสนทนาแชท\n- การตั้งค่าแคปต์ชา\n\nการดำเนินการนี้ **ไม่สามารถยกเลิกได้** คุณแน่ใจหรือไม่?",
-      "guild_success": "ข้อมูลกิลด์ทั้งหมดถูกลบแล้ว บอทจะออกจากเซิร์ฟเวอร์"
-    },
     "about": {
       "commands": "คำสั่ง",
       "connection": "เชื่อมต่อ",
@@ -98,13 +74,6 @@
       "prevent_message": "Tämä viesti on suojattu.",
       "spam_messages_name": "estää roskapostin",
       "spam_messages_success": "✅ AutoMod-säännöt on luotu, viestiroskaposti estetään."
-    },
-    "autoplay": {
-      "no_queue": "❎ Hmm... mutta kappale ei ole vielä edes alkanut?",
-      "not_a_dj": "❎ คุณไม่มีบทบาทของผู้ควบคุมเพลง ฉันจึงไม่สามารถทำให้ได้ตามคำขอคะ",
-      "not_queue_owner": "🚫 Vain jonon omistaja voi muuttaa sitä.",
-      "off": "📻 Automaattinen toistotila pois päältä",
-      "on": "📻 Automaattinen toistotila päällä"
     },
     "ban": {
       "banned_for_time": "{{userName}} kielletty **{{days}}** päiväksi",
@@ -241,6 +210,13 @@
     "enlarge": {
       "emoji_not_found": "❎ Näyttää siltä, että emoji puuttuu tai se ei ehkä ole emoji."
     },
+    "ephemeral": {
+      "current": "ขณะนี้การตอบแบบ Ephemeral ของคุณ **{{status}}**",
+      "disabled": "✅ ปิดการตอบแบบ Ephemeral แล้ว คำสั่งที่รองรับจะตอบแบบสาธารณะ",
+      "enabled": "✅ เปิดการตอบแบบ Ephemeral สำหรับคำสั่งที่รองรับแล้ว",
+      "status_disabled": "ปิดอยู่",
+      "status_enabled": "เปิดอยู่"
+    },
     "eval": {
       "result": "🔭 ผลการทำงาน"
     },
@@ -269,6 +245,23 @@
       "sound_filtering": "❓ Haluatko muuttaa musiikkisi ääntä?",
       "unknown_filter": "❎ Hmm..en tiedä äänen `{{unknownFilters}}` muotoa, voit tarkistaa sen käyttämällä **saatavilla** vai **ava**?",
       "unknown_input_option": "❓ Voit määrittää seuraavat parametrit: lisää, poista, aseta, käytettävissä, luettelo, tyhjennä."
+    },
+    "forget": {
+      "no_data": "เราไม่มีข้อมูลใดๆ ที่จัดเก็บไว้สำหรับคุณ",
+      "confirm": "ใช่ ลบข้อมูลของฉัน",
+      "cancel": "ยกเลิก",
+      "title": "ลบข้อมูลของคุณ",
+      "description": "การดำเนินการนี้จะลบข้อมูลทั้งหมดของคุณอย่างถาวร รวมถึง:\n- ข้อมูลระดับและค่าประสบการณ์\n- ข้อมูลเลเวลแยกตามกิลด์\n\nการดำเนินการนี้ **ไม่สามารถยกเลิกได้** คุณแน่ใจหรือไม่?",
+      "success_title": "ลบข้อมูลแล้ว",
+      "success": "ข้อมูลส่วนตัวทั้งหมดของคุณถูกลบเรียบร้อยแล้ว",
+      "cancelled": "ยกเลิกการลบข้อมูลแล้ว",
+      "timeout": "หมดเวลายืนยัน ไม่มีข้อมูลใดถูกลบ",
+      "guild_only": "คำสั่งนี้ใช้ได้เฉพาะในเซิร์ฟเวอร์เท่านั้น",
+      "no_permission": "คุณต้องมีสิทธิ์ **จัดการเซิร์ฟเวอร์** เพื่อใช้คำสั่งนี้",
+      "guild_confirm": "ใช่ ลบข้อมูลกิลด์และออก",
+      "guild_title": "ลบข้อมูลกิลด์",
+      "guild_description": "การดำเนินการนี้จะลบข้อมูลทั้งหมดของเซิร์ฟเวอร์นี้อย่างถาวร และบอทจะออกจากเซิร์ฟเวอร์\n\nรวมถึง:\n- การตั้งค่าภาษา\n- การตั้งค่าโหมด DJ\n- การตั้งค่าการแจ้งเตือน\n- การตั้งค่าป้องกันบอท\n- บทสนทนาแชท\n- การตั้งค่าแคปต์ชา\n\nการดำเนินการนี้ **ไม่สามารถยกเลิกได้** คุณแน่ใจหรือไม่?",
+      "guild_success": "ข้อมูลกิลด์ทั้งหมดถูกลบแล้ว บอทจะออกจากเซิร์ฟเวอร์"
     },
     "games": {
       "accept": "ยอมรับ",
@@ -488,6 +481,16 @@
       "found_file": "Löytyi {{fileCount}} tiedostoa:\n```{{fileNames}}```",
       "only_owner_and_developers": "🚫 ขอโทษน้า แต่เอกสารพวกนี้ต้องได้รับอนุญาตจากเจ้าของหรือผู้ดูแลระบบก่อนย่อยทิ้งนะคะ"
     },
+    "loop": {
+      "autoplay": "เล่นอัตโนมัติ",
+      "looped": "🔁 ตั้งโหมด{{mode}}แล้วคะ",
+      "no_queue": "❎ ตอนนี้ไม่มีเพลงที่ฉันกำลังเล่นอยู่นะคะ",
+      "not_a_dj": "❎ คุณไม่มีบทบาทของผู้ควบคุมเพลง ฉันจึงไม่สามารถทำให้ได้ตามคำขอคะ",
+      "not_owner": "🚫 เฉพาะเจ้าของคิวเท่านั้นที่จะเปลี่ยนแปลงได้คะ",
+      "off": "ปิดการทำซ้ำ",
+      "queue": "ทำซ้ำคิว",
+      "track": "ทำซ้ำเพลง"
+    },
     "lyrics": {
       "can_not_find_lyrics": "Sanoja ei löytynyt sanalle {{songName}}.",
       "no_queue": "❎ Soitan tällä hetkellä yhtään kappaletta.",
@@ -591,6 +594,7 @@
       "can_not_play_in_non_nsfw": "🚫 ฉันไม่สามารถเล่นเนื้อหานี้ที่จำกัดอายุในช่องที่ไม่ใช่ NSFW ได้คะ",
       "currently_playing": "🚫 รอสักครู่นะ ในตอนนี้ฉันไม่สามารถเล่นให้ได้เพราะสมาชิกรายอื่นกำลังเล่นเพลงอยู่ ลองขอให้เขาเพิ่มเพลงก่อนก็ได้น้า...",
       "no_queue": "❎ En ole vielä soittanut yhtään kappaletta.",
+      "no_result": "❎ หาเพลงนี้ไม่เจอเลยคะ ลองใช้ชื่อเพลงหรือลิงก์อื่นดูนะคะ",
       "not_a_dj": "❎ คุณไม่มีบทบาทของผู้ควบคุมเพลง ฉันจึงไม่สามารถทำให้ได้ตามคำขอคะ",
       "not_in_channel": "❓ Anna mikä tahansa kanava ensin. Muuten älä kuuntele minua..."
     },
@@ -662,15 +666,6 @@
       "not_owner": "🚫 Vain jonon omistaja voi muuttaa sitä.",
       "removed": "❌ Poistettu **{{songName}}** jonosta.",
       "too_much": "❎ Tällaista jonoa ei ole. Tarkista uudestaan."
-    },
-    "repeat": {
-      "no_queue": "❎ Soitan tällä hetkellä yhtään kappaletta.",
-      "not_a_dj": "❎ คุณไม่มีบทบาทของผู้ควบคุมเพลง ฉันจึงไม่สามารถทำให้ได้ตามคำขอคะ",
-      "not_owner": "🚫 Vain jonon omistaja voi muuttaa sitä.",
-      "off": "toista pois",
-      "repeated": "🔁 {{repeatMode}}nyt",
-      "repeat_queue": "toista jono",
-      "repeat_song": "toista kappale"
     },
     "resume": {
       "no_queue": "❎ En ole vielä soittanut yhtään kappaletta.",
