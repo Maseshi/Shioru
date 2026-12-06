@@ -99,13 +99,6 @@
       "spam_messages_name": "chặn tin nhắn rác",
       "spam_messages_success": "✅ Quy tắc AutoMod của bạn đã được tạo, tin nhắn rác sẽ bị chặn."
     },
-    "autoplay": {
-      "no_queue": "❎ Hmm...nhưng bài hát vẫn chưa bắt đầu?",
-      "not_a_dj": "❎ คุณไม่มีบทบาทของผู้ควบคุมเพลง ฉันจึงไม่สามารถทำให้ได้ตามคำขอคะ",
-      "not_queue_owner": "🚫 Chỉ chủ sở hữu hàng chờ mới có thể thay đổi.",
-      "off": "📻 Đã tắt chế độ tự động phát",
-      "on": "📻 Đã bật chế độ chơi tự động"
-    },
     "ban": {
       "banned_for_time": "{{userName}} bị cấm trong **{{days}}** ngày",
       "is_only_owner": "❎ คำสั่งนี้ใช้งานได้เฉพาะเจ้าของเซิร์ฟเวอร์นี้คะ",
@@ -661,15 +654,6 @@
       "not_owner": "🚫 Chỉ chủ sở hữu hàng chờ mới có thể thay đổi.",
       "removed": "❌ Đã xóa **{{songName}}** khỏi hàng đợi.",
       "too_much": "❎ Không có hàng đợi như vậy. Vui lòng kiểm tra lại."
-    },
-    "repeat": {
-      "no_queue": "❎ Hiện tại không có bài hát nào tôi đang phát.",
-      "not_a_dj": "❎ คุณไม่มีบทบาทของผู้ควบคุมเพลง ฉันจึงไม่สามารถทำให้ได้ตามคำขอคะ",
-      "not_owner": "🚫 Chỉ chủ sở hữu hàng chờ mới có thể thay đổi.",
-      "off": "lặp lại",
-      "repeated": "🔁 {{repeatMode}}ngay bây giờ",
-      "repeat_queue": "lặp lại hàng đợi",
-      "repeat_song": "lặp lại bài hát"
     },
     "resume": {
       "no_queue": "❎ Bây giờ tôi chưa chơi bài nào.",

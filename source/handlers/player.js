@@ -1,308 +1,140 @@
 const { EmbedBuilder, Colors } = require("discord.js");
-const { Events } = require("distube");
+const { GuildQueueEvent, useMainPlayer } = require("discord-player");
 const { webhookSend, changeLanguage } = require("../utils/clientUtils");
 const { catchError } = require("../utils/consoleUtils");
 const { newLines } = require("../utils/miscUtils");
 
+const describeQueue = (queue) => `Guild: ${queue?.guild?.id ?? "unknown"}`;
+const describeTrack = (track) =>
+  track ? `${track.title} (${track.url})` : "none";
+
 module.exports = (client) => {
-  const webhookLogEmbed = new EmbedBuilder()
-    .setTitle("🎹・Player")
-    .setTimestamp();
+  const player = useMainPlayer();
 
-  client.player.on(Events.ADD_LIST, (queue, playlist) => {
-    changeLanguage(client, client.i18n.language);
-    webhookLogEmbed
-      .setColor(Colors.White)
-      .setDescription(
-        newLines(
-          `Queue:\`\`\`${queue}\`\`\``,
-          `Playlist:\`\`\`${playlist}\`\`\``,
-        ),
-      )
-      .setFields([
-        {
-          name: "Event",
-          value: Events.ADD_LIST,
-          inline: true,
-        },
-      ]);
+  const log = (event, color, ...lines) =>
     webhookSend(client.configs.logger.player, {
-      embeds: [webhookLogEmbed],
+      embeds: [
+        new EmbedBuilder()
+          .setTitle("🎹・Player")
+          .setColor(color)
+          .setDescription(newLines(...lines))
+          .setFields([{ name: "Event", value: event, inline: true }])
+          .setTimestamp(),
+      ],
     });
-    queue.textChannel.send(
-      client.i18n.t("handlers.player.addList.added_list", {
-        playlist_name: playlist.name,
-        amount: playlist.songs.length,
-      }),
-    );
-  });
-  client.player.on(Events.ADD_SONG, (queue, song) => {
-    changeLanguage(client, client.i18n.language);
-    webhookLogEmbed
-      .setColor(Colors.White)
-      .setDescription(
-        newLines(`Queue:\`\`\`${queue}\`\`\``, `Song:\`\`\`${song}\`\`\``),
-      )
-      .setFields([
-        {
-          name: "Event",
-          value: Events.ADD_SONG,
-          inline: true,
-        },
-      ]);
-    webhookSend(client.configs.logger.player, {
-      embeds: [webhookLogEmbed],
-    });
-    queue.textChannel.send(
-      client.i18n.t("handlers.player.addSong.added_song", {
-        song_name: song.name,
-        duration: song.formattedDuration,
-      }),
-    );
-  });
-  client.player.on(Events.DEBUG, (debug) => {
-    webhookLogEmbed
-      .setColor(Colors.Blue)
-      .setDescription(`Debug:\`\`\`${debug}\`\`\``)
-      .setFields([
-        {
-          name: "Event",
-          value: Events.DEBUG,
-          inline: true,
-        },
-      ]);
-    webhookSend(client.configs.logger.player, {
-      embeds: [webhookLogEmbed],
-    });
-  });
-  client.player.on(Events.DELETE_QUEUE, (queue) => {
-    changeLanguage(client, client.i18n.language);
-    webhookLogEmbed
-      .setColor(Colors.Red)
-      .setDescription(`Queue:\`\`\`${queue}\`\`\``)
-      .setFields([
-        {
-          name: "Event",
-          value: Events.DELETE_QUEUE,
-          inline: true,
-        },
-      ]);
-    webhookSend(client.configs.logger.player, {
-      embeds: [webhookLogEmbed],
-    });
-    queue.textChannel.send(
-      client.i18n.t("handlers.player.deleteQueue.deleted_queue"),
-    );
-  });
-  client.player.on(Events.DISCONNECT, (queue) => {
-    changeLanguage(client, client.i18n.language);
-    webhookLogEmbed
-      .setColor(Colors.Default)
-      .setDescription(`Queue:\`\`\`${queue}\`\`\``)
-      .setFields([
-        {
-          name: "Event",
-          value: Events.DISCONNECT,
-          inline: true,
-        },
-      ]);
-    webhookSend(client.configs.logger.player, {
-      embeds: [webhookLogEmbed],
-    });
-    queue.textChannel.send(
-      client.i18n.t("handlers.player.disconnect.disconnected"),
-    );
-  });
-  client.player.on(Events.EMPTY, () => {
-    webhookLogEmbed.setColor(Colors.Default).setFields([
-      {
-        name: "Event",
-        value: Events.EMPTY,
-        inline: true,
-      },
-    ]);
-    webhookSend(client.configs.logger.player, {
-      embeds: [webhookLogEmbed],
-    });
-  });
-  client.player.on(Events.ERROR, (error, queue, song) => {
-    const textChannel = queue?.textChannel;
-    const voiceChannel = queue?.voiceChannel;
-    const connection = voiceChannel
-      ? client.player.voices.get(voiceChannel)
-      : null;
+
+  // Sends to the text channel the queue was created from.
+  const notify = (queue, key, options) => {
+    const channel = queue?.metadata?.channel;
+
+    if (!channel) return;
 
     changeLanguage(client, client.i18n.language);
+    void Promise.resolve(channel.send(client.i18n.t(key, options))).catch(
+      (error) =>
+        client.logger.error({ err: error }, "Failed to send player message."),
+    );
+  };
 
-    if (error.message.includes("Unknown Playlist")) {
-      if (textChannel)
-        void textChannel
-          .send(client.i18n.t("handlers.player.error.playlist_not_found"))
-          .catch((sendError) =>
-            client.logger.error(
-              { err: sendError },
-              "Failed to send player error message.",
-            ),
-          );
-      return;
-    }
-    if (connection) connection.leave();
-
-    webhookLogEmbed
-      .setColor(Colors.Red)
-      .setDescription(
-        newLines(
-          `Error:\`\`\`${error}\`\`\``,
-          `Queue:\`\`\`${queue}\`\`\``,
-          `Song:\`\`\`${song}\`\`\``,
-        ),
-      )
-      .setFields([
-        {
-          name: "Event",
-          value: Events.ERROR,
-          inline: true,
-        },
-      ]);
-    webhookSend(client.configs.logger.player, {
-      embeds: [webhookLogEmbed],
-    });
+  const reportError = (event, queue, error, track) => {
+    log(
+      event,
+      Colors.Red,
+      `Error:\`\`\`${error}\`\`\``,
+      `Queue:\`\`\`${describeQueue(queue)}\`\`\``,
+      `Track:\`\`\`${describeTrack(track)}\`\`\``,
+    );
     void catchError(client, null, "music", error, true);
-  });
-  client.player.on(Events.FFMPEG_DEBUG, (debug) => {
-    webhookLogEmbed
-      .setColor(Colors.Blue)
-      .setDescription(`Debug:\`\`\`${debug}\`\`\``)
-      .setFields([
-        {
-          name: "Event",
-          value: Events.FFMPEG_DEBUG,
-          inline: true,
-        },
-      ]);
-    webhookSend(client.configs.logger.player, {
-      embeds: [webhookLogEmbed],
-    });
-  });
-  client.player.on(Events.FINISH, (queue) => {
-    changeLanguage(client, client.i18n.language);
-    webhookLogEmbed
-      .setColor(Colors.Green)
-      .setDescription(`Queue:\`\`\`${queue}\`\`\``)
-      .setFields([
-        {
-          name: "Event",
-          value: Events.FINISH,
-          inline: true,
-        },
-      ]);
-    webhookSend(client.configs.logger.player, {
-      embeds: [webhookLogEmbed],
-    });
-    queue.textChannel.send(
-      client.i18n.t("handlers.player.finish.queue_is_empty"),
-    );
-  });
-  client.player.on(Events.FINISH_SONG, (queue, song) => {
-    if (!song) {
-      client.logger.warn("Finish song event received without a song.");
-      return;
-    }
+  };
 
-    changeLanguage(client, client.i18n.language);
-    webhookLogEmbed
-      .setColor(Colors.Green)
-      .setDescription(
-        newLines(`Queue:\`\`\`${queue}\`\`\``, `Song:\`\`\`${song}\`\`\``),
-      )
-      .setFields([
-        {
-          name: "Event",
-          value: Events.FINISH_SONG,
-          inline: true,
-        },
-      ]);
-    webhookSend(client.configs.logger.player, {
-      embeds: [webhookLogEmbed],
-    });
-    if (queue?.textChannel)
-      void queue.textChannel
-        .send(
-          client.i18n.t("handlers.player.finishSong.finished_song", {
-            song_name: song.name,
-            duration: song.formattedDuration,
-          }),
-        )
-        .catch((error) =>
-          client.logger.error(
-            { err: error },
-            "Failed to send finished song message.",
-          ),
-        );
-  });
-  client.player.on(Events.INIT_QUEUE, (queue) => {
-    queue.autoplay = false;
-    queue.volume = 100;
-    queue.filter = "clear";
-    queue.createdTimestamp = new Date();
-
-    webhookLogEmbed
-      .setColor(Colors.White)
-      .setDescription(`Queue:\`\`\`${queue}\`\`\``)
-      .setFields([
-        {
-          name: "Event",
-          value: Events.INIT_QUEUE,
-          inline: true,
-        },
-      ]);
-    webhookSend(client.configs.logger.player, {
-      embeds: [webhookLogEmbed],
-    });
-  });
-  client.player.on(Events.NO_RELATED, (queue, error) => {
-    changeLanguage(client, client.i18n.language);
-    webhookLogEmbed
-      .setColor(Colors.Green)
-      .setDescription(
-        newLines(`Queue:\`\`\`${queue}\`\`\``, `Error:\`\`\`${error}\`\`\``),
-      )
-      .setFields([
-        {
-          name: "Event",
-          value: Events.NO_RELATED,
-          inline: true,
-        },
-      ]);
-    webhookSend(client.configs.logger.player, {
-      embeds: [webhookLogEmbed],
-    });
-    queue.textChannel.send(
-      client.i18n.t("handlers.player.noRelated.no_related"),
+  player.events.on(GuildQueueEvent.AudioTracksAdd, (queue, tracks) => {
+    log(
+      GuildQueueEvent.AudioTracksAdd,
+      Colors.White,
+      `Queue:\`\`\`${describeQueue(queue)}\`\`\``,
+      `Tracks:\`\`\`${tracks.length}\`\`\``,
     );
-  });
-  client.player.on(Events.PLAY_SONG, (queue, song) => {
-    changeLanguage(client, client.i18n.language);
-    webhookLogEmbed
-      .setColor(Colors.White)
-      .setDescription(
-        newLines(`Queue:\`\`\`${queue}\`\`\``, `Song:\`\`\`${song}\`\`\``),
-      )
-      .setFields([
-        {
-          name: "Event",
-          value: Events.PLAY_SONG,
-          inline: true,
-        },
-      ]);
-    webhookSend(client.configs.logger.player, {
-      embeds: [webhookLogEmbed],
+    notify(queue, "handlers.player.addList.added_list", {
+      playlist_name: tracks[0]?.playlist?.title ?? "",
+      amount: tracks.length,
     });
-    queue.textChannel.send(
-      client.i18n.t("handlers.player.playSong.playing_song", {
-        song_name: song.name,
-        duration: song.formattedDuration,
-      }),
+  });
+  player.events.on(GuildQueueEvent.AudioTrackAdd, (queue, track) => {
+    log(
+      GuildQueueEvent.AudioTrackAdd,
+      Colors.White,
+      `Queue:\`\`\`${describeQueue(queue)}\`\`\``,
+      `Track:\`\`\`${describeTrack(track)}\`\`\``,
     );
+    notify(queue, "handlers.player.addSong.added_song", {
+      song_name: track.title,
+      duration: track.duration,
+    });
+  });
+  // discord-player's debug output is per stream step: too much for a webhook.
+  player.events.on(GuildQueueEvent.Debug, (queue, message) =>
+    client.logger.debug({ guild: queue.guild.id }, message),
+  );
+  player.events.on(GuildQueueEvent.QueueDelete, (queue) => {
+    log(
+      GuildQueueEvent.QueueDelete,
+      Colors.Red,
+      `Queue:\`\`\`${describeQueue(queue)}\`\`\``,
+    );
+    notify(queue, "handlers.player.deleteQueue.deleted_queue");
+  });
+  player.events.on(GuildQueueEvent.Disconnect, (queue) => {
+    log(
+      GuildQueueEvent.Disconnect,
+      Colors.Default,
+      `Queue:\`\`\`${describeQueue(queue)}\`\`\``,
+    );
+    notify(queue, "handlers.player.disconnect.disconnected");
+  });
+  player.events.on(GuildQueueEvent.EmptyChannel, (queue) => {
+    log(
+      GuildQueueEvent.EmptyChannel,
+      Colors.Default,
+      `Queue:\`\`\`${describeQueue(queue)}\`\`\``,
+    );
+    notify(queue, "events.voiceStateUpdate.no_user_in_channel");
+  });
+  player.events.on(GuildQueueEvent.Error, (queue, error) =>
+    reportError(GuildQueueEvent.Error, queue, error),
+  );
+  player.events.on(GuildQueueEvent.PlayerError, (queue, error, track) =>
+    reportError(GuildQueueEvent.PlayerError, queue, error, track),
+  );
+  player.events.on(GuildQueueEvent.EmptyQueue, (queue) => {
+    log(
+      GuildQueueEvent.EmptyQueue,
+      Colors.Green,
+      `Queue:\`\`\`${describeQueue(queue)}\`\`\``,
+    );
+    notify(queue, "handlers.player.finish.queue_is_empty");
+  });
+  player.events.on(GuildQueueEvent.PlayerFinish, (queue, track) => {
+    log(
+      GuildQueueEvent.PlayerFinish,
+      Colors.Green,
+      `Queue:\`\`\`${describeQueue(queue)}\`\`\``,
+      `Track:\`\`\`${describeTrack(track)}\`\`\``,
+    );
+    notify(queue, "handlers.player.finishSong.finished_song", {
+      song_name: track.title,
+      duration: track.duration,
+    });
+  });
+  player.events.on(GuildQueueEvent.PlayerStart, (queue, track) => {
+    log(
+      GuildQueueEvent.PlayerStart,
+      Colors.White,
+      `Queue:\`\`\`${describeQueue(queue)}\`\`\``,
+      `Track:\`\`\`${describeTrack(track)}\`\`\``,
+    );
+    notify(queue, "handlers.player.playSong.playing_song", {
+      song_name: track.title,
+      duration: track.duration,
+    });
   });
 };

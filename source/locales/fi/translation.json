@@ -99,13 +99,6 @@
       "spam_messages_name": "estää roskapostin",
       "spam_messages_success": "✅ AutoMod-säännöt on luotu, viestiroskaposti estetään."
     },
-    "autoplay": {
-      "no_queue": "❎ Hmm... mutta kappale ei ole vielä edes alkanut?",
-      "not_a_dj": "❎ คุณไม่มีบทบาทของผู้ควบคุมเพลง ฉันจึงไม่สามารถทำให้ได้ตามคำขอคะ",
-      "not_queue_owner": "🚫 Vain jonon omistaja voi muuttaa sitä.",
-      "off": "📻 Automaattinen toistotila pois päältä",
-      "on": "📻 Automaattinen toistotila päällä"
-    },
     "ban": {
       "banned_for_time": "{{userName}} kielletty **{{days}}** päiväksi",
       "is_only_owner": "❎ คำสั่งนี้ใช้งานได้เฉพาะเจ้าของเซิร์ฟเวอร์นี้คะ",
@@ -661,15 +654,6 @@
       "not_owner": "🚫 Vain jonon omistaja voi muuttaa sitä.",
       "removed": "❌ Poistettu **{{songName}}** jonosta.",
       "too_much": "❎ Tällaista jonoa ei ole. Tarkista uudestaan."
-    },
-    "repeat": {
-      "no_queue": "❎ Soitan tällä hetkellä yhtään kappaletta.",
-      "not_a_dj": "❎ คุณไม่มีบทบาทของผู้ควบคุมเพลง ฉันจึงไม่สามารถทำให้ได้ตามคำขอคะ",
-      "not_owner": "🚫 Vain jonon omistaja voi muuttaa sitä.",
-      "off": "toista pois",
-      "repeated": "🔁 {{repeatMode}}nyt",
-      "repeat_queue": "toista jono",
-      "repeat_song": "toista kappale"
     },
     "resume": {
       "no_queue": "❎ En ole vielä soittanut yhtään kappaletta.",

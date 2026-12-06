@@ -99,13 +99,6 @@
       "spam_messages_name": "blokirati spam poruke",
       "spam_messages_success": "✅ Vaša AutoMod pravila su stvorena, neželjene poruke će biti potisnute."
     },
-    "autoplay": {
-      "no_queue": "❎ Hmm...ali pjesma još nije ni počela?",
-      "not_a_dj": "❎ คุณไม่มีบทบาทของผู้ควบคุมเพลง ฉันจึงไม่สามารถทำให้ได้ตามคำขอคะ",
-      "not_queue_owner": "🚫 Samo vlasnik reda čekanja može ga promijeniti.",
-      "off": "📻 Način rada automatske reprodukcije isključen",
-      "on": "📻 Automatska reprodukcija je uključena"
-    },
     "ban": {
       "banned_for_time": "{{userName}} zabranjen na **{{days}}** dana",
       "is_only_owner": "❎ คำสั่งนี้ใช้งานได้เฉพาะเจ้าของเซิร์ฟเวอร์นี้คะ",
@@ -661,15 +654,6 @@
       "not_owner": "🚫 Samo vlasnik reda čekanja može ga promijeniti.",
       "removed": "❌ Uklonjeno **{{songName}}** iz reda čekanja.",
       "too_much": "❎ Ne postoji takav red. Molim provjerite opet."
-    },
-    "repeat": {
-      "no_queue": "❎ Trenutno nema pjesme koju trenutno puštam.",
-      "not_a_dj": "❎ คุณไม่มีบทบาทของผู้ควบคุมเพลง ฉันจึงไม่สามารถทำให้ได้ตามคำขอคะ",
-      "not_owner": "🚫 Samo vlasnik reda čekanja može ga promijeniti.",
-      "off": "ponoviti",
-      "repeated": "🔁 {{repeatMode}}sada",
-      "repeat_queue": "ponoviti red čekanja",
-      "repeat_song": "ponovi pjesmu"
     },
     "resume": {
       "no_queue": "❎ Sada još nisam pustio nijednu pjesmu.",

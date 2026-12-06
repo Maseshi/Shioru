@@ -4,6 +4,7 @@ const {
   InteractionContextType,
   ApplicationIntegrationType,
 } = require("discord.js");
+const { useQueue } = require("discord-player");
 const { getDjDenial } = require("../../services/music");
 
 module.exports = {
@@ -30,15 +31,22 @@ module.exports = {
   async execute(interaction) {
     const inputSecond = interaction.options.getInteger("second");
 
-    const queue = interaction.client.player.getQueue(interaction);
+    const queue = useQueue(interaction.guildId);
 
     if (!queue)
       return await interaction.reply(
         interaction.client.i18n.t("commands.seek.no_queue"),
       );
 
-    const queueDuration = queue.songs[0].duration;
-    const queueFormatDuration = queue.songs[0].formattedDuration;
+    const track = queue.currentTrack;
+
+    if (!track)
+      return await interaction.reply(
+        interaction.client.i18n.t("commands.seek.no_queue"),
+      );
+
+    const queueDuration = Math.floor(track.durationMS / 1000);
+    const queueFormatDuration = track.duration;
 
     const djDenial = getDjDenial(interaction, queue, {
       notOwner: "commands.seek.not_owner",
@@ -60,13 +68,17 @@ module.exports = {
         }),
       );
 
+    // Seeking restarts the stream, which can outlast Discord's 3-second reply
+    // window.
+    await interaction.deferReply();
+
     try {
-      interaction.client.player.seek(interaction, inputSecond);
-      await interaction.reply(
+      await queue.node.seek(inputSecond * 1000);
+      await interaction.editReply(
         interaction.client.i18n.t("commands.seek.sought"),
       );
     } catch {
-      await interaction.reply(
+      await interaction.editReply(
         interaction.client.i18n.t("commands.seek.no_queue"),
       );
     }

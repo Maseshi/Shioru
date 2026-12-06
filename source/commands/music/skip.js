@@ -4,6 +4,7 @@ const {
   InteractionContextType,
   ApplicationIntegrationType,
 } = require("discord.js");
+const { useQueue } = require("discord-player");
 const { getDjDenial } = require("../../services/music");
 
 module.exports = {
@@ -16,7 +17,7 @@ module.exports = {
     .setContexts([InteractionContextType.Guild])
     .setIntegrationTypes([ApplicationIntegrationType.GuildInstall]),
   async execute(interaction) {
-    const queue = interaction.client.player.getQueue(interaction);
+    const queue = useQueue(interaction.guildId);
 
     if (!queue)
       return await interaction.reply(
@@ -30,7 +31,7 @@ module.exports = {
     if (djDenial)
       return await interaction.reply(interaction.client.i18n.t(djDenial));
 
-    interaction.client.player.skip(interaction);
+    queue.node.skip();
     await interaction.reply(interaction.client.i18n.t("commands.skip.skipped"));
   },
 };

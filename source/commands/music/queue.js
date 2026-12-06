@@ -10,6 +10,12 @@ const {
   ButtonBuilder,
   ButtonStyle,
 } = require("discord.js");
+const {
+  GuildQueueEvent,
+  QueueRepeatMode,
+  useMainPlayer,
+  useQueue,
+} = require("discord-player");
 const { newLines } = require("../../utils/miscUtils");
 const { catchError } = require("../../utils/consoleUtils");
 
@@ -23,22 +29,19 @@ module.exports = {
     .setContexts([InteractionContextType.Guild])
     .setIntegrationTypes([ApplicationIntegrationType.GuildInstall]),
   async execute(interaction) {
-    const queue = interaction.client.player.getQueue(interaction);
+    const queue = useQueue(interaction.guildId);
 
-    if (!queue) {
+    if (!queue?.currentTrack) {
       return await interaction.reply(
         interaction.client.i18n.t("commands.queue.no_queue"),
       );
     }
 
     function controller(currentQueue) {
-      const currentSong = currentQueue.songs[0];
-
-      const duration = currentSong.stream?.playFromSource
-        ? currentSong.duration
-        : currentSong.stream?.song?.duration || currentSong.duration;
-      const durationCurrent = currentQueue.currentTime;
-      const durationPercentage = Math.round((durationCurrent / duration) * 100);
+      const currentSong = currentQueue.currentTrack;
+      const timestamp = currentQueue.node.getTimestamp();
+      const duration = Math.round(currentSong.durationMS / 1000);
+      const durationPercentage = timestamp?.progress ?? 0;
       const durationBars = [
         "🔘▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬",
         "▬🔘▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬",
@@ -67,13 +70,13 @@ module.exports = {
       );
       const durationLine = durationBars[durationBarIndex];
 
-      const musicAction = currentQueue.paused ? "▶️" : "⏸️";
+      const musicAction = currentQueue.node.isPaused() ? "▶️" : "⏸️";
 
-      const durationFormat = currentSong.formattedDuration;
-      const durationCurrentFormat = currentQueue.formattedCurrentTime;
+      const durationFormat = timestamp?.total.label ?? currentSong.duration;
+      const durationCurrentFormat = timestamp?.current.label ?? "0:00";
       const musicDuration = `${durationCurrentFormat} / ${durationFormat} \`${duration}\``;
 
-      const volume = currentQueue.volume;
+      const volume = currentQueue.node.volume;
       const musicVolume =
         volume === 0
           ? "🔇 ○───"
@@ -82,23 +85,29 @@ module.exports = {
             : volume <= 70
               ? "🔉 ──○─"
               : "🔊 ───○";
-      const musicVolumePercent = currentQueue.volume;
+      const musicVolumePercent = volume;
 
+      const autoplay = currentQueue.repeatMode === QueueRepeatMode.AUTOPLAY;
+      // Autoplay is a repeat mode in discord-player; the repeat button shows it as off.
+      const repeatMode = autoplay
+        ? QueueRepeatMode.OFF
+        : currentQueue.repeatMode;
       const musicRepeat =
-        currentQueue.repeatMode === 1
+        repeatMode === QueueRepeatMode.TRACK
           ? "🔁"
-          : currentQueue.repeatMode === 2
+          : repeatMode === QueueRepeatMode.QUEUE
             ? "🔀"
             : "";
 
-      const musicAutoplay = currentQueue.autoplay ? "📻" : "";
+      const musicAutoplay = autoplay ? "📻" : "";
 
-      const musicFilter = currentQueue.filters.names.length
+      const filterNames = currentQueue.filters.ffmpeg.filters;
+      const musicFilter = filterNames.length
         ? newLines(
             interaction.client.i18n.t("commands.queue.filter", {
-              filterNames: currentQueue.filters.names.join(", "),
+              filterNames: filterNames.join(", "),
             }),
-            `\`\`\`${currentQueue.filters.names.join(", ")}\`\`\``,
+            `\`\`\`${filterNames.join(", ")}\`\`\``,
           )
         : "";
 
@@ -108,56 +117,52 @@ module.exports = {
         musicFilter,
       );
 
-      const queueList = currentQueue.songs
-        .slice(1, 10)
-        .map(
-          (song, id) =>
-            `${id + 1}. ${song.name} - \`${song.formattedDuration}\``,
-        )
-        .join("\n");
-      const queuePreviousList = currentQueue.previousSongs
-        .slice(0, 10)
-        .map(
-          (song, id) =>
-            `${id + 1}. ${song.name} - \`${song.formattedDuration}\``,
-        )
-        .join("\n");
+      const upcoming = currentQueue.tracks.toArray();
+      const previous = currentQueue.history.tracks.toArray();
+      const listTracks = (tracks) =>
+        tracks
+          .slice(0, 10)
+          .map(
+            (track, id) => `${id + 1}. ${track.title} - \`${track.duration}\``,
+          )
+          .join("\n");
 
       const descriptionParts = [musicDisplay];
 
-      if (currentQueue.songs.length > 1) {
+      if (upcoming.length > 0) {
         descriptionParts.push(
           "\n" + interaction.client.i18n.t("commands.queue.waiting_in_queue"),
-          queueList,
+          listTracks(upcoming),
         );
       }
-      if (currentQueue.previousSongs.length > 0) {
+      if (previous.length > 0) {
         descriptionParts.push(
           "\n" + interaction.client.i18n.t("commands.queue.previous_queue"),
-          queuePreviousList,
+          listTracks(previous),
         );
       }
 
-      const queueAuthorUid = currentSong.user.id;
-      const queueAuthorUsername = currentSong.user.username;
-      const queueAuthorAvatar = currentSong.user.avatar;
-      const avatarURL = `https://cdn.discordapp.com/avatars/${queueAuthorUid}/${queueAuthorAvatar}.webp`;
+      // Autoplayed tracks have no requester; credit the bot.
+      const queueAuthor = currentSong.requestedBy ?? interaction.client.user;
 
       const queueEmbed = new EmbedBuilder()
-        .setTitle(currentSong.name)
+        .setTitle(currentSong.title)
         .setURL(currentSong.url)
         .setDescription(descriptionParts.join("\n"))
         .setColor(Colors.Blue)
         .setThumbnail(currentSong.thumbnail)
-        .setTimestamp(currentQueue.createdTimestamp)
+        .setTimestamp(currentQueue.metadata?.createdTimestamp ?? null)
         .setFooter({
           text: interaction.client.i18n.t("commands.queue.owner_this_queue", {
-            username: queueAuthorUsername,
+            username: queueAuthor.username,
           }),
-          iconURL: avatarURL,
+          iconURL: queueAuthor.displayAvatarURL(),
         });
 
-      const queueRow = new ActionRowBuilder();
+      // Discord allows at most 5 buttons per row: playback controls go in the
+      // first, the repeat and autoplay modes in the second.
+      const playbackRow = new ActionRowBuilder();
+      const modeRow = new ActionRowBuilder();
       const repeatModes = [
         {
           emoji: "➡️",
@@ -173,8 +178,8 @@ module.exports = {
         },
       ];
 
-      if (currentQueue.previousSongs.length > 0) {
-        queueRow.addComponents(
+      if (previous.length > 0) {
+        playbackRow.addComponents(
           new ButtonBuilder()
             .setCustomId("music_previous")
             .setStyle(ButtonStyle.Primary)
@@ -182,13 +187,15 @@ module.exports = {
         );
       }
 
-      queueRow.addComponents(
+      playbackRow.addComponents(
         new ButtonBuilder()
           .setCustomId("music_play_pause")
           .setStyle(
-            currentQueue.paused ? ButtonStyle.Secondary : ButtonStyle.Primary,
+            currentQueue.node.isPaused()
+              ? ButtonStyle.Secondary
+              : ButtonStyle.Primary,
           )
-          .setEmoji(currentQueue.paused ? "▶️" : "⏸️"),
+          .setEmoji(currentQueue.node.isPaused() ? "▶️" : "⏸️"),
         new ButtonBuilder()
           .setCustomId("music_stop")
           .setStyle(ButtonStyle.Danger)
@@ -197,119 +204,81 @@ module.exports = {
           .setCustomId("music_skip")
           .setStyle(ButtonStyle.Primary)
           .setEmoji("⏭️"),
+      );
+      modeRow.addComponents(
         new ButtonBuilder()
           .setCustomId("music_repeat")
-          .setStyle(repeatModes[currentQueue.repeatMode].style)
-          .setEmoji(repeatModes[currentQueue.repeatMode].emoji),
+          .setStyle(repeatModes[repeatMode].style)
+          .setEmoji(repeatModes[repeatMode].emoji),
         new ButtonBuilder()
           .setCustomId("music_autoplay")
-          .setStyle(
-            !currentQueue.autoplay
-              ? ButtonStyle.Secondary
-              : ButtonStyle.Primary,
-          )
+          .setStyle(autoplay ? ButtonStyle.Primary : ButtonStyle.Secondary)
           .setEmoji("📻"),
       );
 
-      return { queueEmbed, queueRow };
+      return { queueEmbed, queueRows: [playbackRow, modeRow] };
     }
 
-    const { queueEmbed, queueRow } = controller(queue);
+    const { queueEmbed, queueRows } = controller(queue);
 
-    await interaction.reply({ embeds: [queueEmbed], components: [queueRow] });
+    await interaction.reply({ embeds: [queueEmbed], components: queueRows });
 
-    // Set collector timeout to match the queue's total duration (in ms), fallback to 60s if unavailable
-    const queueDurationMs = (queue.duration || 60) * 1000;
+    // Keep the controls for as long as the queue should play (60s minimum).
+    const controlsLifetime = (currentQueue) =>
+      Math.max(currentQueue.estimatedDuration, 60_000);
     const collector = interaction.channel.createMessageComponentCollector({
       filter: (inter) => inter.user.id === interaction.user.id,
-      time: queueDurationMs,
+      time: controlsLifetime(queue),
     });
 
     const updateEmbed = async () => {
-      const currentQueue = interaction.client.player.getQueue(interaction);
+      const currentQueue = useQueue(interaction.guildId);
 
-      if (!currentQueue) return;
+      if (!currentQueue?.currentTrack) return;
 
-      const currentQueueDurationMs = (queue.duration || 60) * 1000;
-      const { queueEmbed: updatedEmbed, queueRow: updatedRow } =
+      const { queueEmbed: updatedEmbed, queueRows: updatedRows } =
         controller(currentQueue);
 
-      collector.resetTimer({ time: currentQueueDurationMs });
+      collector.resetTimer({ time: controlsLifetime(currentQueue) });
 
       try {
         await interaction.editReply({
           embeds: [updatedEmbed],
-          components: [updatedRow],
+          components: updatedRows,
         });
       } catch {
         // pass
       }
     };
 
-    const player = interaction.client.player;
-    const queueId = queue.id || interaction.guildId || interaction.channelId;
+    const events = useMainPlayer().events;
     // Update embed every 5 seconds
     const intervalId = setInterval(updateEmbed, 5000);
 
-    const onFinishSong = async (currentQueue) => {
-      if (
-        (currentQueue.id ||
-          currentQueue.guild?.id ||
-          currentQueue.channel?.id) === queueId
-      ) {
-        await updateEmbed();
+    const onQueueChange = async (currentQueue) => {
+      if (currentQueue.id === queue.id) await updateEmbed();
+    };
+    const onQueueDelete = async (currentQueue) => {
+      if (currentQueue.id !== queue.id) return;
+      try {
+        await interaction.editReply({ components: [] });
+      } catch {
+        // pass
       }
     };
-    const onAddSong = async (currentQueue) => {
-      if (
-        (currentQueue.id ||
-          currentQueue.guild?.id ||
-          currentQueue.channel?.id) === queueId
-      ) {
-        await updateEmbed();
-      }
-    };
-    const onAddList = async (currentQueue) => {
-      if (
-        (currentQueue.id ||
-          currentQueue.guild?.id ||
-          currentQueue.channel?.id) === queueId
-      ) {
-        await updateEmbed();
-      }
-    };
-    const onDeleteQueue = async (currentQueue) => {
-      if (
-        (currentQueue.id ||
-          currentQueue.guild?.id ||
-          currentQueue.channel?.id) === queueId
-      ) {
-        try {
-          await interaction.editReply({ components: [] });
-        } catch {
-          // pass
-        }
-      }
-    };
-    const onFinish = async (currentQueue) => {
-      if (
-        (currentQueue.id ||
-          currentQueue.guild?.id ||
-          currentQueue.channel?.id) === queueId
-      ) {
-        await updateEmbed();
-      }
-    };
+    const listeners = [
+      [GuildQueueEvent.PlayerFinish, onQueueChange],
+      [GuildQueueEvent.AudioTrackAdd, onQueueChange],
+      [GuildQueueEvent.AudioTracksAdd, onQueueChange],
+      [GuildQueueEvent.EmptyQueue, onQueueChange],
+      [GuildQueueEvent.QueueDelete, onQueueDelete],
+    ];
 
-    player.on("finishSong", onFinishSong);
-    player.on("addSong", onAddSong);
-    player.on("addList", onAddList);
-    player.on("deleteQueue", onDeleteQueue);
-    player.on("finish", onFinish);
+    for (const [event, listener] of listeners) events.on(event, listener);
 
     collector.on("collect", async (inter) => {
       try {
-        const currentQueue = interaction.client.player.getQueue(inter);
+        const currentQueue = useQueue(interaction.guildId);
 
         if (!currentQueue) {
           await inter.reply({
@@ -321,8 +290,11 @@ module.exports = {
 
         switch (inter.customId) {
           case "music_previous": {
-            if (currentQueue.previousSongs.length > 0) {
-              await currentQueue.previous();
+            if (!currentQueue.history.isEmpty()) {
+              // Playing the previous track builds a new stream, which can
+              // outlast Discord's 3-second reply window.
+              await inter.deferUpdate();
+              await currentQueue.history.previous();
               await updateEmbed();
             } else {
               await inter.reply({
@@ -335,25 +307,22 @@ module.exports = {
             break;
           }
           case "music_play_pause": {
-            if (currentQueue.paused) {
-              await currentQueue.resume();
-            } else {
-              await currentQueue.pause();
-            }
-            await updateEmbed();
+            currentQueue.node.setPaused(!currentQueue.node.isPaused());
             await inter.deferUpdate();
+            await updateEmbed();
             break;
           }
           case "music_stop": {
-            await currentQueue.stop();
+            currentQueue.delete();
+            await inter.deferUpdate();
             collector.stop();
             break;
           }
           case "music_skip": {
-            if (currentQueue.songs.length > 1) {
-              await currentQueue.skip();
-              await updateEmbed();
+            if (currentQueue.tracks.size > 0) {
+              currentQueue.node.skip();
               await inter.deferUpdate();
+              await updateEmbed();
             } else {
               await inter.reply({
                 content: interaction.client.i18n.t(
@@ -365,16 +334,24 @@ module.exports = {
             break;
           }
           case "music_repeat": {
-            const nextRepeatMode = (currentQueue.repeatMode + 1) % 3;
-            await currentQueue.setRepeatMode(nextRepeatMode);
-            await updateEmbed();
+            // Cycles off -> track -> queue; leaving autoplay counts as off.
+            const currentMode =
+              currentQueue.repeatMode === QueueRepeatMode.AUTOPLAY
+                ? QueueRepeatMode.OFF
+                : currentQueue.repeatMode;
+            currentQueue.setRepeatMode((currentMode + 1) % 3);
             await inter.deferUpdate();
+            await updateEmbed();
             break;
           }
           case "music_autoplay": {
-            currentQueue.toggleAutoplay(!currentQueue.autoplay);
-            await updateEmbed();
+            currentQueue.setRepeatMode(
+              currentQueue.repeatMode === QueueRepeatMode.AUTOPLAY
+                ? QueueRepeatMode.OFF
+                : QueueRepeatMode.AUTOPLAY,
+            );
             await inter.deferUpdate();
+            await updateEmbed();
             break;
           }
         }
@@ -396,11 +373,7 @@ module.exports = {
       }
 
       // Remove listeners to prevent memory leaks
-      player.off("finishSong", onFinishSong);
-      player.off("addSong", onAddSong);
-      player.off("addList", onAddList);
-      player.off("deleteQueue", onDeleteQueue);
-      player.off("finish", onFinish);
+      for (const [event, listener] of listeners) events.off(event, listener);
 
       // Clear interval to stop updating embeds
       if (intervalId) clearInterval(intervalId);

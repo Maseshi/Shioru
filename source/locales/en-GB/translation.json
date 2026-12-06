@@ -99,13 +99,6 @@
       "spam_messages_name": "Prevent spam messages",
       "spam_messages_success": "✅ Your AutoMod rule has been created. Message spam will be suppressed."
     },
-    "autoplay": {
-      "no_queue": "❎ Ummm...but the song hasn't started yet?",
-      "not_a_dj": "❎ คุณไม่มีบทบาทของผู้ควบคุมเพลง ฉันจึงไม่สามารถทำให้ได้ตามคำขอคะ",
-      "not_queue_owner": "🚫 Only the owner of the queue can change it.",
-      "off": "📻 Autoplay mode turned off",
-      "on": "📻 Autoplay mode turned on"
-    },
     "ban": {
       "banned_for_time": "{{userName}} has been banned for **{{days}}** days",
       "is_only_owner": "❎ คำสั่งนี้ใช้งานได้เฉพาะเจ้าของเซิร์ฟเวอร์นี้คะ",
@@ -661,15 +654,6 @@
       "not_owner": "🚫 Only the owner of the queue can change it.",
       "removed": "❌ Removed **{{songName}}** from the queue.",
       "too_much": "❎ There is no such queue. Please check again and again."
-    },
-    "repeat": {
-      "no_queue": "❎ There's no song I'm playing right now.",
-      "not_a_dj": "❎ คุณไม่มีบทบาทของผู้ควบคุมเพลง ฉันจึงไม่สามารถทำให้ได้ตามคำขอคะ",
-      "not_owner": "🚫 Only the owner of the queue can change it.",
-      "off": "Turn off duplication",
-      "repeated": "🔁 {{repeatMode}} now",
-      "repeat_queue": "Repeat Queue",
-      "repeat_song": "Repeat song"
     },
     "resume": {
       "no_queue": "❎ Haven't played any songs yet",

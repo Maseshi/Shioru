@@ -39,12 +39,6 @@
       "spam_messages_name": "阻止垃圾邮件",
       "spam_messages_success": "✅ 您的 AutoMod 规则已创建，垃圾邮件将被禁止。"
     },
-    "autoplay": {
-      "no_queue": "❎ 嗯...但是这首歌还没开始？",
-      "not_queue_owner": "🚫 只有队列的所有者才能更改它。",
-      "off": "📻 自动播放模式关闭",
-      "on": "📻 自动播放模式开启"
-    },
     "ban": {
       "banned_for_time": "{{userName}} 被禁 **{{days}}** 天",
       "member_has_banned": "❎ 这样的会员已经被ban了，放心吧。",
@@ -382,14 +376,6 @@
       "not_owner": "🚫 只有队列的所有者才能更改它。",
       "removed": "❌ 从队列中删除了 **{{songName}}**。",
       "too_much": "❎ 没有这样的队列。请再检查一次。"
-    },
-    "repeat": {
-      "no_queue": "❎ 目前没有正在播放的歌曲。",
-      "not_owner": "🚫 只有队列的所有者才能更改它。",
-      "off": "重复",
-      "repeated": "🔁 现在 {{repeatMode}}",
-      "repeat_queue": "重复队列",
-      "repeat_song": "重复这首歌"
     },
     "resume": {
       "no_queue": "❎ 现在我还没有播放任何歌曲。",

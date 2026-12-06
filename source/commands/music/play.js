@@ -5,10 +5,16 @@ const {
   InteractionContextType,
   ApplicationIntegrationType,
 } = require("discord.js");
-const { YouTubePlugin, SearchResultType } = require("@distube/youtube");
-const { SoundCloudPlugin, SearchType } = require("@distube/soundcloud");
+const { useMainPlayer, useQueue } = require("discord-player");
 const { catchError } = require("../../utils/consoleUtils");
-const { getDjDenial } = require("../../services/music");
+const {
+  createQueueOptions,
+  getDjDenial,
+  insertTracks,
+  isNoResultError,
+  isVoiceConnectError,
+  searchSuggestions,
+} = require("../../services/music");
 
 module.exports = {
   permissions: [
@@ -68,41 +74,7 @@ module.exports = {
 
     if (!focusedValue) return respond([]);
 
-    const youtubePlugin = new YouTubePlugin();
-    const soundCloudPlugin = new SoundCloudPlugin();
-
-    const [youtubeResults, soundCloudResults] = await Promise.all([
-      youtubePlugin.search(focusedValue, {
-        type: SearchResultType.Video,
-        limit: 10,
-        safeSearch: true,
-      }),
-      soundCloudPlugin.search(focusedValue, SearchType.Track, 10),
-    ]);
-
-    // Combine results by matching names, prefer SoundCloud source
-    const soundCloudNames = new Set(
-      soundCloudResults.map((result) => result.name.toLowerCase()),
-    );
-    const combined = [
-      ...soundCloudResults,
-      ...youtubeResults.filter(
-        (result) => !soundCloudNames.has(result.name.toLowerCase()),
-      ),
-    ];
-
-    if (!combined.length) return respond([]);
-
-    await respond(
-      combined.map((choice) => {
-        const name =
-          choice.name.length > 100
-            ? choice.name.slice(0, 97) + "..."
-            : choice.name;
-        const value = choice.url.length > 100 ? name : choice.url;
-        return { name, value };
-      }),
-    );
+    await respond(await searchSuggestions(focusedValue));
   },
   async execute(interaction) {
     const inputSong = interaction.options.getString("song") ?? "";
@@ -110,16 +82,16 @@ module.exports = {
     const inputPosition = interaction.options.getInteger("position") ?? 0;
     const inputChannel = interaction.options.getChannel("channel") ?? "";
 
-    const queue = interaction.client.player.getQueue(interaction);
+    const queue = useQueue(interaction.guildId);
     const voiceChannel = interaction.member.voice.channel;
     const meChannel = interaction.guild.members.me.voice.channel;
 
     if (!inputSong) {
-      if (!queue)
+      if (!queue?.currentTrack)
         return await interaction.reply(
           interaction.client.i18n.t("commands.play.no_queue"),
         );
-      if (queue.paused) {
+      if (queue.node.isPaused()) {
         return interaction.client.commands
           .get("resume")
           .function.command.execute(interaction);
@@ -129,7 +101,7 @@ module.exports = {
           .function.command.execute(interaction);
       }
     }
-    if (!queue && (inputSkip || inputPosition))
+    if (!queue?.currentTrack && (inputSkip || inputPosition))
       return await interaction.reply(
         interaction.client.i18n.t("commands.play.no_queue"),
       );
@@ -147,33 +119,44 @@ module.exports = {
 
     await interaction.deferReply();
 
+    const player = useMainPlayer();
+    const channel = voiceChannel || inputChannel || meChannel;
+
     try {
-      await interaction.client.player.play(
-        voiceChannel || inputChannel || meChannel,
-        inputSong,
-        {
-          member: interaction.member,
-          message: false,
-          skip: inputSkip,
-          position: inputPosition,
-          textChannel: interaction.channel,
-        },
-      );
+      if (inputSkip || inputPosition) {
+        const result = await player.search(inputSong, {
+          requestedBy: interaction.user,
+        });
+
+        if (!result.hasTracks())
+          return await interaction.editReply(
+            interaction.client.i18n.t("commands.play.no_result"),
+          );
+
+        insertTracks(
+          queue,
+          result.playlist ? result.tracks : [result.tracks[0]],
+          { position: inputPosition, skip: inputSkip },
+        );
+      } else {
+        await player.play(channel, inputSong, {
+          requestedBy: interaction.user,
+          nodeOptions: createQueueOptions(interaction),
+        });
+      }
       await interaction.deleteReply();
     } catch (error) {
-      if (error.code === "VOICE_CONNECT_FAILED")
+      // A queue made for this request should not stay connected.
+      if (!queue) useQueue(interaction.guildId)?.delete();
+
+      if (isVoiceConnectError(error))
         return await interaction.editReply(
           interaction.client.i18n.t("commands.play.can_not_connect"),
         );
-      if (error.code === "NON_NSFW")
+      if (isNoResultError(error))
         return await interaction.editReply(
-          interaction.client.i18n.t("commands.play.can_not_play_in_non_nsfw"),
+          interaction.client.i18n.t("commands.play.no_result"),
         );
-      if (!queue && meChannel) {
-        const connection = interaction.client.player.voices.get(meChannel);
-
-        connection.leave();
-      }
 
       catchError(
         interaction.client,

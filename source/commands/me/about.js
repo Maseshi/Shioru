@@ -7,6 +7,7 @@ const {
   InteractionContextType,
   ApplicationIntegrationType,
 } = require("discord.js");
+const { useMainPlayer } = require("discord-player");
 const { join } = require("node:path");
 const { readFileSync } = require("node:fs");
 const { getStatistics } = require("../../repositories/statistics");
@@ -110,8 +111,9 @@ module.exports = {
 
         const totalCommands = interaction.client.commands.size ?? 0;
         const totalWorked = statistics?.commands?.size ?? 0;
-        const totalQueues = interaction.client.player.queues.size ?? 0;
-        const totalVoices = interaction.client.player.voices.size ?? 0;
+        const queues = useMainPlayer().nodes.cache;
+        const totalQueues = queues.size;
+        const totalVoices = queues.filter((queue) => queue.connection).size;
 
         const statsEmbed = new EmbedBuilder()
           .setColor(Colors.Blue)

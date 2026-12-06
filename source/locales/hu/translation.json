@@ -99,13 +99,6 @@
       "spam_messages_name": "blokkolja a spam üzeneteket",
       "spam_messages_success": "✅ Az AutoMod-szabályok létrejöttek, az üzenetlevélszemét el lesz távolítva."
     },
-    "autoplay": {
-      "no_queue": "❎ Hmm...de a dal még el sem kezdődött?",
-      "not_a_dj": "❎ คุณไม่มีบทบาทของผู้ควบคุมเพลง ฉันจึงไม่สามารถทำให้ได้ตามคำขอคะ",
-      "not_queue_owner": "🚫 Csak a sor tulajdonosa módosíthatja.",
-      "off": "📻 Az automatikus lejátszás mód ki van kapcsolva",
-      "on": "📻 Az automatikus lejátszási mód bekapcsolva"
-    },
     "ban": {
       "banned_for_time": "{{userName}} **{{days}}** napra kitiltva",
       "is_only_owner": "❎ คำสั่งนี้ใช้งานได้เฉพาะเจ้าของเซิร์ฟเวอร์นี้คะ",
@@ -661,15 +654,6 @@
       "not_owner": "🚫 Csak a sor tulajdonosa módosíthatja.",
       "removed": "❌ **{{songName}}** eltávolítva a sorból.",
       "too_much": "❎ Nincs ilyen sor. Kérlek nézd meg újra."
-    },
-    "repeat": {
-      "no_queue": "❎ Jelenleg nincs olyan dal, amelyet jelenleg játszok.",
-      "not_a_dj": "❎ คุณไม่มีบทบาทของผู้ควบคุมเพลง ฉันจึงไม่สามารถทำให้ได้ตามคำขอคะ",
-      "not_owner": "🚫 Csak a sor tulajdonosa módosíthatja.",
-      "off": "ismételje meg",
-      "repeated": "🔁 {{repeatMode}}most",
-      "repeat_queue": "ismétlési sor",
-      "repeat_song": "ismételje meg a dalt"
     },
     "resume": {
       "no_queue": "❎ Most még nem játszottam le egyetlen dalt sem.",

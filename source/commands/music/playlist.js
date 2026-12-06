@@ -5,10 +5,15 @@ const {
   InteractionContextType,
   ApplicationIntegrationType,
 } = require("discord.js");
-const { YouTubePlugin, SearchResultType } = require("@distube/youtube");
-const { SoundCloudPlugin, SearchType } = require("@distube/soundcloud");
+const { useMainPlayer, useQueue } = require("discord-player");
 const { catchError } = require("../../utils/consoleUtils");
-const { getDjDenial } = require("../../services/music");
+const {
+  createQueueOptions,
+  getDjDenial,
+  insertTracks,
+  isVoiceConnectError,
+  searchSuggestions,
+} = require("../../services/music");
 
 module.exports = {
   permissions: [
@@ -73,41 +78,7 @@ module.exports = {
 
     if (!focusedValue) return interaction.respond([]);
 
-    const youtubePlugin = new YouTubePlugin();
-    const soundCloudPlugin = new SoundCloudPlugin();
-
-    const [youtubeResults, soundCloudResults] = await Promise.all([
-      youtubePlugin.search(focusedValue, {
-        type: SearchResultType.PLAYLIST,
-        limit: 10,
-        safeSearch: true,
-      }),
-      soundCloudPlugin.search(focusedValue, SearchType.Playlist, 10),
-    ]);
-
-    // Combine results by matching names, prefer SoundCloud source
-    const soundCloudNames = new Set(
-      soundCloudResults.map((result) => result.name.toLowerCase()),
-    );
-    const combined = [
-      ...soundCloudResults,
-      ...youtubeResults.filter(
-        (result) => !soundCloudNames.has(result.name.toLowerCase()),
-      ),
-    ];
-
-    if (!combined.length) return interaction.respond([]);
-
-    await interaction.respond(
-      combined.map((choice) => {
-        const name =
-          choice.name.length > 100
-            ? choice.name.slice(0, 97) + "..."
-            : choice.name;
-        const value = choice.url.length > 100 ? name : choice.url;
-        return { name, value };
-      }),
-    );
+    await interaction.respond(await searchSuggestions(focusedValue));
   },
   async execute(interaction) {
     const inputLinks = interaction.options.getString("links");
@@ -120,7 +91,7 @@ module.exports = {
     const inputPosition = interaction.options.getInteger("position") ?? 0;
     const inputChannel = interaction.options.getChannel("channel") ?? "";
 
-    const queue = interaction.client.player.getQueue(interaction);
+    const queue = useQueue(interaction.guildId);
     const voiceChannel = interaction.member.voice.channel;
     const meChannel = interaction.guild.members.me.voice.channel;
     const filteredLinks = inputLinks
@@ -135,7 +106,7 @@ module.exports = {
 
     if (djDenial)
       return await interaction.reply(interaction.client.i18n.t(djDenial));
-    if (!queue && (inputSkip || inputPosition))
+    if (!queue?.currentTrack && (inputSkip || inputPosition))
       return await interaction.reply(
         interaction.client.i18n.t("commands.playlist.no_queue"),
       );
@@ -150,52 +121,64 @@ module.exports = {
 
     await interaction.deferReply();
 
+    const player = useMainPlayer();
+
     try {
-      const playlist = await interaction.client.player.createCustomPlaylist(
-        filteredLinks,
-        {
-          member: interaction.member,
-          name: inputName,
-          parallel: true,
-        },
+      const results = await Promise.all(
+        filteredLinks.map((link) =>
+          player
+            .search(link, { requestedBy: interaction.user })
+            .catch(() => null),
+        ),
+      );
+      const tracks = results.flatMap((result) =>
+        !result?.hasTracks()
+          ? []
+          : result.playlist
+            ? result.tracks
+            : [result.tracks[0]],
       );
 
-      await interaction.client.player.play(
-        voiceChannel || inputChannel || meChannel,
-        playlist,
-        {
-          member: interaction.member,
-          message: false,
-          skip: inputSkip,
-          position: inputPosition,
-          textChannel: interaction.channel,
-        },
-      );
-      await interaction.deleteReply();
-    } catch (error) {
-      if (error.code === "VOICE_CONNECT_FAILED")
-        return await interaction.editReply(
-          interaction.client.i18n.t("commands.playlist.can_not_connect"),
-        );
-      if (error.code === "NON_NSFW")
-        return await interaction.editReply(
-          interaction.client.i18n.t(
-            "commands.playlist.can_not_play_in_non_nsfw",
-          ),
-        );
-      if (error.code === "NO_VALID_SONG")
+      if (!tracks.length)
         return await interaction.editReply(
           interaction.client.i18n.t("commands.playlist.no_valid_song"),
         );
-      if (error.code === "EMPTY_PLAYLIST")
-        return await interaction.editReply(
-          interaction.client.i18n.t("commands.playlist.empty_playlist"),
-        );
-      if (!queue && meChannel) {
-        const connection = interaction.client.player.voices.get(meChannel);
 
-        connection.leave();
+      const playlist = player.createPlaylist({
+        tracks,
+        title: inputName,
+        description: "",
+        thumbnail: tracks[0].thumbnail,
+        type: "playlist",
+        source: "arbitrary",
+        author: { name: interaction.user.username, url: "" },
+        id: interaction.id,
+        url: "",
+      });
+
+      // Tracks keep their source playlist otherwise; the add event names this one.
+      for (const track of tracks) track.playlist = playlist;
+
+      if (inputSkip || inputPosition) {
+        insertTracks(queue, tracks, {
+          position: inputPosition,
+          skip: inputSkip,
+        });
+      } else {
+        await player.play(voiceChannel || inputChannel || meChannel, playlist, {
+          requestedBy: interaction.user,
+          nodeOptions: createQueueOptions(interaction),
+        });
       }
+      await interaction.deleteReply();
+    } catch (error) {
+      // A queue made for this request should not stay connected.
+      if (!queue) useQueue(interaction.guildId)?.delete();
+
+      if (isVoiceConnectError(error))
+        return await interaction.editReply(
+          interaction.client.i18n.t("commands.playlist.can_not_connect"),
+        );
 
       catchError(
         interaction.client,

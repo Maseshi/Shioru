@@ -4,6 +4,7 @@ const {
   InteractionContextType,
   ApplicationIntegrationType,
 } = require("discord.js");
+const { useQueue } = require("discord-player");
 const { getDjDenial } = require("../../services/music");
 
 module.exports = {
@@ -29,14 +30,14 @@ module.exports = {
   async execute(interaction) {
     const inputPercent = interaction.options.getInteger("percent");
 
-    const queue = interaction.client.player.getQueue(interaction);
+    const queue = useQueue(interaction.guildId);
 
     if (!queue)
       return await interaction.reply(
         interaction.client.i18n.t("commands.volume.no_queue"),
       );
 
-    const queueVolume = queue.volume;
+    const queueVolume = queue.node.volume;
 
     const djDenial = getDjDenial(interaction, queue, {
       notOwner: "commands.volume.not_owner",
@@ -52,7 +53,7 @@ module.exports = {
         }),
       );
 
-    interaction.client.player.setVolume(interaction, inputPercent);
+    queue.node.setVolume(inputPercent);
     await interaction.reply(
       interaction.client.i18n.t("commands.volume.adjusted", {
         volume: inputPercent,

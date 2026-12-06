@@ -4,6 +4,7 @@ const {
   InteractionContextType,
   ApplicationIntegrationType,
 } = require("discord.js");
+const { useQueue } = require("discord-player");
 const { getDjDenial } = require("../../services/music");
 
 module.exports = {
@@ -16,7 +17,7 @@ module.exports = {
     .setContexts([InteractionContextType.Guild])
     .setIntegrationTypes([ApplicationIntegrationType.GuildInstall]),
   async execute(interaction) {
-    const queue = interaction.client.player.getQueue(interaction);
+    const queue = useQueue(interaction.guildId);
 
     if (!queue)
       return await interaction.reply(
@@ -29,13 +30,16 @@ module.exports = {
 
     if (djDenial)
       return await interaction.reply(interaction.client.i18n.t(djDenial));
-    if (!queue.previousSongs)
+    if (queue.history.isEmpty())
       return await interaction.reply(
         interaction.client.i18n.t("commands.previous.no_previous_song_queue"),
       );
 
-    interaction.client.player.previous(interaction);
-    await interaction.reply(
+    // Playing the previous track builds a new stream, which can outlast
+    // Discord's 3-second reply window.
+    await interaction.deferReply();
+    await queue.history.previous();
+    await interaction.editReply(
       interaction.client.i18n.t("commands.previous.previous"),
     );
   },

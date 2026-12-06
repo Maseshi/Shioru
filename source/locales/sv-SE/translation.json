@@ -99,13 +99,6 @@
       "spam_messages_name": "blockera skräppost",
       "spam_messages_success": "✅ Dina AutoMod-regler har skapats, meddelandeskräp kommer att undertryckas."
     },
-    "autoplay": {
-      "no_queue": "❎ Hmm...men låten har inte ens börjat än?",
-      "not_a_dj": "❎ คุณไม่มีบทบาทของผู้ควบคุมเพลง ฉันจึงไม่สามารถทำให้ได้ตามคำขอคะ",
-      "not_queue_owner": "🚫 Endast ägaren av kön kan ändra den.",
-      "off": "📻 Autoplay-läget avstängt",
-      "on": "📻 Autouppspelningsläget är på"
-    },
     "ban": {
       "banned_for_time": "{{userName}} avstängd i **{{days}}** dagar",
       "is_only_owner": "❎ คำสั่งนี้ใช้งานได้เฉพาะเจ้าของเซิร์ฟเวอร์นี้คะ",
@@ -661,15 +654,6 @@
       "not_owner": "🚫 Endast ägaren av kön kan ändra den.",
       "removed": "❌ Borttagen **{{songName}}** från kön.",
       "too_much": "❎ Det finns ingen sådan kö. Försök igen tack."
-    },
-    "repeat": {
-      "no_queue": "❎ Just nu finns det ingen låt som jag spelar just nu.",
-      "not_a_dj": "❎ คุณไม่มีบทบาทของผู้ควบคุมเพลง ฉันจึงไม่สามารถทำให้ได้ตามคำขอคะ",
-      "not_owner": "🚫 Endast ägaren av kön kan ändra den.",
-      "off": "upprepa",
-      "repeated": "🔁 {{repeatMode}}nu",
-      "repeat_queue": "upprepa kö",
-      "repeat_song": "upprepa låten"
     },
     "resume": {
       "no_queue": "❎ Nu har jag inte spelat några låtar än.",

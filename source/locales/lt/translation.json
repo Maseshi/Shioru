@@ -99,13 +99,6 @@
       "spam_messages_name": "blokuoti pranešimų šlamštą",
       "spam_messages_success": "✅ Jūsų „AutoMod“ taisyklės sukurtos, pranešimų šlamštas bus užblokuotas."
     },
-    "autoplay": {
-      "no_queue": "❎ Hmm... bet daina dar net neprasidėjo?",
-      "not_a_dj": "❎ คุณไม่มีบทบาทของผู้ควบคุมเพลง ฉันจึงไม่สามารถทำให้ได้ตามคำขอคะ",
-      "not_queue_owner": "🚫 Keisti gali tik eilės savininkas.",
-      "off": "📻 Automatinio paleidimo režimas išjungtas",
-      "on": "📻 Įjungtas automatinio atkūrimo režimas"
-    },
     "ban": {
       "banned_for_time": "{{userName}} uždraustas **{{days}}** dienoms",
       "is_only_owner": "❎ คำสั่งนี้ใช้งานได้เฉพาะเจ้าของเซิร์ฟเวอร์นี้คะ",
@@ -661,15 +654,6 @@
       "not_owner": "🚫 Keisti gali tik eilės savininkas.",
       "removed": "❌ Pašalinta **{{songName}}** iš eilės.",
       "too_much": "❎ Tokios eilės nėra. Prašau patikrinti dar kartą."
-    },
-    "repeat": {
-      "no_queue": "❎ Šiuo metu nėra dainos, kurią šiuo metu groju.",
-      "not_a_dj": "❎ คุณไม่มีบทบาทของผู้ควบคุมเพลง ฉันจึงไม่สามารถทำให้ได้ตามคำขอคะ",
-      "not_owner": "🚫 Keisti gali tik eilės savininkas.",
-      "off": "pakartokite",
-      "repeated": "🔁 {{repeatMode}}dabar",
-      "repeat_queue": "kartoti eilę",
-      "repeat_song": "kartoti dainą"
     },
     "resume": {
       "no_queue": "❎ Dabar dar negrojau jokios dainos.",

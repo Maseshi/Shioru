@@ -5,6 +5,7 @@ const {
   InteractionContextType,
   ApplicationIntegrationType,
 } = require("discord.js");
+const { AudioFilters, useQueue } = require("discord-player");
 const { getDjDenial } = require("../../services/music");
 
 module.exports = {
@@ -30,7 +31,8 @@ module.exports = {
             .setDescriptionLocalizations({
               th: 'รูปแบบเสียงที่คุณต้องการใช้ คุณสามารถระบุเพิ่มเติมได้โดยใช้ "," สำหรับรุปแบบหลายรายการ',
             })
-            .setRequired(true),
+            .setRequired(true)
+            .setAutocomplete(true),
         ),
     )
     .addSubcommand((subcommand) =>
@@ -45,7 +47,8 @@ module.exports = {
             .setDescriptionLocalizations({
               th: 'รูปแบบเสียงที่คุณต้องการใช้ คุณสามารถระบุเพิ่มเติมได้โดยใช้ "," สำหรับรุปแบบหลายรายการ',
             })
-            .setRequired(true),
+            .setRequired(true)
+            .setAutocomplete(true),
         ),
     )
     .addSubcommand((subcommand) =>
@@ -60,7 +63,8 @@ module.exports = {
             .setDescriptionLocalizations({
               th: 'รูปแบบเสียงที่คุณต้องการใช้ คุณสามารถระบุเพิ่มเติมได้โดยใช้ "," สำหรับรุปแบบหลายรายการ',
             })
-            .setRequired(true),
+            .setRequired(true)
+            .setAutocomplete(true),
         ),
     )
     .addSubcommand((subcommand) =>
@@ -81,15 +85,55 @@ module.exports = {
         .setDescription("Remove all filters in the queue.")
         .setDescriptionLocalizations({ th: "ลบฟิลเตอร์ทั้งหมดในคิว" }),
     ),
+  async autocomplete(interaction) {
+    const subcommand = interaction.options.getSubcommand();
+    // The option takes comma-separated names: keep the ones already typed and
+    // complete only the last.
+    const parts = interaction.options.getFocused().split(",");
+    const typed = parts.pop().trim().toLowerCase();
+    const chosen = parts.map((part) => part.trim()).filter(Boolean);
+    const chosenLower = new Set(chosen.map((name) => name.toLowerCase()));
+    const prefix = chosen.length ? `${chosen.join(", ")}, ` : "";
+    const enabled = useQueue(interaction.guildId)?.filters.ffmpeg.filters ?? [];
+    const candidates =
+      subcommand === "remove"
+        ? enabled
+        : subcommand === "add"
+          ? AudioFilters.names.filter((name) => !enabled.includes(name))
+          : AudioFilters.names;
+
+    const matches = candidates.filter(
+      (name) =>
+        !chosenLower.has(name.toLowerCase()) &&
+        name.toLowerCase().includes(typed),
+    );
+    const startsWithTyped = (name) => name.toLowerCase().startsWith(typed);
+
+    await interaction.respond(
+      [
+        ...matches.filter(startsWithTyped),
+        ...matches.filter((name) => !startsWithTyped(name)),
+      ]
+        .map((name) => `${prefix}${name}`)
+        .filter((value) => value.length <= 100)
+        .slice(0, 25)
+        .map((value) => ({ name: value, value })),
+    );
+  },
   async execute(interaction) {
     const subcommand = interaction.options.getSubcommand();
     const inputFilters = interaction.options.getString("filter") ?? "";
 
-    const queue = interaction.client.player.getQueue(interaction);
+    const queue = useQueue(interaction.guildId);
+    const filterList = AudioFilters.names;
+    // Built-in names are mixed case (e.g. "8D"); match input case-insensitively.
+    const filtersByLowerName = new Map(
+      filterList.map((name) => [name.toLowerCase(), name]),
+    );
     const filterString = inputFilters
       .split(",")
-      .map((value) => value.toLowerCase());
-    const filterList = Object.keys(interaction.client.player.filters);
+      .map((value) => value.trim())
+      .filter(Boolean);
     const filterEmbed = {
       content: interaction.client.i18n.t("commands.filter.sound_filtering"),
       embeds: [
@@ -110,25 +154,17 @@ module.exports = {
       ],
     };
 
-    const checkFilters = (filters) => {
-      let count = 0;
-      const validFilters = [];
-      const invalidFilters = [];
-
-      for (const filter of filters) {
-        if (filterList.includes(filter)) {
-          count++;
-          validFilters.push(filter);
-        } else {
-          count++;
-          invalidFilters.push(filter);
-        }
-
-        if (count === filters.length) {
-          return { valid: validFilters, invalid: invalidFilters };
-        }
-      }
-    };
+    const checkFilters = (filters) => ({
+      valid: filters
+        .map((filter) => filtersByLowerName.get(filter.toLowerCase()))
+        .filter(Boolean),
+      invalid: filters.filter(
+        (filter) => !filtersByLowerName.has(filter.toLowerCase()),
+      ),
+    });
+    const { valid: validFilters, invalid: invalidFilters } =
+      checkFilters(filterString);
+    const enabledFilters = queue?.filters.ffmpeg.filters ?? [];
 
     if (!queue)
       return await interaction.reply(
@@ -145,51 +181,60 @@ module.exports = {
     switch (subcommand) {
       case "add": {
         if (!filterString.length) return await interaction.reply(filterEmbed);
-        if (checkFilters(filterString).invalid.length > 0)
+        if (invalidFilters.length > 0)
           return await interaction.reply(
             interaction.client.i18n.t("commands.filter.unknown_filter", {
-              unknownFilters: checkFilters(filterString).invalid.join(", "),
+              unknownFilters: invalidFilters.join(", "),
             }),
           );
 
-        await queue.filters.add(filterString);
-        await interaction.reply(
+        // Applying filters restarts the stream, which can outlast
+        // Discord's 3-second reply window.
+        await interaction.deferReply();
+        await queue.filters.ffmpeg.setFilters([
+          ...new Set([...enabledFilters, ...validFilters]),
+        ]);
+        await interaction.editReply(
           interaction.client.i18n.t("commands.filter.add_filter", {
-            filterNames: filterString.join(", "),
+            filterNames: validFilters.join(", "),
           }),
         );
         break;
       }
       case "remove": {
         if (!filterString.length) return await interaction.reply(filterEmbed);
-        if (checkFilters(filterString).invalid.length > 0)
+        if (invalidFilters.length > 0)
           return await interaction.reply(
             interaction.client.i18n.t("commands.filter.unknown_filter", {
-              unknownFilters: checkFilters(filterString).invalid.join(", "),
+              unknownFilters: invalidFilters.join(", "),
             }),
           );
 
-        await queue.filters.remove(filterString);
-        await interaction.reply(
+        await interaction.deferReply();
+        await queue.filters.ffmpeg.setFilters(
+          enabledFilters.filter((name) => !validFilters.includes(name)),
+        );
+        await interaction.editReply(
           interaction.client.i18n.t("commands.filter.remove_filter", {
-            filterNames: filterString.join(", "),
+            filterNames: validFilters.join(", "),
           }),
         );
         break;
       }
       case "set": {
         if (!filterString.length) return await interaction.reply(filterEmbed);
-        if (checkFilters(filterString).invalid.length > 0)
+        if (invalidFilters.length > 0)
           return await interaction.reply(
             interaction.client.i18n.t("commands.filter.unknown_filter", {
-              unknownFilters: checkFilters(filterString).invalid.join(", "),
+              unknownFilters: invalidFilters.join(", "),
             }),
           );
 
-        await queue.filters.set(filterString);
-        await interaction.reply(
+        await interaction.deferReply();
+        await queue.filters.ffmpeg.setFilters(validFilters);
+        await interaction.editReply(
           interaction.client.i18n.t("commands.filter.set_filter", {
-            filterNames: filterString.join(", "),
+            filterNames: validFilters.join(", "),
           }),
         );
         break;
@@ -217,8 +262,8 @@ module.exports = {
         break;
       }
       case "now": {
-        const filtersName = queue.filters.names.join(", ");
-        const filtersSize = queue.filters.names.length;
+        const filtersName = enabledFilters.join(", ");
+        const filtersSize = enabledFilters.length;
         const listEmbed = new EmbedBuilder()
           .setTitle(
             interaction.client.i18n.t("commands.filter.list_filter_title"),
@@ -239,8 +284,9 @@ module.exports = {
         break;
       }
       case "clear": {
-        await queue.filters.clear();
-        await interaction.reply(
+        await interaction.deferReply();
+        await queue.filters.ffmpeg.setFilters(false);
+        await interaction.editReply(
           interaction.client.i18n.t("commands.filter.clear_filter"),
         );
         break;

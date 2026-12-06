@@ -32,12 +32,13 @@ const {
 } = require("discord.js");
 const { join } = require("node:path");
 const { readdirSync, lstatSync } = require("node:fs");
-const { DisTube } = require("distube");
-const { DeezerPlugin } = require("@distube/deezer");
-const { YouTubePlugin } = require("@distube/youtube");
-const { SpotifyPlugin } = require("@distube/spotify");
-const { SoundCloudPlugin } = require("@distube/soundcloud");
-const { YtDlpPlugin } = require("@distube/yt-dlp");
+const { Player, AudioFilters } = require("discord-player");
+const {
+  SoundCloudExtractor,
+  SpotifyExtractor,
+} = require("@discord-player/extractor");
+const { YoutubeMixExtractor } = require("./integrations/youtubeMixExtractor");
+const { DeezerExtractor } = require("discord-player-deezer");
 const { initializeApp } = require("firebase/app");
 const { getAuth, signInWithEmailAndPassword } = require("firebase/auth");
 const { getDatabase, connectDatabaseEmulator } = require("firebase/database");
@@ -45,10 +46,6 @@ const { startScreen } = require("./utils/consoleUtils");
 const { logger } = require("./utils/logUtils");
 const { initializeMetrics } = require("./utils/metricsUtils");
 const { updateChecker } = require("./integrations/updateChecker");
-const {
-  getYtDlpStreamURL,
-  useYtDlpForStreams,
-} = require("./integrations/youtube");
 const i18next = require("i18next");
 const Backend = require("i18next-fs-backend");
 const configs = require("./configs/data");
@@ -267,24 +264,23 @@ client.temp = {
   },
 };
 client.guildSettings = new Map();
-const ytDlpPlugin = new YtDlpPlugin({ update: false });
-client.player = new DisTube(client, {
-  plugins: [
-    new DeezerPlugin(),
-    useYtDlpForStreams(new YouTubePlugin(), {
-      getStreamURL: getYtDlpStreamURL,
-    }),
-    new SpotifyPlugin(),
-    new SoundCloudPlugin(),
-    ytDlpPlugin,
-  ],
-  customFilters: client.configs.filters,
+
+// The music player. Commands and handlers reach it through discord-player's
+// hooks (useMainPlayer, useQueue) instead of a client property.
+// Deezer only resolves metadata here: streaming it needs an account key, so
+// its tracks are bridged to YouTube like Spotify's.
+const player = new Player(client, {
+  blockStreamFrom: [DeezerExtractor.identifier],
 });
 
-initializeMetrics(client);
+AudioFilters.defineBulk(
+  Object.entries(client.configs.filters).map(([name, value]) => ({
+    name,
+    value,
+  })),
+);
 
-// Set the maximum number of listeners for the player to avoid memory leaks
-client.player.setMaxListeners(2);
+initializeMetrics(client);
 
 // Read the content file in the handlers.
 client.logger.info("Loading all commands and events...");
@@ -297,6 +293,18 @@ for (const handler of handlerFiles) {
 }
 
 const bootstrap = async () => {
+  // YouTube tries its own streaming first and falls back to yt-dlp (through
+  // youtube-dl-exec). Spotify and Deezer tracks bridge to it. Cookies of a
+  // signed-in account let both play age-restricted videos.
+  const { cookie, cookiePath } = client.configs.youtube;
+  await player.extractors.register(YoutubeMixExtractor, {
+    cookie: cookie || undefined,
+    downloads: { ytdlp: { cookiePath: cookiePath || undefined } },
+  });
+  await player.extractors.register(SoundCloudExtractor, {});
+  await player.extractors.register(SpotifyExtractor, {});
+  await player.extractors.register(DeezerExtractor, {});
+
   // Checking for update from Github if in dev mode
   if (client.mode === "dev") await updateChecker();
 

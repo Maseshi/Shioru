@@ -99,13 +99,6 @@
       "spam_messages_name": "blokir spam pesan",
       "spam_messages_success": "✅ Aturan AutoMod Anda telah dibuat, spam pesan akan ditekan."
     },
-    "autoplay": {
-      "no_queue": "❎ Hmm...tapi lagunya belum diputar?",
-      "not_a_dj": "❎ คุณไม่มีบทบาทของผู้ควบคุมเพลง ฉันจึงไม่สามารถทำให้ได้ตามคำขอคะ",
-      "not_queue_owner": "🚫 Hanya pemilik antrean yang dapat mengubahnya.",
-      "off": "📻 Mode putar otomatis dimatikan",
-      "on": "📻 Mode putar otomatis dihidupkan"
-    },
     "ban": {
       "banned_for_time": "{{userName}} dilarang selama **{{days}}** hari",
       "is_only_owner": "❎ คำสั่งนี้ใช้งานได้เฉพาะเจ้าของเซิร์ฟเวอร์นี้คะ",
@@ -661,15 +654,6 @@
       "not_owner": "🚫 Hanya pemilik antrean yang dapat mengubahnya.",
       "removed": "❌ Dihapus **{{songName}}** dari antrian.",
       "too_much": "❎ Tidak ada antrian seperti itu. Silakan periksa lagi."
-    },
-    "repeat": {
-      "no_queue": "❎ Saat ini tidak ada lagu yang sedang saya putar.",
-      "not_a_dj": "❎ คุณไม่มีบทบาทของผู้ควบคุมเพลง ฉันจึงไม่สามารถทำให้ได้ตามคำขอคะ",
-      "not_owner": "🚫 Hanya pemilik antrean yang dapat mengubahnya.",
-      "off": "ulangi",
-      "repeated": "🔁 {{repeatMode}}sekarang",
-      "repeat_queue": "ulangi antrian",
-      "repeat_song": "ulangi lagunya"
     },
     "resume": {
       "no_queue": "❎ Sekarang saya belum memainkan lagu apa pun.",
