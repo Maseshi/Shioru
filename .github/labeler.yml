@@ -18,10 +18,6 @@ translation:
   - changed-files:
     - any-glob-to-any-file: "source/locales/**"
 
-# Add 'feature request' label to any PR where the head branch name starts with `feature` or has a `feature` section in the name
+# Add 'feature request' label to any PR where the head branch name starts with `feat` or has a `feature` section in the name
 feature request:
-  - head-branch: ["^feature", "feature"]
-
-# Add 'release' label to any PR that is opened against the `main` branch
-release:
-  - base-branch: "main"
+  - head-branch: ["^feat", "feature"]
