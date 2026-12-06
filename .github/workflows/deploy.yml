@@ -1,10 +1,13 @@
 name: Deploy to Production
 
 on:
-  push:
-    branches:
-      - main
+  release:
+    types:
+      - released
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 concurrency:
   group: production-deployment
@@ -14,7 +17,27 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
+      - name: Resolve release
+        id: release
+        run: |
+          # Deploy the release that triggered the run; manual runs deploy the latest.
+          TAG="$EVENT_TAG"
+          if [ -z "$TAG" ]; then
+            TAG=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)
+          fi
+          if ! [[ "$TAG" =~ ^[0-9A-Za-z._-]+$ ]]; then
+            echo "Invalid or missing release tag: '$TAG'"
+            exit 1
+          fi
+          echo "Release: $TAG"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_TAG: ${{ github.event.release.tag_name }}
+
       - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ steps.release.outputs.tag }}
 
       - name: Create .env from secrets
         run: |
@@ -51,10 +74,13 @@ jobs:
 
       - name: Setup server
         uses: appleboy/ssh-action@v1
+        env:
+          RELEASE_TAG: ${{ steps.release.outputs.tag }}
         with:
           host: ${{ secrets.SSH_HOST }}
           username: ${{ secrets.SSH_USERNAME }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
+          envs: RELEASE_TAG
           script: |
             set -e
             export NVM_DIR="$HOME/.nvm"
@@ -88,9 +114,11 @@ jobs:
               git clone https://github.com/Maseshi/Shioru.git ~/app
             fi
 
+            # Checkout the latest GitHub release
             cd ~/app
-            git checkout main
-            git pull --ff-only origin main
+            git fetch --tags --force --prune origin
+            git checkout --force --detach "refs/tags/$RELEASE_TAG"
+            echo "Deploying $RELEASE_TAG"
 
       - name: Copy .env to server
         uses: appleboy/scp-action@v1
