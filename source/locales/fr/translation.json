@@ -99,13 +99,6 @@
       "spam_messages_name": "bloquer les messages indésirables",
       "spam_messages_success": "✅ Vos règles AutoMod ont été créées, les messages indésirables seront supprimés."
     },
-    "autoplay": {
-      "no_queue": "❎ Hmm... mais la chanson n'a pas encore commencé à jouer ?",
-      "not_a_dj": "❎ คุณไม่มีบทบาทของผู้ควบคุมเพลง ฉันจึงไม่สามารถทำให้ได้ตามคำขอคะ",
-      "not_queue_owner": "🚫 Seul le propriétaire de la file d'attente peut la modifier.",
-      "off": "📻 Mode de lecture automatique désactivé",
-      "on": "📻 Mode de lecture automatique activé"
-    },
     "ban": {
       "banned_for_time": "{{userName}} banni pendant **{{days}}** jours",
       "is_only_owner": "❎ คำสั่งนี้ใช้งานได้เฉพาะเจ้าของเซิร์ฟเวอร์นี้คะ",
@@ -661,15 +654,6 @@
       "not_owner": "🚫 Seul le propriétaire de la file d'attente peut la modifier.",
       "removed": "❌ Retiré **{{songName}}** de la file d'attente.",
       "too_much": "❎ Il n'y a pas une telle file d'attente. Veuillez vérifier à nouveau."
-    },
-    "repeat": {
-      "no_queue": "❎ Pour le moment, il n'y a aucune chanson que je joue actuellement.",
-      "not_a_dj": "❎ คุณไม่มีบทบาทของผู้ควบคุมเพลง ฉันจึงไม่สามารถทำให้ได้ตามคำขอคะ",
-      "not_owner": "🚫 Seul le propriétaire de la file d'attente peut la modifier.",
-      "off": "répéter",
-      "repeated": "🔁 {{repeatMode}}maintenant",
-      "repeat_queue": "répéter la file d'attente",
-      "repeat_song": "répéter la chanson"
     },
     "resume": {
       "no_queue": "❎ Maintenant, je n'ai encore joué aucune chanson.",

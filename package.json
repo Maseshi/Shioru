@@ -1,6 +1,6 @@
 {
   "name": "shioru",
-  "version": "3.7.1",
+  "version": "3.8.0",
   "description": "Assistants within your Discord server will help make your server a better place to live.",
   "homepage": "https://github.com/Maseshi/Shioru#readme",
   "bugs": {
@@ -49,48 +49,61 @@
     "test:smoke": "node --test test/smoke/docker.test.js"
   },
   "dependencies": {
-    "@discordjs/opus": "^0.10.0",
-    "@discordjs/voice": "^0.19.2",
-    "@distube/deezer": "^2.0.1",
-    "@distube/soundcloud": "^2.0.4",
-    "@distube/spotify": "^2.0.2",
-    "@distube/youtube": "^1.0.4",
-    "@distube/yt-dlp": "^2.0.1",
+    "@discord-player/extractor": "^7.2.0",
+    "@snazzah/davey": "^0.1.12",
     "captcha-canvas": "^4.1.0",
     "discord-gamecord": "^4.4.4",
-    "discord.js": "^14.27.0",
-    "distube": "^5.2.3",
-    "firebase": "^12.17.1",
-    "genius-lyrics": "^4.4.7",
-    "i18next": "^26.3.6",
-    "i18next-fs-backend": "^2.6.7",
-    "pino": "^10.3.1",
-    "pino-pretty": "^13.1.3",
+    "discord-player": "^7.2.0",
+    "discord-player-deezer": "^3.0.0",
+    "discord-player-youtubei": "^3.1.4",
+    "discord.js": "^14.28.1",
+    "firebase": "^13.4.0",
+    "i18next": "^27.2.11",
+    "i18next-fs-backend": "^2.7.3",
+    "pino": "^10.4.0",
+    "pino-pretty": "^13.2.0",
     "pino-roll": "^4.0.0",
-    "systeminformation": "^5.33.1",
-    "zod": "^4.4.3"
+    "simple-ytdl-core": "^1.2.2",
+    "systeminformation": "^5.33.32",
+    "youtube-dl-exec": "^3.1.20",
+    "youtubei.js": "^18.3.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "eslint": "^10.8.1",
-    "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-prettier": "^5.5.6",
-    "firebase-admin": "^13.10.0",
-    "i18n-unused": "^0.20.0",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-prettier": "^5.5.7",
+    "i18n-unused": "^0.21.0",
     "nodemon": "^3.1.14",
-    "prettier": "^3.9.6"
+    "prettier": "^3.10.2"
   },
   "optionalDependencies": {
-    "bufferutil": "^4.1.0",
+    "bufferutil": "^4.2.0",
     "osx-temperature-sensor": "^1.0.8",
-    "sodium-native": "^5.1.0",
+    "sodium-native": "^5.2.2",
     "zlib-sync": "^0.1.10"
   },
   "engines": {
-    "node": ">=22.12.0",
+    "node": ">=24.12.0",
     "python": ">=3.12.0",
     "firebase": "*",
     "ffmpeg": "*"
   },
-  "private": true
+  "private": true,
+  "allowScripts": {
+    "@firebase/util@1.15.3": true,
+    "protobufjs@7.6.6": true,
+    "youtube-dl-exec@3.1.20": true,
+    "bufferutil@4.2.0": true,
+    "esbuild@0.27.2": true
+  },
+  "overrides": {
+    "@grpc/grpc-js": "^1.14.7",
+    "axios": "^1.22.0",
+    "file-type": "^22.3.0",
+    "nodemon": {
+      "minimatch": "^11.0.8"
+    }
+  }
 }

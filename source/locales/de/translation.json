@@ -99,13 +99,6 @@
       "spam_messages_name": "Nachrichten-Spam blockieren",
       "spam_messages_success": "✅ Deine AutoMod-Regeln wurden erstellt, Nachrichten-Spam wird unterdrückt."
     },
-    "autoplay": {
-      "no_queue": "❎ Hmm...aber das Lied hat noch gar nicht angefangen?",
-      "not_a_dj": "❎ คุณไม่มีบทบาทของผู้ควบคุมเพลง ฉันจึงไม่สามารถทำให้ได้ตามคำขอคะ",
-      "not_queue_owner": "🚫 Nur der Besitzer der Warteschlange kann sie ändern.",
-      "off": "📻 Autoplay-Modus deaktiviert",
-      "on": "📻 Automatischer Wiedergabemodus aktiviert"
-    },
     "ban": {
       "banned_for_time": "{{userName}} für **{{days}}** Tage gesperrt",
       "is_only_owner": "❎ คำสั่งนี้ใช้งานได้เฉพาะเจ้าของเซิร์ฟเวอร์นี้คะ",
@@ -661,15 +654,6 @@
       "not_owner": "🚫 Nur der Besitzer der Warteschlange kann sie ändern.",
       "removed": "❌ **{{songName}}** aus der Warteschlange entfernt.",
       "too_much": "❎ Eine solche Warteschlange gibt es nicht. Bitte überprüfe es nocheinmal."
-    },
-    "repeat": {
-      "no_queue": "❎ Im Moment gibt es kein Lied, das ich gerade spiele.",
-      "not_a_dj": "❎ คุณไม่มีบทบาทของผู้ควบคุมเพลง ฉันจึงไม่สามารถทำให้ได้ตามคำขอคะ",
-      "not_owner": "🚫 Nur der Besitzer der Warteschlange kann sie ändern.",
-      "off": "wiederholen",
-      "repeated": "🔁 {{repeatMode}}jetzt",
-      "repeat_queue": "Wiederholungswarteschlange",
-      "repeat_song": "Wiederholen Sie das Lied"
     },
     "resume": {
       "no_queue": "❎ Jetzt habe ich noch keine Lieder gespielt.",

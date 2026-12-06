@@ -99,13 +99,6 @@
       "spam_messages_name": "bloquear mensaje spam",
       "spam_messages_success": "✅ Se han creado sus reglas de AutoMod, se suprimirá el spam de mensajes."
     },
-    "autoplay": {
-      "no_queue": "❎ Hmm... pero la canción aún no ha comenzado?",
-      "not_a_dj": "❎ คุณไม่มีบทบาทของผู้ควบคุมเพลง ฉันจึงไม่สามารถทำให้ได้ตามคำขอคะ",
-      "not_queue_owner": "🚫 Solo el propietario de la cola puede cambiarla.",
-      "off": "📻 Modo de reproducción automática desactivado",
-      "on": "📻 Modo de reproducción automática activado"
-    },
     "ban": {
       "banned_for_time": "{{user}} ถูกแบนเป็นเวลา **{{days}}** วัน",
       "is_only_owner": "❎ คำสั่งนี้ใช้งานได้เฉพาะเจ้าของเซิร์ฟเวอร์นี้คะ",
@@ -661,15 +654,6 @@
       "not_owner": "🚫 Solo el propietario de la cola puede cambiarla.",
       "removed": "❌ Eliminado **{{songName}}** de la cola.",
       "too_much": "❎ No existe tal cola. Por favor revise de nuevo."
-    },
-    "repeat": {
-      "no_queue": "❎ En este momento no hay ninguna canción que esté reproduciendo actualmente.",
-      "not_a_dj": "❎ คุณไม่มีบทบาทของผู้ควบคุมเพลง ฉันจึงไม่สามารถทำให้ได้ตามคำขอคะ",
-      "not_owner": "🚫 Solo el propietario de la cola puede cambiarla.",
-      "off": "repetir",
-      "repeated": "🔁 {{repeatMode}}ahora",
-      "repeat_queue": "cola de repetición",
-      "repeat_song": "repite la canción"
     },
     "resume": {
       "no_queue": "❎ Ahora todavía no he tocado ninguna canción.",

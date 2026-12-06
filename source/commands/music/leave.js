@@ -4,6 +4,7 @@ const {
   InteractionContextType,
   ApplicationIntegrationType,
 } = require("discord.js");
+const { useQueue } = require("discord-player");
 const { getDjDenial } = require("../../services/music");
 
 module.exports = {
@@ -16,7 +17,7 @@ module.exports = {
     .setContexts([InteractionContextType.Guild])
     .setIntegrationTypes([ApplicationIntegrationType.GuildInstall]),
   async execute(interaction) {
-    const queue = interaction.client.player.getQueue(interaction);
+    const queue = useQueue(interaction.guildId);
 
     const meChannel = interaction.guild.members.me.voice.channel;
 
@@ -27,19 +28,12 @@ module.exports = {
 
     if (djDenial)
       return await interaction.reply(interaction.client.i18n.t(djDenial));
-    if (!meChannel)
+    if (!meChannel || !queue)
       return await interaction.reply(
         interaction.client.i18n.t("commands.leave.not_in_any_channel"),
       );
 
-    const connection = interaction.client.player.voices.get(meChannel.guild);
-
-    if (!connection)
-      return await interaction.reply(
-        interaction.client.i18n.t("commands.leave.not_in_any_channel"),
-      );
-
-    connection.leave();
+    queue.delete();
     await interaction.reply(
       interaction.client.i18n.t("commands.leave.now_leave"),
     );

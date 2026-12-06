@@ -99,13 +99,6 @@
       "spam_messages_name": "blokować spam wiadomości",
       "spam_messages_success": "✅ Twoje reguły AutoModa zostały utworzone, spam w wiadomościach zostanie zablokowany."
     },
-    "autoplay": {
-      "no_queue": "❎ Hmm...ale piosenka jeszcze się nie zaczęła?",
-      "not_a_dj": "❎ คุณไม่มีบทบาทของผู้ควบคุมเพลง ฉันจึงไม่สามารถทำให้ได้ตามคำขอคะ",
-      "not_queue_owner": "🚫 Tylko właściciel kolejki może to zmienić.",
-      "off": "📻 Tryb autoodtwarzania wyłączony",
-      "on": "📻 Tryb automatycznego odtwarzania włączony"
-    },
     "ban": {
       "banned_for_time": "{{userName}} zbanowany na **{{days}}** dni",
       "is_only_owner": "❎ คำสั่งนี้ใช้งานได้เฉพาะเจ้าของเซิร์ฟเวอร์นี้คะ",
@@ -661,15 +654,6 @@
       "not_owner": "🚫 Tylko właściciel kolejki może to zmienić.",
       "removed": "❌ Usunięto **{{songName}}** z kolejki.",
       "too_much": "❎Nie ma takiej kolejki. Prosze Sprawdź ponownie."
-    },
-    "repeat": {
-      "no_queue": "❎ W tej chwili nie ma utworu, który aktualnie odtwarzam.",
-      "not_a_dj": "❎ คุณไม่มีบทบาทของผู้ควบคุมเพลง ฉันจึงไม่สามารถทำให้ได้ตามคำขอคะ",
-      "not_owner": "🚫 Tylko właściciel kolejki może to zmienić.",
-      "off": "powtórzyć",
-      "repeated": "🔁 {{repeatMode}}teraz",
-      "repeat_queue": "powtórka kolejki",
-      "repeat_song": "powtórz piosenkę"
     },
     "resume": {
       "no_queue": "❎ Teraz nie grałem jeszcze żadnych piosenek.",

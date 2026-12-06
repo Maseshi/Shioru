@@ -6,7 +6,10 @@ const {
   InteractionContextType,
   ApplicationIntegrationType,
 } = require("discord.js");
-const { Client } = require("genius-lyrics");
+const { useMainPlayer, useQueue } = require("discord-player");
+
+// An embed description holds 4096 characters; leave room for the code fence.
+const MAX_LYRICS_LENGTH = 4000;
 
 module.exports = {
   permissions: [PermissionFlagsBits.SendMessages],
@@ -36,19 +39,22 @@ module.exports = {
   async execute(interaction) {
     const inputName = interaction.options.getString("name") ?? "";
 
-    // Queues belong to guilds; DisTube throws without a guild ID.
-    const queue = interaction.guildId
-      ? interaction.client.player.getQueue(interaction)
-      : undefined;
+    // Queues belong to guilds; there is none in a DM.
+    const currentTrack = interaction.guildId
+      ? useQueue(interaction.guildId)?.currentTrack
+      : null;
 
-    if (!queue && !inputName)
+    if (!currentTrack && !inputName)
       return await interaction.reply(
         interaction.client.i18n.t("commands.lyrics.no_queue"),
       );
 
     await interaction.deferReply();
 
-    const songName = inputName ? inputName : (queue?.songs?.[0]?.name ?? "");
+    const songName = inputName || currentTrack.title;
+    // Title alone often matches a cover by another artist, so add the artist.
+    const query =
+      inputName || `${currentTrack.cleanTitle} ${currentTrack.author}`;
     const authorUsername = interaction.user.username;
     const authorAvatar = interaction.user.displayAvatarURL();
     const lyricsEmbed = new EmbedBuilder()
@@ -57,22 +63,30 @@ module.exports = {
       .setTimestamp()
       .setFooter({ text: authorUsername, iconURL: authorAvatar });
 
-    try {
-      const genius = new Client();
-      const searches = await genius.songs.search(songName);
+    const notFound = interaction.client.i18n.t(
+      "commands.lyrics.can_not_find_lyrics",
+      { songName },
+    );
 
-      if (searches && searches.length) {
-        const lyrics = await searches[0].lyrics();
-        lyricsEmbed.setDescription(`\`\`\`${lyrics}\`\`\``);
+    try {
+      const [result] = await useMainPlayer().lyrics.search({ q: query });
+      const lyrics = result?.plainLyrics?.trim();
+
+      if (lyrics) {
+        lyricsEmbed
+          .setTitle(`${result.trackName} - ${result.artistName}`)
+          .setDescription(
+            `\`\`\`${
+              lyrics.length > MAX_LYRICS_LENGTH
+                ? `${lyrics.slice(0, MAX_LYRICS_LENGTH)}...`
+                : lyrics
+            }\`\`\``,
+          );
       } else {
-        lyricsEmbed.setDescription(
-          `\`\`\`${interaction.client.i18n.t("commands.lyrics.can_not_find_lyrics", { songName: songName })}\`\`\``,
-        );
+        lyricsEmbed.setDescription(`\`\`\`${notFound}\`\`\``);
       }
-    } catch (error) {
-      lyricsEmbed.setDescription(
-        `\`\`\`${interaction.client.i18n.t("commands.lyrics.can_not_find_lyrics", { songName: songName })}\`\`\``,
-      );
+    } catch {
+      lyricsEmbed.setDescription(`\`\`\`${notFound}\`\`\``);
     }
 
     await interaction.editReply({ embeds: [lyricsEmbed] });

@@ -5,7 +5,8 @@ const {
   InteractionContextType,
   ApplicationIntegrationType,
 } = require("discord.js");
-const { getDjDenial } = require("../../services/music");
+const { useMainPlayer, useQueue } = require("discord-player");
+const { createQueueOptions, getDjDenial } = require("../../services/music");
 
 module.exports = {
   permissions: [PermissionFlagsBits.SendMessages, PermissionFlagsBits.Connect],
@@ -31,7 +32,7 @@ module.exports = {
   async execute(interaction) {
     const inputChannel = interaction.options.getChannel("channel") ?? "";
 
-    const queue = interaction.client.player.getQueue(interaction);
+    const queue = useQueue(interaction.guildId);
 
     const djDenial = getDjDenial(interaction, queue, {
       notOwner: "commands.join.another_player_is_playing",
@@ -40,32 +41,43 @@ module.exports = {
 
     if (djDenial)
       return await interaction.reply(interaction.client.i18n.t(djDenial));
-    if (!inputChannel) {
-      const voiceChannel = interaction.member.voice.channel;
-      const meChannel = interaction.guild.members.me.voice.channel;
+    const voiceChannel = interaction.member.voice.channel;
+    const meChannel = interaction.guild.members.me.voice.channel;
+    const channel = inputChannel || voiceChannel;
 
-      if (!voiceChannel)
-        return await interaction.reply(
-          interaction.client.i18n.t("commands.join.not_in_channel"),
-        );
-      if (meChannel && meChannel.id === voiceChannel.id)
-        return await interaction.reply(
-          interaction.client.i18n.t("commands.join.already_joined"),
-        );
+    if (!channel)
+      return await interaction.reply(
+        interaction.client.i18n.t("commands.join.not_in_channel"),
+      );
+    if (!inputChannel && meChannel?.id === channel.id)
+      return await interaction.reply(
+        interaction.client.i18n.t("commands.join.already_joined"),
+      );
 
-      interaction.client.player.voices.join(voiceChannel);
-      await interaction.reply(
-        interaction.client.i18n.t("commands.join.joined", {
-          channelId: voiceChannel.id,
-        }),
+    await interaction.deferReply();
+
+    const guildQueue =
+      queue ??
+      useMainPlayer().nodes.create(
+        interaction.guild,
+        createQueueOptions(interaction),
       );
-    } else {
-      interaction.client.player.voices.join(inputChannel);
-      await interaction.reply(
-        interaction.client.i18n.t("commands.join.channel_joined", {
-          channelId: inputChannel.id,
-        }),
-      );
+
+    try {
+      await guildQueue.connect(channel);
+    } catch (error) {
+      if (!queue) guildQueue.delete();
+      throw error;
     }
+
+    await interaction.editReply(
+      inputChannel
+        ? interaction.client.i18n.t("commands.join.channel_joined", {
+            channelId: channel.id,
+          })
+        : interaction.client.i18n.t("commands.join.joined", {
+            channelId: channel.id,
+          }),
+    );
   },
 };

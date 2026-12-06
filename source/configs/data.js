@@ -118,4 +118,10 @@ module.exports = {
     baseURL: process.env.TRANSLATION_BASE_URL ?? "",
     locales: translation,
   },
+
+  // YouTube account cookies, for age-restricted songs. See .env.example.
+  youtube: {
+    cookie: process.env.YOUTUBE_COOKIE ?? "",
+    cookiePath: process.env.YOUTUBE_COOKIE_PATH ?? "",
+  },
 };

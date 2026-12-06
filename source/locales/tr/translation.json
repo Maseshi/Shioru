@@ -99,13 +99,6 @@
       "spam_messages_name": "ileti spam'ını engelle",
       "spam_messages_success": "✅ AutoMod kurallarınız oluşturuldu, spam mesajlar engellenecek."
     },
-    "autoplay": {
-      "no_queue": "❎ Hmm...ama şarkı daha başlamadı mı?",
-      "not_a_dj": "❎ คุณไม่มีบทบาทของผู้ควบคุมเพลง ฉันจึงไม่สามารถทำให้ได้ตามคำขอคะ",
-      "not_queue_owner": "🚫 Sadece kuyruğun sahibi değiştirebilir.",
-      "off": "📻 Otomatik oynatma modu kapatıldı",
-      "on": "📻 Otomatik oynatma modu açık"
-    },
     "ban": {
       "banned_for_time": "{{userName}} **{{days}}** gün süreyle yasaklandı",
       "is_only_owner": "❎ คำสั่งนี้ใช้งานได้เฉพาะเจ้าของเซิร์ฟเวอร์นี้คะ",
@@ -661,15 +654,6 @@
       "not_owner": "🚫 Sadece kuyruğun sahibi değiştirebilir.",
       "removed": "❌ Sıradan **{{songName}}** kaldırıldı.",
       "too_much": "❎ Böyle bir sıra yoktur. Lütfen tekrar kontrol edin."
-    },
-    "repeat": {
-      "no_queue": "❎ Şu anda çalmakta olduğum bir şarkı yok.",
-      "not_a_dj": "❎ คุณไม่มีบทบาทของผู้ควบคุมเพลง ฉันจึงไม่สามารถทำให้ได้ตามคำขอคะ",
-      "not_owner": "🚫 Sadece kuyruğun sahibi değiştirebilir.",
-      "off": "tekrarlamak",
-      "repeated": "🔁 şimdi {{repeatMode}}",
-      "repeat_queue": "kuyruğu tekrarla",
-      "repeat_song": "şarkıyı tekrar et"
     },
     "resume": {
       "no_queue": "❎ Şimdi henüz hiç şarkı çalmadım.",

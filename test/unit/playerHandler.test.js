@@ -1,17 +1,26 @@
 const assert = require("node:assert/strict");
 const { resolve } = require("node:path");
 const test = require("node:test");
-const { Events } = require("distube");
+const discordPlayer = require("discord-player");
 const { requireWithMocks } = require("../helpers/requireWithMocks");
 
+const { GuildQueueEvent } = discordPlayer;
 const target = resolve(__dirname, "../../source/handlers/player.js");
 const clientUtilsPath = require.resolve("../../source/utils/clientUtils");
 const consoleUtilsPath = require.resolve("../../source/utils/consoleUtils");
 
+const flush = () => new Promise((resolve) => setImmediate(resolve));
+
 const setup = () => {
   const callbacks = new Map();
-  const calls = { catchError: [], errors: [], warnings: [], webhooks: [] };
+  const calls = { catchError: [], debug: [], errors: [], webhooks: [] };
   const handler = requireWithMocks(target, {
+    "discord-player": {
+      ...discordPlayer,
+      useMainPlayer: () => ({
+        events: { on: (event, callback) => callbacks.set(event, callback) },
+      }),
+    },
     [clientUtilsPath]: {
       changeLanguage: () => undefined,
       webhookSend: (...arguments_) => calls.webhooks.push(arguments_),
@@ -22,68 +31,93 @@ const setup = () => {
   });
   const client = {
     configs: { logger: { player: "webhook" } },
-    i18n: { language: "en-US", t: (key) => key },
+    i18n: { language: "en-US", t: (key, options) => ({ key, options }) },
     logger: {
+      debug: (...arguments_) => calls.debug.push(arguments_),
       error: (...arguments_) => calls.errors.push(arguments_),
-      warn: (...arguments_) => calls.warnings.push(arguments_),
-    },
-    player: {
-      on: (event, callback) => callbacks.set(event, callback),
-      voices: new Map(),
     },
   };
   handler(client);
-  return { callbacks, calls, client };
+  return { callbacks, calls };
 };
 
-test("INIT_QUEUE applies deterministic queue defaults", () => {
-  const { callbacks } = setup();
-  const queue = {};
-  callbacks.get(Events.INIT_QUEUE)(queue);
-  assert.equal(queue.autoplay, false);
-  assert.equal(queue.volume, 100);
-  assert.equal(queue.filter, "clear");
-  assert.ok(queue.createdTimestamp instanceof Date);
+const makeQueue = (send) => ({
+  guild: { id: "guild" },
+  metadata: { channel: { send } },
+});
+const track = { duration: "1:00", title: "Song", url: "https://song" };
+
+test("PlayerStart announces the track in the queue's text channel", async () => {
+  const { callbacks, calls } = setup();
+  const sent = [];
+
+  callbacks.get(GuildQueueEvent.PlayerStart)(
+    makeQueue(async (message) => sent.push(message)),
+    track,
+  );
+  await flush();
+
+  assert.deepEqual(sent, [
+    {
+      key: "handlers.player.playSong.playing_song",
+      options: { song_name: "Song", duration: "1:00" },
+    },
+  ]);
+  assert.equal(calls.webhooks.length, 1);
 });
 
-test("FINISH_SONG ignores missing songs and logs failed channel sends", async () => {
-  const { callbacks, calls } = setup();
-  callbacks.get(Events.FINISH_SONG)({}, null);
-  assert.equal(calls.warnings.length, 1);
+test("AudioTracksAdd names the playlist and counts its tracks", async () => {
+  const { callbacks } = setup();
+  const sent = [];
 
-  const sendError = new Error("missing access");
-  callbacks.get(Events.FINISH_SONG)(
-    { textChannel: { send: async () => Promise.reject(sendError) } },
-    { name: "Song", formattedDuration: "1:00" },
+  callbacks.get(GuildQueueEvent.AudioTracksAdd)(
+    makeQueue(async (message) => sent.push(message)),
+    [
+      { ...track, playlist: { title: "Mix" } },
+      { ...track, playlist: { title: "Mix" } },
+    ],
   );
-  await new Promise((resolve) => setImmediate(resolve));
+  await flush();
+
+  assert.deepEqual(sent[0].options, { playlist_name: "Mix", amount: 2 });
+});
+
+test("notifications skip queues without a channel and log failed sends", async () => {
+  const { callbacks, calls } = setup();
+  const sendError = new Error("missing access");
+
+  callbacks.get(GuildQueueEvent.PlayerFinish)(
+    { guild: { id: "guild" }, metadata: null },
+    track,
+  );
+  callbacks.get(GuildQueueEvent.PlayerFinish)(
+    makeQueue(async () => Promise.reject(sendError)),
+    track,
+  );
+  await flush();
+
+  assert.equal(calls.errors.length, 1);
   assert.equal(calls.errors[0][0].err, sendError);
 });
 
-test("ERROR handles unknown playlists without requiring queue or song data", async () => {
+test("player errors are reported with the failing track", async () => {
   const { callbacks, calls } = setup();
-  callbacks.get(Events.ERROR)(
-    new Error("Unknown Playlist"),
-    undefined,
-    undefined,
-  );
-  await new Promise((resolve) => setImmediate(resolve));
-  assert.equal(calls.catchError.length, 0);
-});
-
-test("ERROR leaves an existing voice connection and reports the failure", async () => {
-  const { callbacks, calls, client } = setup();
-  let leaveCalls = 0;
-  const voiceChannel = { id: "voice" };
-  client.player.voices.set(voiceChannel, {
-    leave: () => {
-      leaveCalls += 1;
-    },
-  });
   const error = new Error("ffmpeg failed");
 
-  callbacks.get(Events.ERROR)(error, { voiceChannel }, null);
-  await new Promise((resolve) => setImmediate(resolve));
-  assert.equal(leaveCalls, 1);
+  callbacks.get(GuildQueueEvent.PlayerError)(makeQueue(), error, track);
+  callbacks.get(GuildQueueEvent.Error)(makeQueue(), error);
+  await flush();
+
+  assert.equal(calls.catchError.length, 2);
   assert.equal(calls.catchError[0][3], error);
+  assert.equal(calls.webhooks.length, 2);
+});
+
+test("queue debug output goes to the logger, not the webhook", () => {
+  const { callbacks, calls } = setup();
+
+  callbacks.get(GuildQueueEvent.Debug)(makeQueue(), "buffering");
+
+  assert.deepEqual(calls.debug, [[{ guild: "guild" }, "buffering"]]);
+  assert.equal(calls.webhooks.length, 0);
 });

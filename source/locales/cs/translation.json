@@ -99,13 +99,6 @@
       "spam_messages_name": "blokovat spam zpráv",
       "spam_messages_success": "✅ Vaše pravidla AutoMod byla vytvořena, spam zpráv bude potlačen."
     },
-    "autoplay": {
-      "no_queue": "❎ Hmm...ale písnička ještě nezačala hrát?",
-      "not_a_dj": "❎ คุณไม่มีบทบาทของผู้ควบคุมเพลง ฉันจึงไม่สามารถทำให้ได้ตามคำขอคะ",
-      "not_queue_owner": "🚫 Změnit ji může pouze vlastník fronty.",
-      "off": "📻 Režim automatického přehrávání je vypnutý",
-      "on": "📻 Režim automatického přehrávání je zapnutý"
-    },
     "ban": {
       "banned_for_time": "{{userName}} zakázáno na **{{days}}** dní",
       "is_only_owner": "❎ คำสั่งนี้ใช้งานได้เฉพาะเจ้าของเซิร์ฟเวอร์นี้คะ",
@@ -661,15 +654,6 @@
       "not_owner": "🚫 Změnit ji může pouze vlastník fronty.",
       "removed": "❌ Odebráno **{{songName}}** z fronty.",
       "too_much": "❎ Žádná taková fronta neexistuje. Zkontrolujte prosím znovu."
-    },
-    "repeat": {
-      "no_queue": "❎ Momentálně zde není žádná skladba, kterou právě hraji.",
-      "not_a_dj": "❎ คุณไม่มีบทบาทของผู้ควบคุมเพลง ฉันจึงไม่สามารถทำให้ได้ตามคำขอคะ",
-      "not_owner": "🚫 Změnit ji může pouze vlastník fronty.",
-      "off": "opakovat",
-      "repeated": "🔁 Nyní {{repeatMode}}",
-      "repeat_queue": "opakovat frontu",
-      "repeat_song": "opakovat píseň"
     },
     "resume": {
       "no_queue": "❎ Nyní jsem ještě nepřehrál žádnou skladbu.",

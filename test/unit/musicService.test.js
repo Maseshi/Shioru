@@ -1,13 +1,17 @@
 const assert = require("node:assert/strict");
 const test = require("node:test");
-const { getDjDenial } = require("../../source/services/music");
+const { QueueRepeatMode } = require("discord-player");
+const {
+  getDjDenial,
+  insertTracks,
+  isAutoplay,
+} = require("../../source/services/music");
 
 const keys = { notOwner: "not_owner", notDj: "not_a_dj" };
 
-const makeQueue = (overrides = {}) => ({
-  autoplay: false,
-  songs: [{ user: { id: "owner" } }],
-  ...overrides,
+const makeQueue = ({ autoplay = false, ownerId = "owner" } = {}) => ({
+  currentTrack: { requestedBy: { id: ownerId } },
+  repeatMode: autoplay ? QueueRepeatMode.AUTOPLAY : QueueRepeatMode.OFF,
 });
 
 const makeInteraction = ({ djs, userId = "owner", roleIds = [] }) => ({
@@ -67,9 +71,47 @@ test("getDjDenial enforces DJ-only mode by user or role", () => {
   assert.equal(
     getDjDenial(
       makeInteraction({ djs: settings, userId: "dj-user" }),
-      makeQueue({ songs: [{ user: { id: "dj-user" } }] }),
+      makeQueue({ ownerId: "dj-user" }),
       keys,
     ),
     null,
   );
+});
+
+test("getDjDenial lets anyone control an idle queue with no owner", () => {
+  const interaction = makeInteraction({ djs: djs(), userId: "other" });
+
+  assert.equal(getDjDenial(interaction, { currentTrack: null }, keys), null);
+});
+
+test("isAutoplay reads the autoplay repeat mode", () => {
+  assert.equal(isAutoplay(makeQueue({ autoplay: true })), true);
+  assert.equal(isAutoplay(makeQueue()), false);
+});
+
+test("insertTracks places tracks by position and can skip", () => {
+  const makeTarget = () => {
+    const calls = [];
+    return {
+      calls,
+      node: { skip: () => calls.push(["skip"]) },
+      insertTrack: (track, index) => calls.push(["insert", track, index]),
+      tracks: { size: 5 },
+    };
+  };
+
+  const upNext = makeTarget();
+  insertTracks(upNext, ["a", "b"], { position: 1, skip: false });
+  assert.deepEqual(upNext.calls, [
+    ["insert", "a", 0],
+    ["insert", "b", 1],
+  ]);
+
+  const appended = makeTarget();
+  insertTracks(appended, ["a"], { position: 0, skip: false });
+  assert.deepEqual(appended.calls, [["insert", "a", 5]]);
+
+  const skipped = makeTarget();
+  insertTracks(skipped, ["a"], { position: 0, skip: true });
+  assert.deepEqual(skipped.calls, [["insert", "a", 0], ["skip"]]);
 });

@@ -99,13 +99,6 @@
       "spam_messages_name": "blokere beskedspam",
       "spam_messages_success": "✅ Dine AutoMod-regler er blevet oprettet, beskedspam vil blive undertrykt."
     },
-    "autoplay": {
-      "no_queue": "❎ Hmm...men sangen er ikke begyndt at spille endnu?",
-      "not_a_dj": "❎ คุณไม่มีบทบาทของผู้ควบคุมเพลง ฉันจึงไม่สามารถทำให้ได้ตามคำขอคะ",
-      "not_queue_owner": "🚫 Kun ejeren af køen kan ændre den.",
-      "off": "📻 Autoplay-tilstand er slået fra",
-      "on": "📻 Automatisk afspilningstilstand slået til"
-    },
     "ban": {
       "banned_for_time": "{{userName}} forbudt i **{{days}}** dage",
       "is_only_owner": "❎ คำสั่งนี้ใช้งานได้เฉพาะเจ้าของเซิร์ฟเวอร์นี้คะ",
@@ -661,15 +654,6 @@
       "not_owner": "🚫 Kun ejeren af køen kan ændre den.",
       "removed": "❌ Fjernet **{{songName}}** fra køen.",
       "too_much": "❎ Der er ingen sådan kø. Tjek venligst igen."
-    },
-    "repeat": {
-      "no_queue": "❎ Lige nu er der ingen sang, jeg spiller i øjeblikket.",
-      "not_a_dj": "❎ คุณไม่มีบทบาทของผู้ควบคุมเพลง ฉันจึงไม่สามารถทำให้ได้ตามคำขอคะ",
-      "not_owner": "🚫 Kun ejeren af køen kan ændre den.",
-      "off": "gentag",
-      "repeated": "🔁 {{repeatMode}}nu",
-      "repeat_queue": "gentag køen",
-      "repeat_song": "gentage sangen"
     },
     "resume": {
       "no_queue": "❎ Nu har jeg ikke spillet nogen sange endnu.",

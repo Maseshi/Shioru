@@ -4,6 +4,7 @@ const {
   InteractionContextType,
   ApplicationIntegrationType,
 } = require("discord.js");
+const { useQueue } = require("discord-player");
 const { getDjDenial } = require("../../services/music");
 
 module.exports = {
@@ -22,7 +23,7 @@ module.exports = {
         .setDescriptionLocalizations({ th: "เพิ่มเพลงที่เกี่ยวข้องลงในคิว." }),
     ),
   async execute(interaction) {
-    const queue = interaction.client.player.getQueue(interaction);
+    const queue = useQueue(interaction.guildId);
 
     if (!queue)
       return await interaction.reply(
@@ -36,14 +37,29 @@ module.exports = {
     if (djDenial)
       return await interaction.reply(interaction.client.i18n.t(djDenial));
 
-    const relatedSong = await interaction.client.player.addRelatedSong(
-      interaction.guild,
+    await interaction.deferReply();
+
+    const track = queue.currentTrack;
+    const related = track?.extractor
+      ? await track.extractor.getRelatedTracks(track, queue.history)
+      : null;
+    const queuedUrls = new Set(queue.tracks.map((queued) => queued.url));
+    const relatedTrack = related?.tracks.find(
+      (candidate) =>
+        candidate.url !== track.url && !queuedUrls.has(candidate.url),
     );
 
-    await interaction.reply(
+    if (!relatedTrack)
+      return await interaction.editReply(
+        interaction.client.i18n.t("handlers.player.noRelated.no_related"),
+      );
+
+    relatedTrack.requestedBy = interaction.user;
+    queue.addTrack(relatedTrack);
+    await interaction.editReply(
       interaction.client.i18n.t("commands.related.added_related_song", {
-        name: relatedSong.name,
-        duration: relatedSong.formattedDuration,
+        name: relatedTrack.title,
+        duration: relatedTrack.duration,
       }),
     );
   },

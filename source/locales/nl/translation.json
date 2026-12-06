@@ -99,13 +99,6 @@
       "spam_messages_name": "berichtenspam blokkeren",
       "spam_messages_success": "✅ Uw AutoMod-regels zijn gemaakt, berichtspam wordt onderdrukt."
     },
-    "autoplay": {
-      "no_queue": "❎ Hmm... maar het nummer is nog niet eens begonnen?",
-      "not_a_dj": "❎ คุณไม่มีบทบาทของผู้ควบคุมเพลง ฉันจึงไม่สามารถทำให้ได้ตามคำขอคะ",
-      "not_queue_owner": "🚫 Alleen de eigenaar van de wachtrij kan deze wijzigen.",
-      "off": "📻 Autoplay-modus uitgeschakeld",
-      "on": "📻 Automatische afspeelmodus ingeschakeld"
-    },
     "ban": {
       "banned_for_time": "{{userName}} verbannen voor **{{days}}** dagen",
       "is_only_owner": "❎ คำสั่งนี้ใช้งานได้เฉพาะเจ้าของเซิร์ฟเวอร์นี้คะ",
@@ -661,15 +654,6 @@
       "not_owner": "🚫 Alleen de eigenaar van de wachtrij kan deze wijzigen.",
       "removed": "❌ **{{songName}}** uit de wachtrij verwijderd.",
       "too_much": "❎ Er is geen wachtrij. Controleer alstublieft nog een keer."
-    },
-    "repeat": {
-      "no_queue": "❎ Op dit moment is er geen nummer dat ik momenteel speel.",
-      "not_a_dj": "❎ คุณไม่มีบทบาทของผู้ควบคุมเพลง ฉันจึงไม่สามารถทำให้ได้ตามคำขอคะ",
-      "not_owner": "🚫 Alleen de eigenaar van de wachtrij kan deze wijzigen.",
-      "off": "herhalen uit",
-      "repeated": "🔁 {{repeatMode}}nu",
-      "repeat_queue": "herhaal wachtrij",
-      "repeat_song": "herhaal het liedje"
     },
     "resume": {
       "no_queue": "❎ Nu heb ik nog geen nummers gespeeld.",

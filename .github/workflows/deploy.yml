@@ -71,6 +71,8 @@ jobs:
           OPENAI_ORGANIZATION: ${{ secrets.OPENAI_ORGANIZATION }}
           OPENAI_PROJECT: ${{ secrets.OPENAI_PROJECT }}
           OPEN_WEATHER_TOKEN: ${{ secrets.OPEN_WEATHER_TOKEN }}
+          YOUTUBE_COOKIE: ${{ secrets.YOUTUBE_COOKIE }}
+          YOUTUBE_COOKIE_PATH: ${{ secrets.YOUTUBE_COOKIE_PATH }}
 
       - name: Setup server
         uses: appleboy/ssh-action@v1

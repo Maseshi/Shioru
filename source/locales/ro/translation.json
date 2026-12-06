@@ -99,13 +99,6 @@
       "spam_messages_name": "blocați mesajele spam",
       "spam_messages_success": "✅ Regulile tale AutoMod au fost create, mesajele spam vor fi suprimate."
     },
-    "autoplay": {
-      "no_queue": "❎ Hmm...dar melodia nici nu a început încă?",
-      "not_a_dj": "❎ คุณไม่มีบทบาทของผู้ควบคุมเพลง ฉันจึงไม่สามารถทำให้ได้ตามคำขอคะ",
-      "not_queue_owner": "🚫 Numai proprietarul cozii o poate schimba.",
-      "off": "📻 Modul de redare automată este dezactivat",
-      "on": "📻 Modul de redare automată este activat"
-    },
     "ban": {
       "banned_for_time": "{{userName}} interzis pentru **{{days}}** zile",
       "is_only_owner": "❎ คำสั่งนี้ใช้งานได้เฉพาะเจ้าของเซิร์ฟเวอร์นี้คะ",
@@ -661,15 +654,6 @@
       "not_owner": "🚫 Numai proprietarul cozii o poate schimba.",
       "removed": "❌ Eliminat **{{songName}}** din coadă.",
       "too_much": "❎ Nu există o astfel de coadă. Vă rugăm să verificați din nou."
-    },
-    "repeat": {
-      "no_queue": "❎ În acest moment, nu există nicio melodie pe care o cânt în prezent.",
-      "not_a_dj": "❎ คุณไม่มีบทบาทของผู้ควบคุมเพลง ฉันจึงไม่สามารถทำให้ได้ตามคำขอคะ",
-      "not_owner": "🚫 Numai proprietarul cozii o poate schimba.",
-      "off": "repetați",
-      "repeated": "🔁 {{repeatMode}}acum",
-      "repeat_queue": "repeta coada",
-      "repeat_song": "repeta melodia"
     },
     "resume": {
       "no_queue": "❎ Acum nu am cântat încă nicio melodie.",

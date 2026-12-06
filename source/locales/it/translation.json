@@ -99,13 +99,6 @@
       "spam_messages_name": "bloccare lo spam dei messaggi",
       "spam_messages_success": "✅ Le tue regole AutoMod sono state create, lo spam dei messaggi verrà soppresso."
     },
-    "autoplay": {
-      "no_queue": "❎ Hmm...ma la canzone non è ancora iniziata?",
-      "not_a_dj": "❎ คุณไม่มีบทบาทของผู้ควบคุมเพลง ฉันจึงไม่สามารถทำให้ได้ตามคำขอคะ",
-      "not_queue_owner": "🚫 Solo il titolare della coda può modificarla.",
-      "off": "📻 Modalità di riproduzione automatica disattivata",
-      "on": "📻 Modalità di riproduzione automatica attivata"
-    },
     "ban": {
       "banned_for_time": "{{userName}} bannato per **{{days}}** giorni",
       "is_only_owner": "❎ คำสั่งนี้ใช้งานได้เฉพาะเจ้าของเซิร์ฟเวอร์นี้คะ",
@@ -661,15 +654,6 @@
       "not_owner": "🚫 Solo il titolare della coda può modificarla.",
       "removed": "❌ Rimossi **{{songName}}** dalla coda.",
       "too_much": "❎ Non esiste tale coda. Si prega di controllare di nuovo."
-    },
-    "repeat": {
-      "no_queue": "❎ In questo momento non c'è nessuna canzone che sto ascoltando.",
-      "not_a_dj": "❎ คุณไม่มีบทบาทของผู้ควบคุมเพลง ฉันจึงไม่สามารถทำให้ได้ตามคำขอคะ",
-      "not_owner": "🚫 Solo il titolare della coda può modificarla.",
-      "off": "ripetere fuori",
-      "repeated": "🔁 {{repeatMode}}ora",
-      "repeat_queue": "ripetere la coda",
-      "repeat_song": "ripetere la canzone"
     },
     "resume": {
       "no_queue": "❎ Ora non ho ancora suonato nessuna canzone.",
