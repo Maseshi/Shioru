@@ -495,7 +495,8 @@
     },
     "meme": {
       "can_not_fetch": "Meemin nouto epäonnistui. Yritä uudelleen.",
-      "meme_not_found": "Mitään tyyppiä {{memeType}}vastaavaa meemiä ei löytynyt."
+      "meme_not_found": "Mitään tyyppiä {{memeType}}vastaavaa meemiä ei löytynyt.",
+      "not_your_button": "❎ ปุ่มนี้ใช้ได้เฉพาะคนที่เรียกคำสั่งเท่านั้นค่ะ"
     },
     "message": {
       "can_not_edit": "❎ ฉันไม่สามารถแก้ไขข้อความดังกล่าวได้ อาจจะเพราะมีสิทธิ์ไม่พอ",
