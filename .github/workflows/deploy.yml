@@ -153,7 +153,8 @@ jobs:
             User=$(id -un)
             WorkingDirectory=$HOME/app
             Environment=NODE_ENV=production
-            ExecStart=$(command -v node) --env-file=.env source/shard.js
+            EnvironmentFile=$HOME/app/.env
+            ExecStart=$(command -v node) source/shard.js
             Restart=always
             RestartSec=5
             TimeoutStopSec=30
@@ -163,7 +164,7 @@ jobs:
             EOF
             sudo systemctl daemon-reload
             sudo systemctl enable shioru
-            sudo systemctl restart shioru
+            sudo systemctl restart shioru || { sudo journalctl -u shioru -n 100 --no-pager; exit 1; }
 
             for attempt in $(seq 1 30); do
               if node -e "fetch('http://127.0.0.1:3000/health').then(response => process.exit(response.ok ? 0 : 1)).catch(() => process.exit(1))"; then
