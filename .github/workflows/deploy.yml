@@ -95,18 +95,13 @@ jobs:
               sudo apt-get update && sudo apt-get install -y $PACKAGES
             fi
 
-            # Install Node.js via nvm
+            # Install Node.js via nvm (latest LTS)
             if [ ! -d "$NVM_DIR" ]; then
               curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.4/install.sh | bash
             fi
             [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
-            nvm install 22
-            nvm use 22
-
-            # Install pm2 and modules
-            npm install -g pm2
-            npx pm2 install pm2-server-monit
-            npx pm2 install pm2-logrotate
+            nvm install --lts
+            nvm use --lts
 
             # Clone repo if first deploy
             if [ ! -d ~/app/.git ]; then
@@ -139,14 +134,36 @@ jobs:
             set -e
             export NVM_DIR="$HOME/.nvm"
             [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
-            nvm use 22
+            nvm use --lts
 
             cd ~/app
             install -m 600 .env.production .env
             rm .env.production
             npm ci --omit=dev
-            npx pm2 startOrRestart ecosystem.config.js --env production --log-type raw
-            npx pm2 save
+
+            # Rewritten on every deploy so ExecStart follows the node version nvm installed
+            sudo tee /etc/systemd/system/shioru.service > /dev/null <<EOF
+            [Unit]
+            Description=Shioru Discord bot
+            After=network-online.target
+            Wants=network-online.target
+
+            [Service]
+            Type=simple
+            User=$(id -un)
+            WorkingDirectory=$HOME/app
+            Environment=NODE_ENV=production
+            ExecStart=$(command -v node) --env-file=.env source/shard.js
+            Restart=always
+            RestartSec=5
+            TimeoutStopSec=30
+
+            [Install]
+            WantedBy=multi-user.target
+            EOF
+            sudo systemctl daemon-reload
+            sudo systemctl enable shioru
+            sudo systemctl restart shioru
 
             for attempt in $(seq 1 30); do
               if node -e "fetch('http://127.0.0.1:3000/health').then(response => process.exit(response.ok ? 0 : 1)).catch(() => process.exit(1))"; then
@@ -156,6 +173,6 @@ jobs:
               sleep 2
             done
 
-            npx pm2 logs shioru --lines 100 --nostream
+            sudo journalctl -u shioru -n 100 --no-pager
             echo "Production health check failed."
             exit 1

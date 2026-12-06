@@ -29,9 +29,6 @@ docker-compose*
 eslint.config.js
 prettier.config.js
 
-# PM2
-ecosystem.config.js
-
 # Scripts
 start.bat
 start.sh
