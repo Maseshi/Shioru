@@ -495,7 +495,8 @@
     },
     "meme": {
       "can_not_fetch": "Nepavyko gauti memo. Prašau, pabandykite dar kartą.",
-      "meme_not_found": "Nerasta {{memeType}}tipo memo."
+      "meme_not_found": "Nerasta {{memeType}}tipo memo.",
+      "not_your_button": "❎ ปุ่มนี้ใช้ได้เฉพาะคนที่เรียกคำสั่งเท่านั้นค่ะ"
     },
     "message": {
       "can_not_edit": "❎ ฉันไม่สามารถแก้ไขข้อความดังกล่าวได้ อาจจะเพราะมีสิทธิ์ไม่พอ",
