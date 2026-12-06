@@ -495,7 +495,8 @@
     },
     "meme": {
       "can_not_fetch": "Nie udało się pobrać mema. Proszę spróbuj ponownie.",
-      "meme_not_found": "Nie znaleziono mema typu pasującego {{memeType}}."
+      "meme_not_found": "Nie znaleziono mema typu pasującego {{memeType}}.",
+      "not_your_button": "❎ ปุ่มนี้ใช้ได้เฉพาะคนที่เรียกคำสั่งเท่านั้นค่ะ"
     },
     "message": {
       "can_not_edit": "❎ ฉันไม่สามารถแก้ไขข้อความดังกล่าวได้ อาจจะเพราะมีสิทธิ์ไม่พอ",
