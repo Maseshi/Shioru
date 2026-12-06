@@ -495,7 +495,8 @@
     },
     "meme": {
       "can_not_fetch": "Das Meme konnte nicht abgerufen werden. Bitte versuche es erneut.",
-      "meme_not_found": "Es wurde kein Meme vom Typ gefunden, der mit {{memeType}}übereinstimmt."
+      "meme_not_found": "Es wurde kein Meme vom Typ gefunden, der mit {{memeType}}übereinstimmt.",
+      "not_your_button": "❎ ปุ่มนี้ใช้ได้เฉพาะคนที่เรียกคำสั่งเท่านั้นค่ะ"
     },
     "message": {
       "can_not_edit": "❎ ฉันไม่สามารถแก้ไขข้อความดังกล่าวได้ อาจจะเพราะมีสิทธิ์ไม่พอ",
