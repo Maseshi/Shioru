@@ -8,6 +8,7 @@ const {
   Colors,
   resolveColor,
   ComponentType,
+  MessageFlags,
   InteractionContextType,
   ApplicationIntegrationType,
 } = require("discord.js");
@@ -100,14 +101,20 @@ module.exports = {
 
     const collector = message.createMessageComponentCollector({
       componentType: ComponentType.Button,
-      filter: (inter) =>
-        inter.user.id === interaction.user.id &&
-        inter.customId === "regenMemeButton",
+      filter: (inter) => inter.customId === "regenMemeButton",
       time: 60_000,
-      max: 3,
     });
+    let regenerations = 0;
 
     collector.on("collect", async (response) => {
+      // Acknowledge other users' clicks so Discord doesn't show them a failure.
+      if (response.user.id !== interaction.user.id)
+        return await response.reply({
+          content: interaction.client.i18n.t("commands.meme.not_your_button"),
+          flags: MessageFlags.Ephemeral,
+        });
+
+      if (++regenerations >= 3) collector.stop();
       await response.deferUpdate();
 
       const randomMemeEmbed = await randomEmbed(inputCategory);

@@ -38,7 +38,7 @@ module.exports = {
           ),
           ephemeral: true,
         });
-      if (!message.deleteable)
+      if (!message.deletable)
         return await interaction.reply({
           content: interaction.client.i18n.t("commands.delete.can_not_delete"),
           ephemeral: true,
@@ -46,7 +46,7 @@ module.exports = {
 
       await message.delete();
     } catch (error) {
-      catchError(
+      return await catchError(
         interaction.client,
         interaction,
         module.exports.data.name,

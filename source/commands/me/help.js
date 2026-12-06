@@ -16,6 +16,15 @@ const {
 } = require("discord.js");
 const { newLines } = require("../../utils/miscUtils");
 
+/**
+ * Whether a command can run in the context the interaction came from.
+ * Commands without declared contexts are treated as available everywhere.
+ */
+const isAvailableIn = (command, context) => {
+  const contexts = command?.data.contexts;
+  return context == null || !contexts?.length || contexts.includes(context);
+};
+
 module.exports = {
   ephemeral: true,
   permissions: [PermissionFlagsBits.SendMessages],
@@ -61,8 +70,12 @@ module.exports = {
     let choices = [];
 
     if (focusedOption.name === "command") {
+      const availableCommands = interaction.client.commands.filter((command) =>
+        isAvailableIn(command, interaction.context),
+      );
+
       if (inputCommand) {
-        choices = interaction.client.commands
+        choices = availableCommands
           .map((value) =>
             value.data.name.includes(inputCommand.toLowerCase())
               ? value.data.name
@@ -71,7 +84,7 @@ module.exports = {
           .filter(Boolean)
           .slice(0, 25);
       } else {
-        choices = interaction.client.commands
+        choices = availableCommands
           .sort(() => Math.random() - 0.5)
           .map((value) => value.data.name)
           .slice(0, 25);
@@ -104,8 +117,8 @@ module.exports = {
     );
   },
   async execute(interaction) {
-    const inputCommand = interaction.options.getString("command") ?? "";
-    const inputContext = interaction.options.getString("context") ?? "";
+    let inputCommand = interaction.options.getString("command") ?? "";
+    let inputContext = interaction.options.getString("context") ?? "";
 
     if (inputCommand && inputContext)
       return await interaction.reply(
@@ -114,7 +127,19 @@ module.exports = {
         }),
       );
 
-    const clientCommands = interaction.client.temp.commands;
+    // Only list commands that can run where /help was used.
+    const clientCommands = interaction.client.temp.commands
+      .mapValues((category) =>
+        Object.fromEntries(
+          Object.entries(category).filter(([name]) =>
+            isAvailableIn(
+              interaction.client.commands.get(name),
+              interaction.context,
+            ),
+          ),
+        ),
+      )
+      .filter((category) => Object.keys(category).length > 0);
     const commandCategory = {
       developer: {
         emoji: "💻",
@@ -166,11 +191,22 @@ module.exports = {
       },
     };
     const clientContexts = interaction.client.temp.contexts;
+
+    // Unknown or unavailable inputs fall back to the home page.
+    if (!clientCommands.some((category) => category[inputCommand]))
+      inputCommand = "";
+    if (!clientContexts.some((context) => context.name === inputContext))
+      inputContext = "";
+
     // Production registers commands globally; development registers them in the
     // test guild. DMs and user-installed contexts have no guild to fetch from.
+    // Command IDs are only used for mentions, so a failed fetch falls back to 0.
     const [globalCommands, guildCommands] = await Promise.all([
-      interaction.client.application.commands.fetch(),
-      interaction.guild?.commands.fetch() ?? new Collection(),
+      interaction.client.application.commands
+        .fetch()
+        .catch(() => new Collection()),
+      interaction.guild?.commands.fetch().catch(() => new Collection()) ??
+        new Collection(),
     ]);
     const applicationCommands = guildCommands.concat(globalCommands);
 

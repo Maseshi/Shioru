@@ -45,10 +45,10 @@ module.exports = {
 
     await interaction.reply({
       content: inputChannel
-        ? interaction.client.i18n.t("commands.attachment.sended_to_channel")
-        : interaction.client.i18n.t("commands.attachment.sended", {
+        ? interaction.client.i18n.t("commands.attachment.sended_to_channel", {
             id: inputChannel.id,
-          }),
+          })
+        : interaction.client.i18n.t("commands.attachment.sended"),
       ephemeral: true,
     });
   },
