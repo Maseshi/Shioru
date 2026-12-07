@@ -12,17 +12,18 @@
       "confirm": "ใช่ ลบข้อมูลของฉัน",
       "cancel": "ยกเลิก",
       "title": "ลบข้อมูลของคุณ",
-      "description": "การดำเนินการนี้จะลบข้อมูลทั้งหมดของคุณอย่างถาวร รวมถึง:\n- ข้อมูลระดับและค่าประสบการณ์\n- ข้อมูลเลเวลแยกตามกิลด์\n\nการดำเนินการนี้ **ไม่สามารถยกเลิกได้** คุณแน่ใจหรือไม่?",
+      "description": "This deletes your saved profile, settings, global level and entries on server leaderboards. Reports, sessions and other separately stored data are not included; contact us for further deletion requests. The bot may recreate data when you use it again.\n\nThis action cannot be undone. Continue?",
       "success_title": "ลบข้อมูลแล้ว",
-      "success": "ข้อมูลส่วนตัวทั้งหมดของคุณถูกลบเรียบร้อยแล้ว",
+      "success": "Your saved profile and leaderboard entries were deleted. Other separately stored records are not included.",
       "cancelled": "ยกเลิกการลบข้อมูลแล้ว",
       "timeout": "หมดเวลายืนยัน ไม่มีข้อมูลใดถูกลบ",
+      "error": "Deletion did not finish or confirmation timed out. Please try again or contact support.",
       "guild_only": "คำสั่งนี้ใช้ได้เฉพาะในเซิร์ฟเวอร์เท่านั้น",
       "no_permission": "คุณต้องมีสิทธิ์ **จัดการเซิร์ฟเวอร์** เพื่อใช้คำสั่งนี้",
       "guild_confirm": "ใช่ ลบข้อมูลกิลด์และออก",
       "guild_title": "ลบข้อมูลกิลด์",
-      "guild_description": "การดำเนินการนี้จะลบข้อมูลทั้งหมดของเซิร์ฟเวอร์นี้อย่างถาวร และบอทจะออกจากเซิร์ฟเวอร์\n\nรวมถึง:\n- การตั้งค่าภาษา\n- การตั้งค่าโหมด DJ\n- การตั้งค่าการแจ้งเตือน\n- การตั้งค่าป้องกันบอท\n- บทสนทนาแชท\n- การตั้งค่าแคปต์ชา\n\nการดำเนินการนี้ **ไม่สามารถยกเลิกได้** คุณแน่ใจหรือไม่?",
-      "guild_success": "ข้อมูลกิลด์ทั้งหมดถูกลบแล้ว บอทจะออกจากเซิร์ฟเวอร์"
+      "guild_description": "Delete the saved server settings, leaderboard and legacy server leveling entries, then leave the server? Other separately stored records are not included. This cannot be undone.",
+      "guild_success": "Saved server and leaderboard data deleted. The bot will now leave the server."
     },
     "about": {
       "commands": "คำสั่ง",
@@ -152,9 +153,6 @@
       "is_not_valid_type": "❎ จะสามารถเผยแพร่ข้อความได้ก็ต่อเมื่อข้อความอยู่ใน**ช่องประกาศ**เท่านั้นค่ะ",
       "message_not_found": "❎ ไม่พบข้อความที่ต้องการเผยแพร่ เป็นไปได้ว่าอาจจะถูกลบไปแล้วหรือไม่มีข้อความนั้นอยู่จริง ๆ",
       "published": "📢 ข้อความดังกล่าวได้รับการเผยแพร่ไปยังทุกกิลด์ที่ติดตามแล้วค่ะ"
-    },
-    "dead": {
-      "suicide": "{{username}} untuk bunuh diri 💔 beristirahat dengan tenang"
     },
     "delete": {
       "can_not_delete": "❎ ฉันไม่สามารถลบข้อความดังกล่าวได้ อาจจะเพราะมีสิทธิ์ไม่พอ",

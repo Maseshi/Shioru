@@ -135,6 +135,17 @@ module.exports = {
 
       const isPrimaryShard = !client.shard || client.shard.ids.includes(0);
       if (isPrimaryShard) {
+        const publishFeatures = () => {
+          if (!client.isReady()) return;
+          updateInformation("features", {
+            aiEnabled: client.configs.openai?.enabled !== false,
+            updatedAt: Date.now(),
+          }).catch((error) =>
+            client.logger.error(error, "Failed to update feature status."),
+          );
+        };
+        publishFeatures();
+        registerInterval(publishFeatures, 60000);
         const submitStatistics = () => {
           if (!client.isReady()) return;
           fetchStatistics("POST", "size", client).catch((error) =>

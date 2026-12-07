@@ -10,6 +10,7 @@ const {
   increment,
   ref,
   set: firebaseSet,
+  update: firebaseUpdate,
 } = require("firebase/database");
 const {
   getMetricsReport,
@@ -106,6 +107,11 @@ test("Realtime Database rules and metrics work through the emulator", async (t) 
   await assert.rejects(firebaseGet(ref(publicDatabase, "issues")));
   await assert.rejects(firebaseGet(ref(publicDatabase, "guilds")));
   await assert.rejects(firebaseGet(ref(publicDatabase, "users")));
+  await assert.rejects(firebaseGet(ref(publicDatabase, "sessions")));
+  await assert.rejects(firebaseSet(ref(publicDatabase, "sessions/test"), { userId: "123" }));
+  await assert.rejects(firebaseGet(ref(publicDatabase, "admin/access")));
+  await assert.rejects(firebaseSet(ref(publicDatabase, "admin/access/123"), "admin"));
+  await assert.rejects(firebaseGet(ref(botDatabase, "admin/auditLogs")));
 
   await firebaseSet(ref(botDatabase, "information/version"), "test");
   await firebaseSet(ref(botDatabase, "statistics/size/worked"), 1);
@@ -234,6 +240,9 @@ test("Realtime Database rules and metrics work through the emulator", async (t) 
   });
   assert.equal((await firebaseGet(allowedGuildRef)).val().name, "Allowed guild");
   await firebaseSet(child(child(allowedGuildRef, "djs"), "enable"), false);
+  await firebaseSet(child(child(allowedGuildRef, "chat"), "aiEnabled"), false);
+  assert.equal((await firebaseGet(child(child(allowedGuildRef, "chat"), "aiEnabled"))).val(), false);
+  await assert.rejects(firebaseSet(child(child(allowedGuildRef, "chat"), "aiEnabled"), "false"));
   await assert.rejects(
     firebaseSet(ref(allowedDatabase, "guilds/invalid-guild"), {
       name: "Missing metadata",
@@ -249,6 +258,13 @@ test("Realtime Database rules and metrics work through the emulator", async (t) 
   );
 
   await assert.rejects(firebaseGet(ref(deniedDatabase, "users")));
+  await assert.rejects(firebaseGet(ref(publicDatabase, "leaderboards")));
+  assert.equal((await firebaseGet(ref(botDatabase, "leaderboards"))).exists(), true);
+  await firebaseSet(ref(botDatabase, "users/delete-test"), { leveling: { exp: 0, level: 0 }, guildLeveling: { "rules-guild": { exp: 2, level: 1 } } });
+  await firebaseSet(ref(botDatabase, "leaderboards/rules-guild/delete-test"), { exp: 2, level: 1 });
+  await firebaseUpdate(ref(botDatabase), { "users/delete-test": null, "leaderboards/rules-guild/delete-test": null });
+  assert.equal((await firebaseGet(ref(botDatabase, "users/delete-test"))).exists(), false);
+  assert.equal((await firebaseGet(ref(botDatabase, "leaderboards/rules-guild/delete-test"))).exists(), false);
   await assert.rejects(
     firebaseSet(ref(deniedDatabase, "guilds/rules-guild"), {
       name: "Denied guild",

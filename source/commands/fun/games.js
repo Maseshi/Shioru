@@ -449,14 +449,7 @@ module.exports = {
         break;
       }
       case "fast-type": {
-        const response = await fetch("http://metaphorpsum.com/paragraphs/1/1");
-
-        if (response.status !== 200)
-          return interaction.reply(
-            interaction.client.i18n.t("commands.games.words_api_not_response"),
-          );
-
-        const data = await response.json();
+        const fastTypeSentences = interaction.client.configs.sentance;
         const game = new FastType({
           message: interaction,
           isSlashGame: true,
@@ -469,7 +462,10 @@ module.exports = {
             ),
           },
           timeoutTime: 60000,
-          sentence: data,
+          sentence:
+            fastTypeSentences[
+              Math.floor(Math.random() * fastTypeSentences.length)
+            ],
           winMessage: interaction.client.i18n.t(
             "commands.games.player_win_fast_type",
             { time: "{time}", wpm: "{wpm}" },

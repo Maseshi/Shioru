@@ -174,6 +174,11 @@ const normalizeText = (text) => {
     .replaceAll(/r u/g, "are you");
 };
 
+/** AI must be enabled globally and, for servers, in the cached server settings. */
+const canUseAI = (globalEnabled, isGuild, guildData) =>
+  globalEnabled !== false &&
+  (!isGuild || (guildData != null && guildData.chat?.aiEnabled !== false));
+
 /**
  * Fetch recent messages from a channel and format them as conversation history
  * for the AI chat completion API.
@@ -270,6 +275,7 @@ const sendReply = async (message, text) => {
 };
 
 module.exports = {
+  canUseAI,
   similarity,
   findMatch,
   executeScript,

@@ -83,9 +83,6 @@
       "when": "什么时候"
     },
     "credits": {},
-    "dead": {
-      "suicide": "{{username}} 自杀💔安息吧"
-    },
     "decode": {
       "after": "解码后",
       "before": "解码前",

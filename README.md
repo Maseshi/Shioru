@@ -59,7 +59,7 @@ And many other interesting features...
 
 ## 🧩 Prerequisites
 
-- [Node.js](https://nodejs.org/) v22.12.0 or higher
+- [Node.js](https://nodejs.org/) v24.12.0 or higher
 - [Firebase Tools](https://firebase.google.com/docs/cli) (requires [Java](https://www.oracle.com/java/technologies/downloads/) v11.0.0 or higher)
 - [Build Tools](https://visualstudio.microsoft.com/downloads/#build-tools-for-visual-studio-2022) (requires [Python](https://www.python.org/downloads/) v3.12.0 or higher)
 - [FFmpeg](https://ffmpeg.org/download.html)
@@ -76,6 +76,9 @@ And many other interesting features...
   npm install
   ```
 - Change the file name `.env.example` to `.env` and enter all required values.
+- Set `AI_ENABLED=false` to disable AI fallback globally, including DMs; restart the bot to apply the change. Configured conversations still work, and unmatched messages receive a general no-match response. Server chat settings cannot override the global setting. If the flag is omitted, AI remains enabled for compatibility.
+- The primary shard publishes AI availability to `information/features` every minute. The dashboard hides AI controls when the status is missing or stale.
+- `/games fast-type` uses local sentences from `source/configs/sentance.json`; it does not require an external text API.
 
 > [!NOTE]
 > You can edit some data in **config** at [./source/configs/data.js](./source/configs/data.js).
@@ -98,8 +101,15 @@ And many other interesting features...
 - Firebase will provide you with information about its configuration. Apply these values to the file. `.env`
 - Go to **Build > [Realtime Database](https://console.firebase.google.com/u/0/project/_/database/data)** to create a database for storing data.
 - Enable the **Email/Password** provider in Firebase Authentication and create a dedicated account for the bot.
-- Add that account's UID at `/access/<uid>` with the boolean value `true` in Realtime Database, then set `AUTH_EMAIL` and `AUTH_PASSWORD` in `.env`. Add dashboard user UIDs to `/access` as well.
+- Add the bot account's UID at `/access/<uid>` with the boolean value `true` in Realtime Database, then set `AUTH_EMAIL` and `AUTH_PASSWORD` in `.env`. Dashboard users authenticate through the separate API; bot admin access uses Discord user IDs configured in that API, not Firebase Auth UIDs in `/access`.
+- Deploy the Realtime Database rules from `firebase/database.rules.json` to the shared project. The API owns `sessions`, `admin/access`, and `admin/auditLogs`; these nodes are not client-accessible.
 - Firebase traffic metrics are logged locally every five minutes by default. Set `METRICS_LABEL` (for example, `before-cache` or `after-cache`) and compare equal-duration windows with similar workloads. Payload byte counts are estimates and do not include protocol overhead.
+
+`/forget me` removes the saved user record and its server leaderboard entries. `/forget guild` removes the server record, leaderboard and legacy server leveling entries, then asks the bot to leave. Reports, sessions, admin logs, data saved by other users, and backups are separate. These operations currently scan collections and can race with concurrent writes; they do not guarantee deletion of entries written during the operation.
+
+## Tests
+
+Run `npm test` for unit tests or `npm run test:integration` for Realtime Database rules tests using the Firebase emulator. `npm run test:all` runs both.
 
 ## 🔥 Get started
 

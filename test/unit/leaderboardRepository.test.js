@@ -33,3 +33,13 @@ test("setLeaderboardLevelingValue creates a complete record", async () => {
   assert.deepEqual(leveling, { exp: 0, level: 3 });
   assert.deepEqual(values.get("leaderboards/guild-1/user-1"), leveling);
 });
+
+test("a cached leaderboard entry deleted by an administrator is recreated completely", async () => {
+  const { repository, values } = loadRepository(target);
+  const cache = { leaderboardUsers: new Set(["guild-1:user-1"]) };
+  await repository.updateLeaderboardExperience(cache, "user-1", "guild-1", 5);
+  assert.deepEqual(values.get("leaderboards/guild-1/user-1"), {
+    exp: 5,
+    level: 0,
+  });
+});

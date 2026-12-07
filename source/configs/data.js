@@ -10,6 +10,7 @@ const emulators = require("./emulators.json");
 const filters = require("./filters.json");
 const logger = require("./logger.json");
 const notification = require("./notification");
+const sentance = require("./sentance.json");
 const translation = require("./translation");
 
 module.exports = {
@@ -21,6 +22,9 @@ module.exports = {
 
   // The default for processing responses in chat.
   constants: constants,
+
+  // Sentences used by the Fast Type game.
+  sentance: sentance,
 
   // Music director.
   djs: {
@@ -55,6 +59,9 @@ module.exports = {
 
   // Setup OpenAI
   openai: {
+    enabled: !["false", "0", "off", "no"].includes(
+      (process.env.AI_ENABLED ?? "true").trim().toLowerCase(),
+    ),
     apiKey: process.env.OPENAI_API_KEY ?? "",
     baseURL: process.env.OPENAI_BASE_URL ?? "https://api.openai.com",
     organization: process.env.OPENAI_ORGANIZATION ?? "",
