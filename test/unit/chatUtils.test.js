@@ -32,6 +32,21 @@ test("similarity and matching handle exact, keyword, typo, and no-match input", 
   assert.equal(findMatch(conversations, "unrelated"), null);
 });
 
+test("matching keeps word boundaries and treats punctuation as literal text", () => {
+  const conversations = [
+    { prompts: ["hello"], replies: ["greeting"] },
+    { prompts: ["c++"], replies: ["language"] },
+    { prompts: ["good morning"], replies: ["morning"] },
+  ];
+  assert.equal(findMatch(conversations, "please c++ now").reply, "language");
+  assert.equal(findMatch(conversations, "good mornin").reply, "morning");
+  assert.equal(findMatch(conversations, "xhellox"), null);
+  assert.equal(
+    findMatch(conversations, "a much longer unrelated sentence"),
+    null,
+  );
+});
+
 test("normalizeText expands abbreviations and removes filler", () => {
   assert.equal(normalizeText("pls tell me a story"), "tell me story");
   assert.equal(normalizeText("WHATS your name please"), "what is your name");

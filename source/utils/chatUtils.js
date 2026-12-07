@@ -112,9 +112,13 @@ const findMatch = (conversations, text, threshold = 0.75) => {
 
       // 2. Keyword match — check if prompt exists as whole words in text
       // Uses lookbehind/lookahead with \S to support non-Latin scripts (e.g. Thai)
-      const escaped = prompt.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-      const regex = new RegExp(`(?<![\\S])${escaped}(?![\\S])`, "u");
-      if (regex.test(text)) {
+      const escaped = text.includes(prompt)
+        ? prompt.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+        : null;
+      if (
+        escaped &&
+        new RegExp(`(?<![\\S])${escaped}(?![\\S])`, "u").test(text)
+      ) {
         const score = prompt.length / text.length;
         if (score > bestScore) {
           bestScore = score;
@@ -128,6 +132,12 @@ const findMatch = (conversations, text, threshold = 0.75) => {
 
       if (promptWords.length === 1) {
         for (const word of textWords) {
+          if (
+            Math.min(word.length, prompt.length) /
+              Math.max(word.length, prompt.length) <
+            threshold
+          )
+            continue;
           const score = similarity(word, prompt);
           if (score >= threshold && score > bestScore) {
             bestScore = score;
@@ -135,6 +145,12 @@ const findMatch = (conversations, text, threshold = 0.75) => {
           }
         }
       } else {
+        if (
+          Math.min(text.length, prompt.length) /
+            Math.max(text.length, prompt.length) <
+          threshold
+        )
+          continue;
         const score = similarity(text, prompt);
         if (score >= threshold && score > bestScore) {
           bestScore = score;
