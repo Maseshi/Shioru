@@ -129,9 +129,6 @@
       "message_not_found": "❎ ไม่พบข้อความที่ต้องการเผยแพร่ เป็นไปได้ว่าอาจจะถูกลบไปแล้วหรือไม่มีข้อความนั้นอยู่จริง ๆ",
       "published": "📢 ข้อความดังกล่าวได้รับการเผยแพร่ไปยังทุกกิลด์ที่ติดตามแล้วค่ะ"
     },
-    "dead": {
-      "suicide": "{{username}} decided to kill himself 💔 rest in peace"
-    },
     "delete": {
       "can_not_delete": "❎ ฉันไม่สามารถลบข้อความดังกล่าวได้ อาจจะเพราะมีสิทธิ์ไม่พอ",
       "deleted": "🧹 ข้อความดังกล่าวถูกลบออกแล้วเรียบร้อยค่ะ",
@@ -251,17 +248,18 @@
       "confirm": "Yes, delete my data",
       "cancel": "Cancel",
       "title": "Delete Your Data",
-      "description": "This will permanently delete all your data including:\n- Level and experience data\n- Guild-specific leveling data\n\nThis action **cannot be undone**. Are you sure?",
+      "description": "ลบโปรไฟล์ การตั้งค่า เลเวลรวม และอันดับของคุณในทุกเซิร์ฟเวอร์ รายงาน เซสชัน และข้อมูลที่เก็บแยกอื่นๆ ไม่รวมอยู่ด้วย โปรดติดต่อผู้ดูแลหากต้องการลบเพิ่มเติม ข้อมูลอาจถูกสร้างใหม่เมื่อใช้งานอีก\n\nการดำเนินการนี้ไม่สามารถยกเลิกได้ ต้องการดำเนินการต่อหรือไม่?",
       "success_title": "Data Deleted",
-      "success": "All your personal data has been successfully deleted.",
+      "success": "ลบโปรไฟล์และข้อมูลอันดับแล้ว ข้อมูลที่เก็บแยกอื่นๆ ไม่รวมอยู่ด้วย",
       "cancelled": "Data deletion cancelled.",
       "timeout": "Confirmation timed out. No data was deleted.",
+      "error": "การลบไม่เสร็จสิ้นหรือหมดเวลายืนยัน โปรดลองอีกครั้งหรือติดต่อผู้ดูแล",
       "guild_only": "This command can only be used in a server.",
       "no_permission": "You need the **Manage Server** permission to use this command.",
       "guild_confirm": "Yes, delete guild data and leave",
       "guild_title": "Delete Guild Data",
-      "guild_description": "This will permanently delete all data for this server and the bot will leave.\n\nThis includes:\n- Language settings\n- DJ mode settings\n- Notification settings\n- Anti-bot settings\n- Chat conversations\n- Captcha settings\n\nThis action **cannot be undone**. Are you sure?",
-      "guild_success": "All guild data has been deleted. The bot will now leave the server."
+      "guild_description": "ลบข้อมูลและการตั้งค่ากิลด์ กระดานอันดับ และข้อมูลเลเวลกิลด์รูปแบบเก่า แล้วนำบอทออกจากเซิร์ฟเวอร์หรือไม่? ข้อมูลที่เก็บแยกอื่นๆ ไม่รวมอยู่ด้วย การดำเนินการนี้ไม่สามารถยกเลิกได้",
+      "guild_success": "ลบข้อมูลกิลด์และกระดานอันดับแล้ว บอทจะออกจากเซิร์ฟเวอร์"
     },
     "games": {
       "accept": "ยอมรับ",
@@ -929,7 +927,8 @@
     "messageCreate": {
       "afk_user_come_back": "🔙 You've come back. Automatically cancel AFK status",
       "no_reason_for_afk": "none",
-      "that_user_is_afk": "{{username}} isn't on screen right now (AFK), don't talk about them right now.\n**Leave Messages**: {{reason}}"
+      "that_user_is_afk": "{{username}} isn't on screen right now (AFK), don't talk about them right now.\n**Leave Messages**: {{reason}}",
+      "no_match": "ไม่พบบทสนทนาที่ตรงกัน"
     },
     "ready": {
       "prevented_anti_bot": "ถูกขัดขวางไม่ให้เข้าร่วมกิลด์โดยระบบต่อต้านบอท"
