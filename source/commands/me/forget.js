@@ -10,7 +10,10 @@ const {
   ButtonStyle,
   ComponentType,
 } = require("discord.js");
-const { deleteUserData, deleteGuildData } = require("../../repositories/privacy");
+const {
+  deleteUserData,
+  deleteGuildData,
+} = require("../../repositories/privacy");
 
 module.exports = {
   cooldown: 60,
@@ -101,7 +104,10 @@ module.exports = {
               )
               .setTimestamp();
 
-            await interaction.editReply({ embeds: [successEmbed], components: [] });
+            await interaction.editReply({
+              embeds: [successEmbed],
+              components: [],
+            });
           } else {
             await btn.update({
               content: interaction.client.i18n.t("commands.forget.cancelled"),

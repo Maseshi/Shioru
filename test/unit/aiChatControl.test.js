@@ -89,9 +89,7 @@ test("disabled AI never fetches channel history", async () => {
     const fixture = messageFor(setup);
     await messageCreate.execute(fixture.message);
     assert.equal(fixture.historyFetches, 0);
-    assert.deepEqual(fixture.replies, [
-      "I couldn't find a matching response.",
-    ]);
+    assert.deepEqual(fixture.replies, ["I couldn't find a matching response."]);
   }
 });
 

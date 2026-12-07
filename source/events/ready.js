@@ -140,7 +140,9 @@ module.exports = {
           updateInformation("features", {
             aiEnabled: client.configs.openai?.enabled !== false,
             updatedAt: Date.now(),
-          }).catch((error) => client.logger.error(error, "Failed to update feature status."));
+          }).catch((error) =>
+            client.logger.error(error, "Failed to update feature status."),
+          );
         };
         publishFeatures();
         registerInterval(publishFeatures, 60000);
