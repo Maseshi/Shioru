@@ -928,7 +928,7 @@
       "afk_user_come_back": "🔙 Bạn đã trở lại Tự động bỏ đặt trạng thái AFK",
       "no_reason_for_afk": "không có",
       "that_user_is_afk": "{{username}} Giờ không lên hình (AFK), đừng nhắc đến anh nữa\n**Để lại lời nhắn**: {{reason}}",
-      "no_match": "ไม่พบบทสนทนาที่ตรงกัน"
+      "no_match": "เอ๊ะ... หนูยังไม่เข้าใจ ลองพูดอีกครั้งได้ไหม?"
     },
     "ready": {
       "prevented_anti_bot": "ถูกขัดขวางไม่ให้เข้าร่วมกิลด์โดยระบบต่อต้านบอท"
