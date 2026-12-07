@@ -77,6 +77,7 @@ And many other interesting features...
   ```
 - Change the file name `.env.example` to `.env` and enter all required values.
 - Set `AI_ENABLED=false` to disable AI fallback globally, including DMs; restart the bot to apply the change. Configured conversations still work, and unmatched messages receive a general no-match response. Server chat settings cannot override the global setting. If the flag is omitted, AI remains enabled for compatibility.
+- The production GitHub Actions workflow reads the repository variable `AI_ENABLED` and defaults to `false` when it is unset. Set the variable to `true` only when AI should be enabled for that deployment.
 - The primary shard publishes AI availability to `information/features` every minute. The dashboard hides AI controls when the status is missing or stale.
 - `/games fast-type` uses local sentences from `source/configs/sentance.json`; it does not require an external text API.
 
