@@ -928,7 +928,7 @@
       "afk_user_come_back": "🔙 Wróciłeś Automatycznie anuluj status AFK",
       "no_reason_for_afk": "nie mieć",
       "that_user_is_afk": "{{username}} Teraz nie na ekranie (AFK), nie wspominaj o nim teraz\n**Zostaw wiadomość**: {{reason}}",
-      "no_match": "ไม่พบบทสนทนาที่ตรงกัน"
+      "no_match": "เอ๊ะ... หนูยังไม่เข้าใจ ลองพูดอีกครั้งได้ไหม?"
     },
     "ready": {
       "prevented_anti_bot": "ถูกขัดขวางไม่ให้เข้าร่วมกิลด์โดยระบบต่อต้านบอท"
