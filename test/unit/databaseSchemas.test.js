@@ -111,7 +111,7 @@ test("chat schemas accept empty and sparse arrays returned by Firebase", () => {
 });
 
 test("bot root schema excludes API-owned database nodes", () => {
-  for (const node of ["webSessions", "adminAccess", "adminAuditLogs"]) {
+  for (const node of ["sessions", "admin"]) {
     assert.equal(DatabaseRootSchema.safeParse({ [node]: {} }).success, false);
   }
 });

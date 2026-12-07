@@ -1,6 +1,10 @@
 {
   "rules": {
-    "webSessions": {
+    "admin": {
+      ".read": false,
+      ".write": false
+    },
+    "sessions": {
       ".read": false,
       ".write": false,
       ".indexOn": ["expiresAt"]

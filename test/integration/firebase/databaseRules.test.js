@@ -107,8 +107,11 @@ test("Realtime Database rules and metrics work through the emulator", async (t) 
   await assert.rejects(firebaseGet(ref(publicDatabase, "issues")));
   await assert.rejects(firebaseGet(ref(publicDatabase, "guilds")));
   await assert.rejects(firebaseGet(ref(publicDatabase, "users")));
-  await assert.rejects(firebaseGet(ref(publicDatabase, "webSessions")));
-  await assert.rejects(firebaseSet(ref(publicDatabase, "webSessions/test"), { userId: "123" }));
+  await assert.rejects(firebaseGet(ref(publicDatabase, "sessions")));
+  await assert.rejects(firebaseSet(ref(publicDatabase, "sessions/test"), { userId: "123" }));
+  await assert.rejects(firebaseGet(ref(publicDatabase, "admin/access")));
+  await assert.rejects(firebaseSet(ref(publicDatabase, "admin/access/123"), "admin"));
+  await assert.rejects(firebaseGet(ref(botDatabase, "admin/auditLogs")));
 
   await firebaseSet(ref(botDatabase, "information/version"), "test");
   await firebaseSet(ref(botDatabase, "statistics/size/worked"), 1);
