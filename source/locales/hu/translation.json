@@ -928,7 +928,7 @@
       "afk_user_come_back": "🔙 Visszatértél Az AFK állapot automatikus törlése",
       "no_reason_for_afk": "nincs",
       "that_user_is_afk": "{{username}} Most nincs képernyőn (AFK), most ne említse meg\n**Üzenet hagyása**: {{reason}}",
-      "no_match": "ไม่พบบทสนทนาที่ตรงกัน"
+      "no_match": "เอ๊ะ... หนูยังไม่เข้าใจ ลองพูดอีกครั้งได้ไหม?"
     },
     "ready": {
       "prevented_anti_bot": "ถูกขัดขวางไม่ให้เข้าร่วมกิลด์โดยระบบต่อต้านบอท"
