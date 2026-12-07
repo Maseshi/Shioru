@@ -462,7 +462,10 @@ module.exports = {
             ),
           },
           timeoutTime: 60000,
-          sentence: fastTypeSentences[Math.floor(Math.random() * fastTypeSentences.length)],
+          sentence:
+            fastTypeSentences[
+              Math.floor(Math.random() * fastTypeSentences.length)
+            ],
           winMessage: interaction.client.i18n.t(
             "commands.games.player_win_fast_type",
             { time: "{time}", wpm: "{wpm}" },

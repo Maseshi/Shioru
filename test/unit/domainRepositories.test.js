@@ -46,7 +46,9 @@ test("issue and information repositories validate writes", async () => {
   await information.repository.updateInformation("commands", {
     ping: { description: "Ping" },
   });
-  await information.repository.updateInformation("features", { aiEnabled: false });
+  await information.repository.updateInformation("features", {
+    aiEnabled: false,
+  });
 
   assert.equal(issue.calls[0][0], "push");
   assert.equal(information.calls[0][0], "update");

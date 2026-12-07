@@ -1,17 +1,27 @@
 const { getDatabase, ref } = require("firebase/database");
-const { trackedGet: get, trackedUpdate: update } = require("../utils/metricsUtils");
+const {
+  trackedGet: get,
+  trackedUpdate: update,
+} = require("../utils/metricsUtils");
 
 const userDeletionPaths = (userId, leaderboards = {}) => {
   const paths = { [`users/${userId}`]: null };
   for (const [guildId, entries] of Object.entries(leaderboards)) {
-    if (entries && typeof entries === "object" && Object.hasOwn(entries, userId))
+    if (
+      entries &&
+      typeof entries === "object" &&
+      Object.hasOwn(entries, userId)
+    )
       paths[`leaderboards/${guildId}/${userId}`] = null;
   }
   return paths;
 };
 
 const guildDeletionPaths = (guildId, users = {}) => {
-  const paths = { [`guilds/${guildId}`]: null, [`leaderboards/${guildId}`]: null };
+  const paths = {
+    [`guilds/${guildId}`]: null,
+    [`leaderboards/${guildId}`]: null,
+  };
   for (const [userId, user] of Object.entries(users)) {
     if (user?.guildLeveling && Object.hasOwn(user.guildLeveling, guildId))
       paths[`users/${userId}/guildLeveling/${guildId}`] = null;
@@ -31,4 +41,9 @@ const deleteGuildData = async (guildId) => {
   await update(ref(database), guildDeletionPaths(guildId, users ?? {}));
 };
 
-module.exports = { deleteUserData, deleteGuildData, userDeletionPaths, guildDeletionPaths };
+module.exports = {
+  deleteUserData,
+  deleteGuildData,
+  userDeletionPaths,
+  guildDeletionPaths,
+};

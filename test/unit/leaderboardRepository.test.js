@@ -38,5 +38,8 @@ test("a cached leaderboard entry deleted by an administrator is recreated comple
   const { repository, values } = loadRepository(target);
   const cache = { leaderboardUsers: new Set(["guild-1:user-1"]) };
   await repository.updateLeaderboardExperience(cache, "user-1", "guild-1", 5);
-  assert.deepEqual(values.get("leaderboards/guild-1/user-1"), { exp: 5, level: 0 });
+  assert.deepEqual(values.get("leaderboards/guild-1/user-1"), {
+    exp: 5,
+    level: 0,
+  });
 });
