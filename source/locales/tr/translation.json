@@ -928,7 +928,7 @@
       "afk_user_come_back": "🔙 Geri döndün AFK durumunun ayarını otomatik olarak kaldır",
       "no_reason_for_afk": "yok",
       "that_user_is_afk": "{{username}} Ekranda yok (AFK), şimdi ondan bahsetme\n**Mesaj bırakın**: {{reason}}",
-      "no_match": "ไม่พบบทสนทนาที่ตรงกัน"
+      "no_match": "เอ๊ะ... หนูยังไม่เข้าใจ ลองพูดอีกครั้งได้ไหม?"
     },
     "ready": {
       "prevented_anti_bot": "ถูกขัดขวางไม่ให้เข้าร่วมกิลด์โดยระบบต่อต้านบอท"
