@@ -115,7 +115,8 @@ module.exports = {
         ) {
           await message.reply(
             message.client.i18n.t("events.messageCreate.no_match", {
-              defaultValue: "I couldn't find a matching response.",
+              defaultValue:
+                "Hmm... I didn't quite understand. Could you try saying that again?",
             }),
           );
           return;
