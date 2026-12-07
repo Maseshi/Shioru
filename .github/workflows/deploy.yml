@@ -66,6 +66,7 @@ jobs:
           MONITOR_PAGE_ID: ${{ secrets.MONITOR_PAGE_ID }}
           TOP_GG_TOKEN: ${{ secrets.TOP_GG_TOKEN }}
           TRANSLATION_BASE_URL: ${{ secrets.TRANSLATION_BASE_URL }}
+          AI_ENABLED: ${{ vars.AI_ENABLED }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_BASE_URL: ${{ secrets.OPENAI_BASE_URL }}
           OPENAI_ORGANIZATION: ${{ secrets.OPENAI_ORGANIZATION }}
