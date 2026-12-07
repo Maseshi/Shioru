@@ -42,6 +42,12 @@ const createHealthServer = (
 };
 
 const checkOpenAI = async () => {
+  if (configs.openai.enabled === false)
+    return {
+      name: "Artificial Intelligence",
+      status: "skipped",
+      message: "AI disabled",
+    };
   const apiKey = configs.openai.apiKey;
   const baseURL = configs.openai.baseURL;
   if (!apiKey)
@@ -180,4 +186,4 @@ const healthCheckSubmitter = async () => {
   });
 };
 
-module.exports = { createHealthServer, healthCheckSubmitter };
+module.exports = { checkOpenAI, createHealthServer, healthCheckSubmitter };

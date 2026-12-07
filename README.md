@@ -76,6 +76,7 @@ And many other interesting features...
   npm install
   ```
 - Change the file name `.env.example` to `.env` and enter all required values.
+- Set `AI_ENABLED=false` to disable AI fallback globally, including DMs; restart the bot to apply the change. Server chat settings can disable AI individually, but cannot override the environment setting. Existing configured conversations still work; unmatched messages receive an unavailable response. If the flag is omitted, AI remains enabled for compatibility.
 
 > [!NOTE]
 > You can edit some data in **config** at [./source/configs/data.js](./source/configs/data.js).

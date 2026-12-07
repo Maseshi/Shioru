@@ -12,17 +12,18 @@
       "confirm": "Yes, delete my data",
       "cancel": "Cancel",
       "title": "Delete Your Data",
-      "description": "This will permanently delete all your data including:\n- Level and experience data\n- Guild-specific leveling data\n\nThis action **cannot be undone**. Are you sure?",
+      "description": "This deletes your saved profile, settings, global level and entries on server leaderboards. Reports, sessions and other separately stored data are not included; contact us for further deletion requests. The bot may recreate data when you use it again.\n\nThis action cannot be undone. Continue?",
       "success_title": "Data Deleted",
-      "success": "All your personal data has been successfully deleted.",
+      "success": "Your saved profile and leaderboard entries were deleted. Other separately stored records are not included.",
       "cancelled": "Data deletion cancelled.",
       "timeout": "Confirmation timed out. No data was deleted.",
+      "error": "Deletion did not finish or confirmation timed out. Please try again or contact support.",
       "guild_only": "This command can only be used in a server.",
       "no_permission": "You need the **Manage Server** permission to use this command.",
       "guild_confirm": "Yes, delete guild data and leave",
       "guild_title": "Delete Guild Data",
-      "guild_description": "This will permanently delete all data for this server and the bot will leave.\n\nThis includes:\n- Language settings\n- DJ mode settings\n- Notification settings\n- Anti-bot settings\n- Chat conversations\n- Captcha settings\n\nThis action **cannot be undone**. Are you sure?",
-      "guild_success": "All guild data has been deleted. The bot will now leave the server."
+      "guild_description": "Delete the saved server settings, leaderboard and legacy server leveling entries, then leave the server? Other separately stored records are not included. This cannot be undone.",
+      "guild_success": "Saved server and leaderboard data deleted. The bot will now leave the server."
     },
     "about": {
       "commands": "คำสั่ง",
@@ -152,9 +153,6 @@
       "is_not_valid_type": "❎ จะสามารถเผยแพร่ข้อความได้ก็ต่อเมื่อข้อความอยู่ใน**ช่องประกาศ**เท่านั้นค่ะ",
       "message_not_found": "❎ ไม่พบข้อความที่ต้องการเผยแพร่ เป็นไปได้ว่าอาจจะถูกลบไปแล้วหรือไม่มีข้อความนั้นอยู่จริง ๆ",
       "published": "📢 ข้อความดังกล่าวได้รับการเผยแพร่ไปยังทุกกิลด์ที่ติดตามแล้วค่ะ"
-    },
-    "dead": {
-      "suicide": "{{username}} decided to kill himself 💔 rest in peace"
     },
     "delete": {
       "can_not_delete": "❎ ฉันไม่สามารถลบข้อความดังกล่าวได้ อาจจะเพราะมีสิทธิ์ไม่พอ",
@@ -918,7 +916,8 @@
     "messageCreate": {
       "afk_user_come_back": "🔙 You've come back. Automatically cancel AFK status",
       "no_reason_for_afk": "none",
-      "that_user_is_afk": "{{username}} isn't on screen right now (AFK), don't talk about them right now.\n**Leave Messages**: {{reason}}"
+      "that_user_is_afk": "{{username}} isn't on screen right now (AFK), don't talk about them right now.\n**Leave Messages**: {{reason}}",
+      "no_match": "I couldn't find a matching response."
     },
     "ready": {
       "prevented_anti_bot": "ถูกขัดขวางไม่ให้เข้าร่วมกิลด์โดยระบบต่อต้านบอท"

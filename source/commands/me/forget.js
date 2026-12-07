@@ -10,8 +10,7 @@ const {
   ButtonStyle,
   ComponentType,
 } = require("discord.js");
-const { removeGuild } = require("../../repositories/guild");
-const { getUser, removeUser } = require("../../repositories/user");
+const { deleteUserData, deleteGuildData } = require("../../repositories/privacy");
 
 module.exports = {
   cooldown: 60,
@@ -35,19 +34,19 @@ module.exports = {
     .addSubcommand((subcommand) =>
       subcommand
         .setName("me")
-        .setDescription("Delete all your personal data.")
+        .setDescription("Delete your profile and leaderboard data.")
         .setDescriptionLocalizations({
-          th: "ลบข้อมูลส่วนตัวทั้งหมดของคุณ",
+          th: "ลบโปรไฟล์และข้อมูลกระดานอันดับของคุณ",
         }),
     )
     .addSubcommand((subcommand) =>
       subcommand
         .setName("guild")
         .setDescription(
-          "Delete all guild data and remove the bot from this server.",
+          "Delete saved server and leaderboard data and remove the bot.",
         )
         .setDescriptionLocalizations({
-          th: "ลบข้อมูลกิลด์ทั้งหมดและนำบอทออกจากเซิร์ฟเวอร์นี้",
+          th: "ลบข้อมูลกิลด์และกระดานอันดับ พร้อมนำบอทออก",
         }),
     ),
   async execute(interaction) {
@@ -56,15 +55,6 @@ module.exports = {
 
     switch (subcommand) {
       case "me": {
-        const user = await getUser(userId);
-
-        if (!user) {
-          return await interaction.reply({
-            content: interaction.client.i18n.t("commands.forget.no_data"),
-            ephemeral: true,
-          });
-        }
-
         const confirmRow = new ActionRowBuilder().addComponents(
           new ButtonBuilder()
             .setCustomId("confirm-delete-me")
@@ -98,7 +88,8 @@ module.exports = {
           });
 
           if (btn.customId === "confirm-delete-me") {
-            await removeUser(userId);
+            await btn.deferUpdate();
+            await deleteUserData(userId);
 
             const successEmbed = new EmbedBuilder()
               .setColor(Colors.Green)
@@ -110,7 +101,7 @@ module.exports = {
               )
               .setTimestamp();
 
-            await btn.update({ embeds: [successEmbed], components: [] });
+            await interaction.editReply({ embeds: [successEmbed], components: [] });
           } else {
             await btn.update({
               content: interaction.client.i18n.t("commands.forget.cancelled"),
@@ -118,9 +109,10 @@ module.exports = {
               components: [],
             });
           }
-        } catch {
+        } catch (error) {
+          console.error("Failed to delete user data:", error);
           await interaction.editReply({
-            content: interaction.client.i18n.t("commands.forget.timeout"),
+            content: interaction.client.i18n.t("commands.forget.error"),
             embeds: [],
             components: [],
           });
@@ -179,9 +171,10 @@ module.exports = {
           });
 
           if (btn.customId === "confirm-delete-guild") {
-            await removeGuild(interaction.guild.id);
+            await btn.deferUpdate();
+            await deleteGuildData(interaction.guild.id);
 
-            await btn.update({
+            await interaction.editReply({
               content: interaction.client.i18n.t(
                 "commands.forget.guild_success",
               ),
@@ -197,9 +190,10 @@ module.exports = {
               components: [],
             });
           }
-        } catch {
+        } catch (error) {
+          console.error("Failed to delete guild data:", error);
           await interaction.editReply({
-            content: interaction.client.i18n.t("commands.forget.timeout"),
+            content: interaction.client.i18n.t("commands.forget.error"),
             embeds: [],
             components: [],
           });

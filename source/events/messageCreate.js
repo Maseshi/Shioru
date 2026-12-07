@@ -4,6 +4,7 @@ const { getGuildData } = require("../services/guildCache");
 const { catchError } = require("../utils/consoleUtils");
 const { removeAfkEntry } = require("../repositories/guildSettings");
 const {
+  canUseAI,
   findMatch,
   executeScript,
   normalizeText,
@@ -101,6 +102,22 @@ module.exports = {
             }
           }
           await message.reply(matched.reply);
+          return;
+        }
+
+        // Do not fetch channel history or call the provider when AI is disabled.
+        if (
+          !canUseAI(
+            message.client.configs.openai?.enabled,
+            Boolean(message.guild),
+            guildData,
+          )
+        ) {
+          await message.reply(
+            message.client.i18n.t("events.messageCreate.no_match", {
+              defaultValue: "I couldn't find a matching response.",
+            }),
+          );
           return;
         }
 

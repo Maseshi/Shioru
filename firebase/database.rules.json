@@ -1,5 +1,10 @@
 {
   "rules": {
+    "webSessions": {
+      ".read": false,
+      ".write": false,
+      ".indexOn": ["expiresAt"]
+    },
     "maintenance": {
       ".read": true,
       ".write": false
@@ -203,7 +208,7 @@
           }
         },
         "chat": {
-          ".validate": "newData.hasChildren(['conversations', 'alternatives', 'system'])",
+          ".validate": "newData.hasChildren()",
           "conversations": {
             "$index": {
               ".validate": "newData.hasChildren(['prompts', 'replies'])",
@@ -221,6 +226,7 @@
             "$index": { ".validate": "newData.isString()" }
           },
           "system": { ".validate": "newData.isString()" },
+          "aiEnabled": { ".validate": "newData.isBoolean()" },
           "$other": { ".validate": false }
         },
         "djs": {
@@ -295,6 +301,7 @@
       }
     },
     "leaderboards": {
+      ".read": "auth != null && (auth.token.bot === true || root.child('access').child(auth.uid).val() === true)",
       "$guildId": {
         ".read": "auth != null && (auth.token.bot === true || root.child('access').child(auth.uid).val() === true)",
         ".write": "auth != null && (auth.token.bot === true || root.child('access').child(auth.uid).val() === true)",

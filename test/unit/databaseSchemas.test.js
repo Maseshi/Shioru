@@ -96,3 +96,22 @@ test("complete schemas validate chat, guild settings, and database roots", () =>
   );
   assert.throws(() => createGuild({ unknownSetting: true }));
 });
+
+test("chat schemas accept empty and sparse arrays returned by Firebase", () => {
+  assert.deepEqual(ChatSchema.parse({ system: "hello" }), {
+    conversations: [], alternatives: [], system: "hello",
+  });
+  assert.deepEqual(ChatSchema.parse({
+    conversations: { 2: { prompts: { 1: "hello" }, replies: ["Hi"] } },
+  }), {
+    conversations: [{ prompts: ["hello"], replies: ["Hi"] }],
+    alternatives: [], system: "",
+  });
+  assert.equal(ChatSchema.safeParse({ conversations: { invalid: {} } }).success, false);
+});
+
+test("bot root schema excludes API-owned database nodes", () => {
+  for (const node of ["webSessions", "adminAccess", "adminAuditLogs"]) {
+    assert.equal(DatabaseRootSchema.safeParse({ [node]: {} }).success, false);
+  }
+});

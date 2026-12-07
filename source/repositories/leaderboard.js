@@ -75,7 +75,14 @@ const updateLeaderboardExperience = async (cache, userId, guildId, amount) => {
   const leaderboardExpRef = child(leaderboardRef, "exp");
 
   if (cache.leaderboardUsers.has(cacheKey)) {
-    await set(leaderboardExpRef, increment(amount));
+    // An administrator may have deleted the entry while it was cached.
+    // A transaction recreates the complete record instead of writing only exp.
+    await runTransaction(leaderboardRef, (current) =>
+      createLeaderboardEntry({
+        exp: (Number(current?.exp) || 0) + amount,
+        level: Number(current?.level) || 0,
+      }),
+    );
     return;
   }
 

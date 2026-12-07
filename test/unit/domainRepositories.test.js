@@ -46,9 +46,12 @@ test("issue and information repositories validate writes", async () => {
   await information.repository.updateInformation("commands", {
     ping: { description: "Ping" },
   });
+  await information.repository.updateInformation("features", { aiEnabled: false });
 
   assert.equal(issue.calls[0][0], "push");
   assert.equal(information.calls[0][0], "update");
+  assert.equal(information.calls[1][0], "update");
+  assert.deepEqual(information.calls[1][2], { aiEnabled: false });
 });
 
 test("guild and user repositories own reads, updates, and removals", async () => {
